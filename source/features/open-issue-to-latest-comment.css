@@ -1,0 +1,22 @@
+/*
+Stretch the link over the comment count. It's an overlay because React owns the count's nodes.
+React reuses these elements when the density changes, so the link must only be active while the icon is still there.
+*/
+.rgh-latest-comment-link {
+	display: none;
+}
+
+:has(> svg.octicon-comment):has(> .rgh-latest-comment-link) {
+	position: relative;
+
+	> .rgh-latest-comment-link {
+		display: block;
+		position: absolute;
+		inset: 0;
+	}
+
+	/* Same hover color as `Link--muted` */
+	&:has(> .rgh-latest-comment-link:hover) {
+		color: var(--fgColor-accent);
+	}
+}
