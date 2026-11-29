@@ -1,6 +1,8 @@
-import {execFileSync} from 'node:child_process';
-import {readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import process from 'node:process';
+
+// @ts-expect-error TS5097 -- Same reason: the extension is only allowed when emitting, and this file is never emitted
+// eslint-disable-next-line n/file-extension-in-import -- Node runs this file directly, so it needs the real extension
+import {getImportedFeatures} from './readme-parser.ts';
 
 type Issue = {
 	number: number;
@@ -10,26 +12,9 @@ type Issue = {
 	reactions: {nodes: Array<{createdAt: string}>};
 };
 
-const repo = 'refined-github/refined-github';
-const yoloPath = 'yolo'; // Checkout of refined-github/yolo
-const hour = 3_600_000;
-// [upvotes, within this many hours of the issue being opened]
-const thresholds = [[5, 24], [10, 48]] as const;
+const csvUrl = 'https://raw.githubusercontent.com/refined-github/yolo/main/broken-features.csv';
 
-const git = (...parameters: string[]): string =>
-	execFileSync('git', [
-		'-c',
-		'user.name=github-actions[bot]',
-		'-c',
-		'user.email=41898282+github-actions[bot]@users.noreply.github.com',
-		...parameters,
-	], {cwd: yoloPath, encoding: 'utf8'});
-
-const features = new Set(
-	readdirSync('source/features')
-		.filter(name => name.endsWith('.tsx'))
-		.map(name => name.slice(0, -'.tsx'.length)),
-);
+const features = new Set<string>(getImportedFeatures());
 
 const mentioned = (
 	text: string,
@@ -46,11 +31,22 @@ function parseFeatures({title, body}: Issue): string[] {
 	return fromBody.length === 1 ? fromBody : [];
 }
 
-const isHot = ({createdAt, reactions}: Issue): boolean =>
-	thresholds.some(([upvotes, hours]) =>
-		reactions.nodes.length >= upvotes
-		&& Date.parse(reactions.nodes[upvotes - 1].createdAt) - Date.parse(createdAt) <= hours * hour
-	);
+const csvResponse = await fetch(csvUrl);
+if (!csvResponse.ok) {
+	throw new Error(`${csvResponse.status} ${csvUrl}`);
+}
+
+// Rows are `feature,issue,fix version`; a row without a version is still disabled
+const csv = await csvResponse.text();
+const rows = csv.split('\n').map(line => {
+	const [feature, issue, version] = line.split(',').map(cell => cell.trim());
+	return {feature, issue, version};
+});
+
+const repo = 'refined-github/refined-github';
+const hour = 3_600_000;
+// [upvotes, within this many hours of the issue being opened]
+const thresholds = [[5, 24], [10, 48]] as const;
 
 const since = new Date(Date.now() - (7 * 24 * hour)).toISOString().slice(0, 10);
 const response = await fetch('https://api.github.com/graphql', {
@@ -77,23 +73,37 @@ if (errors !== undefined || !response.ok) {
 	throw new Error(JSON.stringify(errors ?? response.status));
 }
 
-const csvName = 'broken-features.csv';
-const csvPath = `${yoloPath}/${csvName}`;
-let csv = readFileSync(csvPath, 'utf8').trimEnd();
-let added = false;
+const group = '@refined-github/maintainers';
+const csvEditUrl = 'https://github.com/refined-github/yolo/edit/main/broken-features.csv';
+
+function getMessage(issue: number, ids: string[], [upvotes, hours]: readonly [number, number]): string {
+	const [is, it, lines] = ids.length === 1 ? ['is', 'it', 'this line'] : ['are', 'them', 'these lines'];
+	const list = ids.map(id => `\`${id}\``).join(', ');
+	const rowsToAdd = ids.map(id => `${id},${issue},`).join('\n');
+	return `${group} it looks like ${list} ${is} broken (${upvotes} 👍 within ${hours} hours), disable ${it}?
+
+If yes, add ${lines} to [\`broken-features.csv\`](${csvEditUrl}):
+
+\`\`\`csv
+${rowsToAdd}
+\`\`\``;
+}
+
+const questions: Array<{number: number; message: string}> = [];
 for (const issue of data.search.nodes) {
-	const ids = isHot(issue) ? parseFeatures(issue) : [];
-	// Check the history, not the file, so rows removed on purpose stay removed
-	if (ids.length === 0 || git('log', '-S', `,${issue.number},`, '--format=%H', '--', csvName).length > 0) {
+	const threshold = thresholds.find(([upvotes, hours]) =>
+		issue.reactions.nodes.length >= upvotes
+		&& Date.parse(issue.reactions.nodes[upvotes - 1].createdAt) - Date.parse(issue.createdAt) <= hours * hour
+	);
+	// Skip issues that are already in the file, and features that are already disabled
+	if (!threshold || rows.some(row => row.issue === String(issue.number))) {
 		continue;
 	}
 
-	csv += ids.map(id => `\n${id},${issue.number},`).join('');
-	writeFileSync(csvPath, `${csv}\n`);
-	git('commit', '-am', `Disable ${ids.map(id => `\`${id}\``).join(', ')} (${repo}#${issue.number})`);
-	added = true;
+	const ids = parseFeatures(issue).filter(id => rows.every(row => row.feature !== id || row.version));
+	if (ids.length > 0) {
+		questions.push({number: issue.number, message: getMessage(issue.number, ids, threshold)});
+	}
 }
 
-if (added) {
-	git('push');
-}
+console.log(JSON.stringify(questions));
