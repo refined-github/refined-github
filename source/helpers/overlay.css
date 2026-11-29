@@ -16,19 +16,19 @@
 	font-family: system-ui, sans-serif;
 	box-shadow: 0 2px 8px rgb(0 0 0 / 50%);
 	pointer-events: none;
-}
 
-/* Flip the colors on dark pages so the overlay always stands out */
-[data-color-mode='dark'] .rgh-overlay {
-	background: #fff;
-	border-color: rgb(0 0 0 / 12%);
-	color: #000;
-}
-
-@media (prefers-color-scheme: dark) {
-	[data-color-mode='auto'] .rgh-overlay {
+	/* Flip the colors on dark pages so the overlay always stands out */
+	[data-color-mode='dark'] & {
 		background: #fff;
 		border-color: rgb(0 0 0 / 12%);
 		color: #000;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		[data-color-mode='auto'] & {
+			background: #fff;
+			border-color: rgb(0 0 0 / 12%);
+			color: #000;
+		}
 	}
 }
