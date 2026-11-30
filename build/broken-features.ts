@@ -92,10 +92,7 @@ for (const issue of data.search.nodes) {
 			'message.md',
 			[
 				`${group} disable any of these features if they're broken, by adding them to [broken-features.csv](${csvEditUrl}):`,
-				'',
-				'```csv',
-				...ids.map(id => `${id},${issue.number},`),
-				'```',
+				...ids.flatMap(id => ['', '```csv', `${id},${issue.number},`, '```']),
 			].join('\n'),
 		);
 		console.log(`number=${issue.number}`);
