@@ -75,33 +75,29 @@ if (errors !== undefined || !response.ok) {
 const group = '@refined-github/maintainers';
 const csvEditUrl = 'https://github.com/refined-github/yolo/edit/main/broken-features.csv';
 
-function getMessage(issue: number, ids: string[], [upvotes, hours]: readonly [number, number]): string {
-	const [is, it, lines] = ids.length === 1 ? ['is', 'it', 'this line'] : ['are', 'them', 'these lines'];
-	const list = ids.map(id => `\`${id}\``).join(', ');
-	const rowsToAdd = ids.map(id => `${id},${issue},`).join('\n');
-	return `${group} it looks like ${list} ${is} broken (${upvotes} 👍 within ${hours} hours), disable ${it}?
-
-If yes, add ${lines} to [\`broken-features.csv\`](${csvEditUrl}):
-
-\`\`\`csv
-${rowsToAdd}
-\`\`\``;
-}
-
 // Only one issue per run
 for (const issue of data.search.nodes) {
-	const threshold = thresholds.find(([upvotes, hours]) =>
+	const isHot = thresholds.some(([upvotes, hours]) =>
 		issue.reactions.nodes.length >= upvotes
 		&& Date.parse(issue.reactions.nodes[upvotes - 1].createdAt) - Date.parse(issue.createdAt) <= hours * hour
 	);
 	// Skip issues that are already in the file, and features that are already disabled
-	if (!threshold || rows.some(row => row.issue === String(issue.number))) {
+	if (!isHot || rows.some(row => row.issue === String(issue.number))) {
 		continue;
 	}
 
 	const ids = parseFeatures(issue).filter(id => rows.every(row => row.feature !== id || row.version));
 	if (ids.length > 0) {
-		writeFileSync('message.md', getMessage(issue.number, ids, threshold));
+		writeFileSync(
+			'message.md',
+			[
+				`${group} disable any of these features if they're broken, by adding them to [broken-features.csv](${csvEditUrl}):`,
+				'',
+				'```csv',
+				...ids.map(id => `${id},${issue.number},`),
+				'```',
+			].join('\n'),
+		);
 		console.log(`number=${issue.number}`);
 		break;
 	}
