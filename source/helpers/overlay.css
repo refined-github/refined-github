@@ -8,10 +8,10 @@
 	align-items: center;
 	gap: 6px;
 	padding: 6px 12px;
-	background: #1a1a1a;
+	background: var(--fgColor-default, fuchsia);
 	border-radius: 8px;
 	border: 1px solid rgb(255 255 255 / 12%);
-	color: #fff;
+	color: var(--bgColor-default, fuchsia);
 	font-size: 14px;
 	font-family: system-ui, sans-serif;
 	box-shadow: 0 2px 8px rgb(0 0 0 / 50%);
