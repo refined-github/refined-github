@@ -1,8 +1,7 @@
+import {writeFileSync} from 'node:fs';
 import process from 'node:process';
 
-// @ts-expect-error TS5097 -- Same reason: the extension is only allowed when emitting, and this file is never emitted
-// eslint-disable-next-line n/file-extension-in-import -- Node runs this file directly, so it needs the real extension
-import {getImportedFeatures} from './readme-parser.ts';
+import importedFeatures from './__snapshots__/imported-features.json' with {type: 'json'};
 
 type Issue = {
 	number: number;
@@ -14,7 +13,7 @@ type Issue = {
 
 const csvUrl = 'https://raw.githubusercontent.com/refined-github/yolo/main/broken-features.csv';
 
-const features = new Set<string>(getImportedFeatures());
+const features = new Set<string>(importedFeatures);
 
 const mentioned = (
 	text: string,
@@ -89,7 +88,7 @@ ${rowsToAdd}
 \`\`\``;
 }
 
-const questions: Array<{number: number; message: string}> = [];
+// Only one issue per run
 for (const issue of data.search.nodes) {
 	const threshold = thresholds.find(([upvotes, hours]) =>
 		issue.reactions.nodes.length >= upvotes
@@ -102,8 +101,8 @@ for (const issue of data.search.nodes) {
 
 	const ids = parseFeatures(issue).filter(id => rows.every(row => row.feature !== id || row.version));
 	if (ids.length > 0) {
-		questions.push({number: issue.number, message: getMessage(issue.number, ids, threshold)});
+		writeFileSync('message.md', getMessage(issue.number, ids, threshold));
+		console.log(`number=${issue.number}`);
+		break;
 	}
 }
-
-console.log(JSON.stringify(questions));
