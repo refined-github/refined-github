@@ -29,9 +29,6 @@ npm run build
 # Quoted to ensure it's treated as a string, not a number, by dot-json
 npx dot-json distribution/manifest.json version '"'$TAG'"' --json
 
-# Due to https://github.com/refined-github/refined-github/issues/8405
-npx dot-json distribution/manifest.json optional_host_permissions --delete
-
 sed -i '' '/MARKETING_VERSION/d' $CONFIG_FILE
 sed -i '' '/CURRENT_PROJECT_VERSION/d' $CONFIG_FILE
 
