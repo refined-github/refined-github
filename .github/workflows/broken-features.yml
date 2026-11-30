@@ -1,0 +1,30 @@
+name: Broken features
+
+on:
+  schedule:
+    - cron: '7 */4 * * *'
+  workflow_dispatch:
+
+jobs:
+  ask:
+    if: github.repository == 'refined-github/refined-github'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version-file: package.json
+      - id: find
+        run: node build/broken-features.ts >> "$GITHUB_OUTPUT"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - if: steps.find.outputs.number
+        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        with:
+          header: broken-feature
+          number_force: ${{ steps.find.outputs.number }}
+          path: message.md
