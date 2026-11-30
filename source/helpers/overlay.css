@@ -8,27 +8,12 @@
 	align-items: center;
 	gap: 6px;
 	padding: 6px 12px;
-	background: #000;
+	background: var(--fgColor-default, fuchsia);
 	border-radius: 8px;
 	border: 1px solid rgb(255 255 255 / 12%);
-	color: #fff;
+	color: var(--bgColor-default, fuchsia);
 	font-size: 14px;
 	font-family: system-ui, sans-serif;
 	box-shadow: 0 2px 8px rgb(0 0 0 / 50%);
 	pointer-events: none;
-
-	/* Flip the colors on dark pages so the overlay always stands out */
-	[data-color-mode='dark'] & {
-		background: #fff;
-		border-color: rgb(0 0 0 / 12%);
-		color: #000;
-	}
-
-	@media (prefers-color-scheme: dark) {
-		[data-color-mode='auto'] & {
-			background: #fff;
-			border-color: rgb(0 0 0 / 12%);
-			color: #000;
-		}
-	}
 }
