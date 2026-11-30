@@ -1,13 +1,13 @@
 import type {DelegateEvent} from 'delegate-it';
 import memoize from 'memoize';
-import {$$} from 'select-dom';
+import {$$optional} from 'select-dom';
 
 import preserveScroll from './preserve-scroll.js';
 
 type EventHandler = (event: DelegateEvent<MouseEvent, HTMLElement>) => void;
 
 function clickAllExcept(elementsToClick: string, except: HTMLElement): void {
-	for (const item of $$(elementsToClick)) {
+	for (const item of $$optional(elementsToClick)) {
 		if (item !== except) {
 			item.click();
 		}
