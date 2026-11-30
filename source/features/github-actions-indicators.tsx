@@ -4,7 +4,7 @@ import React from 'dom-chef';
 import elementReady from 'element-ready';
 import * as pageDetect from 'github-url-detection';
 import PlayIcon from 'octicons-plain-react/Play';
-import {$, $optional, closestElement} from 'select-dom';
+import {$, $$, $optional, closestElement, elementExists} from 'select-dom';
 import {CachedFunction} from 'webext-storage-cache';
 
 import {withTooltipRef} from '../components/tooltip.js';
@@ -104,7 +104,7 @@ async function addIndicators(workflowLink: HTMLAnchorElement): Promise<void> {
 			':scope [data-component="Sidebar.Action"] button[data-component="IconButton"]',
 			workflowRow,
 		);
-		if (pinButton) {
+		if (pinButton && !elementExists(':scope > a[href$="#rgh-run-workflow"]', pinButton.parentElement!)) {
 			// Lay out the play and pin buttons side by side
 			pinButton.parentElement!.classList.add('d-flex');
 			const url = new URL(workflowLink.href);
@@ -139,20 +139,38 @@ async function addIndicators(workflowLink: HTMLAnchorElement): Promise<void> {
 		return;
 	}
 
-	$('[data-sidebar-collapse-content]', workflowLink).append(
-		' ',
-		<em>
-			(<relative-time datetime={String(nextTime)} />)
-		</em>,
-	);
+	const label = $('[data-sidebar-collapse-content]', workflowLink);
+
+	if (!elementExists(':scope > em > relative-time', label)) {
+		label.append(
+			' ',
+			<em>
+				(<relative-time datetime={String(nextTime)} />)
+			</em>,
+		);
+	}
 }
 
 async function init(signal: AbortSignal): Promise<false | void> {
-	observe(
-		'[data-component="Sidebar.Item"] > a[href*="/actions/workflows/"]',
-		addIndicators,
-		{signal},
-	);
+	const selector = '[data-component="Sidebar.DisclosurePanel"]:has(a[href*="/actions/workflows/"])';
+
+	const updateIndicators = (panel: HTMLElement): void => {
+		const workflowLinks = $$<HTMLAnchorElement>(
+			':scope [data-component="Sidebar.Item"] > a[href*="/actions/workflows/"]',
+			panel,
+		);
+
+		for (const workflowLink of workflowLinks) {
+			void addIndicators(workflowLink);
+		}
+	};
+
+	observe(selector, updateIndicators, {signal});
+
+	const panel = $optional(selector);
+	if (panel) {
+		updateIndicators(panel);
+	}
 }
 
 async function openRunWorkflow(): Promise<void> {
