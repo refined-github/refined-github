@@ -4,13 +4,14 @@ import React from 'dom-chef';
 import elementReady from 'element-ready';
 import * as pageDetect from 'github-url-detection';
 import PlayIcon from 'octicons-plain-react/Play';
-import {$, $$, $optional, closestElement, elementExists} from 'select-dom';
+import {$, $optional, closestElement} from 'select-dom';
 import {CachedFunction} from 'webext-storage-cache';
 
 import {withTooltipRef} from '../components/tooltip.js';
 import features from '../feature-manager.js';
 import api from '../github-helpers/api.js';
 import {cacheByRepo} from '../github-helpers/index.js';
+import attachElement from '../helpers/attach-element.js';
 import removeHashFromUrlBar from '../helpers/history.js';
 import observe from '../helpers/selector-observer.js';
 import GetWorkflows from './github-actions-indicators.gql';
@@ -104,26 +105,30 @@ async function addIndicators(workflowLink: HTMLAnchorElement): Promise<void> {
 			':scope [data-component="Sidebar.Action"] button[data-component="IconButton"]',
 			workflowRow,
 		);
-		if (pinButton && !elementExists(':scope > a[href$="#rgh-run-workflow"]', pinButton.parentElement!)) {
+
+		if (pinButton) {
 			// Lay out the play and pin buttons side by side
 			pinButton.parentElement!.classList.add('d-flex');
 			const url = new URL(workflowLink.href);
 			url.hash = 'rgh-run-workflow';
-			pinButton.before(
-				<a
-					ref={withTooltipRef({label: 'Trigger manually', direction: 'sw'})}
-					href={url.href}
-					data-turbo-frame={workflowLink.dataset.turboFrame}
-					// Reuse the pin button's (hashed) classes and attributes to match its style
-					className={cx(pinButton.className, 'rounded-0')}
-					data-component={pinButton.dataset.component}
-					data-size={pinButton.dataset.size}
-					data-variant={pinButton.dataset.variant}
-					data-no-visuals={pinButton.dataset.noVisuals}
-				>
-					<PlayIcon />
-				</a>,
-			);
+
+			attachElement(pinButton, {
+				before: () => (
+					<a
+						ref={withTooltipRef({label: 'Trigger manually', direction: 'sw'})}
+						href={url.href}
+						data-turbo-frame={workflowLink.dataset.turboFrame}
+						// Reuse the pin button's (hashed) classes and attributes to match its style
+						className={cx(pinButton.className, 'rounded-0')}
+						data-component={pinButton.dataset.component}
+						data-size={pinButton.dataset.size}
+						data-variant={pinButton.dataset.variant}
+						data-no-visuals={pinButton.dataset.noVisuals}
+					>
+						<PlayIcon />
+					</a>
+				),
+			});
 		}
 	}
 
@@ -139,38 +144,22 @@ async function addIndicators(workflowLink: HTMLAnchorElement): Promise<void> {
 		return;
 	}
 
-	const label = $('[data-sidebar-collapse-content]', workflowLink);
-
-	if (!elementExists(':scope > em > relative-time', label)) {
-		label.append(
-			' ',
+	attachElement($('[data-sidebar-collapse-content]', workflowLink), {
+		after: () => (
 			<em>
+				{' '}
 				(<relative-time datetime={String(nextTime)} />)
-			</em>,
-		);
-	}
+			</em>
+		),
+	});
 }
 
 async function init(signal: AbortSignal): Promise<false | void> {
-	const selector = '[data-component="Sidebar.DisclosurePanel"]:has(a[href*="/actions/workflows/"])';
-
-	const updateIndicators = (panel: HTMLElement): void => {
-		const workflowLinks = $$<HTMLAnchorElement>(
-			':scope [data-component="Sidebar.Item"] > a[href*="/actions/workflows/"]',
-			panel,
-		);
-
-		for (const workflowLink of workflowLinks) {
-			void addIndicators(workflowLink);
-		}
-	};
-
-	observe(selector, updateIndicators, {signal});
-
-	const panel = $optional(selector);
-	if (panel) {
-		updateIndicators(panel);
-	}
+	observe(
+		'[data-component="Sidebar.Item"] > a[href*="/actions/workflows/"]',
+		addIndicators,
+		{signal},
+	);
 }
 
 async function openRunWorkflow(): Promise<void> {
