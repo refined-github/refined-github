@@ -107,7 +107,8 @@ nav.rgh-extensible-nav {
 		display: inline-block;
 		min-width: var(--base-size-20);
 		padding: 0 var(--base-size-6);
-		border: var(--borderWidth-thin) solid var(--counter-borderColor, transparent);
+		border: var(--borderWidth-thin) solid
+			var(--counter-borderColor, transparent);
 		border-radius: 2em;
 		background-color: var(--bgColor-neutral-muted, fuchsia);
 		color: var(--fgColor-default, fuchsia);
