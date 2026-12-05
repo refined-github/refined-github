@@ -27,7 +27,7 @@ const prTitleSelector = '[data-component="TitleArea"] h1';
 
 function createCommitTitle(): string {
 	const prTitle = $([
-		`${prTitleSelector} .markdown-title`,
+		`${prTitleSelector} [data-component="Text"]`,
 		'div[class^="prc-PageLayout-Header"] input',
 	]);
 	const prTitleText = prTitle instanceof HTMLInputElement ? prTitle.value.trim() : parseRenderedText(prTitle);
