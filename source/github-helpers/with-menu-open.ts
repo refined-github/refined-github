@@ -6,6 +6,10 @@ export default async function withMenuOpen<T>(
 	menuButton: HTMLButtonElement,
 	callback: (menu: HTMLElement) => T,
 ): Promise<T> {
+	const portalRoot = $('#__primerPortalRoot__');
+	// Prevent GitHub from messing with focus
+	menuButton.inert = true;
+	portalRoot.inert = true;
 	menuButton.click();
 	// Wait for the menu DOM to be created, but not rendered
 	await frame();
@@ -24,5 +28,9 @@ export default async function withMenuOpen<T>(
 		return result;
 	} finally {
 		menuButton.click();
+		// Wait for GitHub focus handling to complete
+		await frame();
+		menuButton.inert = false;
+		portalRoot.inert = false;
 	}
 }
