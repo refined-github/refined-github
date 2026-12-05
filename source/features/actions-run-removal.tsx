@@ -3,13 +3,18 @@ import './actions-run-removal.css';
 import React from 'dom-chef';
 import * as pageDetect from 'github-url-detection';
 import SquareCircleIcon from 'octicons-plain-react/SquareCircle';
+import StopIcon from 'octicons-plain-react/Stop';
 import TrashIcon from 'octicons-plain-react/Trash';
 import {$, $optional, closestElement} from 'select-dom';
 
+import {withTooltipRef} from '../components/tooltip.js';
 import features from '../feature-manager.js';
+import withMenuOpen from '../github-helpers/with-menu-open.js';
+import {has, is} from '../helpers/css-selectors.js';
 import observe from '../helpers/selector-observer.js';
 
-function addQuickButtons(contextMenuIcon: HTMLElement): void {
+// TODO [2027-05-27]: Drop
+function addQuickButtonsLegacy(contextMenuIcon: HTMLElement): void {
 	const contextMenuDetails = closestElement('details', contextMenuIcon);
 
 	// It might be missing if the user has no access to this repo
@@ -33,8 +38,57 @@ function addQuickButtons(contextMenuIcon: HTMLElement): void {
 	rightControlsContainer.prepend(menuItem);
 }
 
+const workflowDeleteOrStop = 'li' + has('.octicon-trash, .octicon-stop');
+
+async function addQuickButtons(statusIcon: HTMLElement): Promise<void> {
+	const workflowRun = closestElement('li', statusIcon);
+	const menuButton = $('button:has(> .octicon-kebab-horizontal)', workflowRun);
+	// It might be missing if the user has no access to this repo
+	const menuItem = await withMenuOpen(menuButton, menu => $optional(workflowDeleteOrStop, menu));
+	if (!menuItem) {
+		return;
+	}
+
+	const actionBar = menuButton.parentElement!;
+	// Classes can be reset if filters change
+	Object.assign(actionBar.style, {
+		flexDirection: 'column',
+		alignItems: 'flex-end',
+		gap: '0',
+		paddingBottom: '4px',
+	});
+
+	const button = (
+		<button
+			ref={withTooltipRef({label: menuItem.textContent.trim(), direction: 'e'})}
+			className="Button Button--iconOnly Button--invisible rgh-actions-run-removal"
+			style={{order: '1'}}
+			type="button"
+			onClick={async () =>
+				withMenuOpen(menuButton, menu => {
+					$(workflowDeleteOrStop, menu).click();
+				})}
+		>
+			{menuItem.matches(':has(.octicon-stop)') ? <StopIcon /> : <TrashIcon />}
+		</button>
+	);
+
+	// Missing on the first run
+	const currentButton = $optional('.rgh-actions-run-removal', actionBar);
+	if (currentButton) {
+		currentButton.replaceWith(button);
+	} else {
+		actionBar.append(button);
+	}
+}
+
 function init(signal: AbortSignal): void {
-	observe('#partial-actions-workflow-runs .Box-row details .octicon-kebab-horizontal', addQuickButtons, {signal});
+	observe('#partial-actions-workflow-runs .Box-row details .octicon-kebab-horizontal', addQuickButtonsLegacy, {signal});
+	observe(
+		'section[aria-label^="Workflow runs"] li > div:nth-child(2) ' + is('.octicon', '[data-component="Spinner"]'),
+		addQuickButtons,
+		{signal},
+	);
 }
 
 void features.add(import.meta.url, {
