@@ -97,6 +97,13 @@
 	height: 72px;
 }
 
+/* Make saved replies popup taller (default is 256px). `80vh` makes the overlay flip its axes when opened at the bottom of the page */
+/* Info: https://github.com/refined-github/refined-github/issues/10109 */
+/* Test: https://github.com/refined-github/refined-github/issues/10109 */
+[class*='SelectPanel-Overlay']:has([class*='SavedReplies']) {
+	max-height: 432px;
+}
+
 /* TODO: Move to `release-download-count` after #9806 */
 /* Add hover effect to attachment row on the release page */
 /* Info: https://github.com/refined-github/refined-github/issues/8339 */
