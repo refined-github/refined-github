@@ -10,11 +10,10 @@ export default async function withMenuOpen<T>(
 	// Prevent GitHub from messing with focus
 	menuButton.inert = true;
 	portalRoot.inert = true;
-	menuButton.click();
-	// Wait for the menu DOM to be created, but not rendered
-	await frame();
-
 	try {
+		menuButton.click();
+		// Wait for the menu DOM to be created, but not rendered
+		await frame();
 		// When executing concurrently, there might be multiple menus open, so we find the one that is associated with the given button
 		// If the button itself is labelled by another element, the menu will be labelled by that element too
 		const menu = $([
@@ -27,10 +26,13 @@ export default async function withMenuOpen<T>(
 		const result = callback(menu);
 		return result;
 	} finally {
-		menuButton.click();
-		// Wait for GitHub focus handling to complete
-		await frame();
-		menuButton.inert = false;
-		portalRoot.inert = false;
+		try {
+			menuButton.click();
+			// Wait for GitHub focus handling to complete
+			await frame();
+		} finally {
+			menuButton.inert = false;
+			portalRoot.inert = false;
+		}
 	}
 }
