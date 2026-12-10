@@ -17,13 +17,13 @@ import observe from '../helpers/selector-observer.js';
 function addQuickButtonsLegacy(contextMenuIcon: HTMLElement): void {
 	const contextMenuDetails = closestElement('details', contextMenuIcon);
 
-	// It might be missing if the user has no access to this repo
+	// It might be missing if the user has no write access to this repo
 	const menuItem = $optional([
 		'form[action$="/cancel"]',
 		'li:has(> button[data-show-dialog-id^="delete-workflow-run"])',
 	], contextMenuDetails)?.cloneNode(true) as HTMLElement;
-
 	if (!menuItem) {
+		features.unload(import.meta.url);
 		return;
 	}
 
@@ -43,9 +43,10 @@ const workflowDeleteOrStop = 'li' + has('.octicon-trash, .octicon-stop');
 async function addQuickButtons(statusIcon: HTMLElement): Promise<void> {
 	const workflowRun = closestElement('li', statusIcon);
 	const menuButton = $('button:has(> .octicon-kebab-horizontal)', workflowRun);
-	// It might be missing if the user has no access to this repo
+	// It might be missing if the user has no write access to this repo
 	const menuItem = await withMenuOpen(menuButton, menu => $optional(workflowDeleteOrStop, menu));
 	if (!menuItem) {
+		features.unload(import.meta.url);
 		return;
 	}
 
