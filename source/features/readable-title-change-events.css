@@ -1,13 +1,15 @@
 /* Stack titles in title edition events to improve readability */
 
-div:has(> span[class^='RenamedTitleEvent']),
+div[class^='timelineBodyContent']:has(> span > del):has(> span > ins),
+div:has(> span[class^='RenamedTitleEvent']), /* TODO [2027-05-20]: Drop */
 .TimelineItem-body:has(> del.markdown-title) {
 	display: flex;
 	flex-wrap: wrap !important;
 	gap: 0 0.3em;
 }
 
-span[class^='RenamedTitleEvent'],
+div[class^='timelineBodyContent']:has(> span > del):has(> span > ins) > span,
+span[class^='RenamedTitleEvent'], /* TODO [2027-05-20]: Drop */
 .TimelineItem-body .markdown-title:is(del, ins) {
 	flex-basis: 100%;
 	order: 99;
