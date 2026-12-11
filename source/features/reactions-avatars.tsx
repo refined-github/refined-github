@@ -170,8 +170,11 @@ const showReactorAvatarsBatched = batchedFunction(showReactorAvatars, {delay: 10
 
 function showAvatarsOn(reactionsContainer: Element): void {
 	const buttons = $$optional([
-		'button[aria-pressed]', // Discussions, releases, PRs, old issues
-		'button[aria-checked]', // React issues
+		// Discussions, releases, PRs
+		'button[aria-pressed]',
+		// React issues
+		// Avoid selecting dropdown items: https://github.com/refined-github/refined-github/issues/10432#issuecomment-7622055842
+		'button[aria-checked]:not(.dropdown-item)',
 	], reactionsContainer);
 
 	// The latest React issue layout lists names instead of usernames, the others still work
