@@ -48,10 +48,6 @@
 	a {
 		min-height: 1lh;
 		gap: 8px;
-
-		.UnderlineNav-octicon {
-			margin: 0;
-		}
 	}
 	.demoted:nth-child(1 of .demoted) {
 		margin-left: 16px;
@@ -63,84 +59,86 @@
 		min-height: var(--base-size-48);
 		overflow: auto hidden;
 		box-shadow: inset 0 -1px 0 var(--borderColor-muted, fuchsia);
+	}
 
-		.UnderlineNav-body {
-			display: flex;
-			align-items: center;
-			gap: var(--control-medium-gap);
-			list-style: none;
+	.UnderlineNav-body {
+		display: flex;
+		align-items: center;
+		gap: var(--control-medium-gap);
+		list-style: none;
+	}
+
+	.UnderlineNav-item {
+		position: relative;
+		display: flex;
+		align-items: center;
+		padding: 0 var(--control-medium-paddingInline-condensed);
+		border-radius: var(--borderRadius-medium);
+		color: var(--fgColor-default, fuchsia);
+		font-size: var(--text-body-size-medium);
+		line-height: 30px;
+		text-align: center;
+		white-space: nowrap;
+		cursor: pointer;
+	}
+
+	/* Larger hit area */
+	.UnderlineNav-item::before {
+		content: '';
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 100%;
+		height: 100%;
+		min-height: 48px;
+		translate: -50% -50%;
+	}
+
+	/* Reserve the width of the bold label so the tab doesn't resize when selected */
+	.UnderlineNav-item [data-content]::before {
+		content: attr(data-content);
+		display: block;
+		height: 0;
+		font-weight: var(--base-text-weight-semibold);
+		visibility: hidden;
+	}
+
+	.UnderlineNav-item:hover,
+	.UnderlineNav-item:focus-visible {
+		color: var(--fgColor-default, fuchsia);
+		text-decoration: none;
+	}
+
+	@media (pointer: fine) {
+		.UnderlineNav-item:hover {
+			background: var(--control-transparent-bgColor-hover, fuchsia);
+			transition: background 0.12s ease-out;
 		}
+	}
 
-		.UnderlineNav-item {
-			position: relative;
-			display: flex;
-			align-items: center;
-			padding: 0 var(--control-medium-paddingInline-condensed);
-			border-radius: var(--borderRadius-medium);
-			color: var(--fgColor-default, fuchsia);
-			font-size: var(--text-body-size-medium);
-			line-height: 30px;
-			text-align: center;
-			white-space: nowrap;
-			cursor: pointer;
+	.UnderlineNav-item.selected,
+	.UnderlineNav-item[aria-current]:not([aria-current='false']) {
+		color: var(--fgColor-default, fuchsia);
+		font-weight: var(--base-text-weight-semibold);
+	}
 
-			/* Larger hit area */
-			&::before {
-				content: '';
-				position: absolute;
-				top: 50%;
-				left: 50%;
-				width: 100%;
-				height: 100%;
-				min-height: 48px;
-				translate: -50% -50%;
-			}
+	.UnderlineNav-item.selected::after,
+	.UnderlineNav-item[aria-current]:not([aria-current='false'])::after {
+		content: '';
+		position: absolute;
+		right: 0;
+		bottom: calc(50% - var(--base-size-24));
+		z-index: 1;
+		width: 100%;
+		height: 2px;
+		border-radius: var(--borderRadius-medium);
+		background: var(--underlineNav-borderColor-active, fuchsia);
+		transform: none !important;
+	}
 
-			/* Reserve the width of the bold label so the tab doesn't resize when selected */
-			[data-content]::before {
-				content: attr(data-content);
-				display: block;
-				height: 0;
-				font-weight: var(--base-text-weight-semibold);
-				visibility: hidden;
-			}
-
-			&:hover,
-			&:focus-visible {
-				color: var(--fgColor-default, fuchsia);
-				text-decoration: none;
-			}
-
-			@media (pointer: fine) {
-				&:hover {
-					background: var(--control-transparent-bgColor-hover, fuchsia);
-					transition: background 0.12s ease-out;
-				}
-			}
-
-			&.selected,
-			&[aria-current]:not([aria-current='false']) {
-				color: var(--fgColor-default, fuchsia);
-				font-weight: var(--base-text-weight-semibold);
-
-				&::after {
-					content: '';
-					position: absolute;
-					right: 0;
-					bottom: calc(50% - var(--base-size-24));
-					z-index: 1;
-					width: 100%;
-					height: 2px;
-					border-radius: var(--borderRadius-medium);
-					background: var(--underlineNav-borderColor-active, fuchsia);
-					transform: none !important;
-				}
-			}
-		}
-
-		.UnderlineNav-octicon {
-			color: var(--fgColor-muted, fuchsia);
-			fill: var(--fgColor-muted, fuchsia);
-		}
+	.UnderlineNav-octicon {
+		margin: 0;
+		color: var(--fgColor-muted, fuchsia);
+		fill: var(--fgColor-muted, fuchsia);
 	}
 </style>
