@@ -1,5 +1,9 @@
 <script lang="ts">
-	import {$$optional as querySelectorAllOptional} from 'select-dom';
+	import {
+		$$optional as querySelectorAllOptional,
+		closestElement,
+	} from 'select-dom';
+	import type {Action} from 'svelte/action';
 
 	import {featuresMeta, importedFeatures} from '../feature-data.js';
 	import {is} from '../helpers/css-selectors.js';
@@ -7,7 +11,8 @@
 	import {brokenFeatures} from '../helpers/hotfix.js';
 	import FeatureItem from './feature-item.svelte';
 
-	let filterText = $state('');
+	const searchQuery = new URLSearchParams(location.search).get('q') ?? '';
+	let filterText = $state(searchQuery);
 	let list = $state<HTMLElement>();
 	const keywords = $derived(
 		filterText
@@ -44,6 +49,16 @@
 			keywords,
 		);
 	});
+
+	const revealSearch: Action = searchField => {
+		if (!searchQuery) {
+			return;
+		}
+
+		const details = closestElement('details', searchField);
+		details.open = true;
+		history.replaceState(null, "", location.pathname);
+	};
 </script>
 
 <p>
@@ -54,6 +69,7 @@
 		autocomplete="off"
 		autocapitalize="off"
 		bind:value={filterText}
+		use:revealSearch
 	>
 	<small style:opacity="80%">
 		Use the "Identify feature" section below if you can't find what you're
@@ -84,24 +100,16 @@
 {/await}
 
 <style>
-	.feature-item:not([hidden]) {
-		display: flex;
-		align-items: baseline;
-		flex-wrap: wrap;
-		gap: 0 0.4em;
-		padding: 0.5em 0;
-	}
-
-	.feature-item:first-of-type {
-		padding-top: 0;
-	}
-
-	.feature-item:target {
-		outline: solid 2px transparent;
-		border-radius: var(--border-radius);
-		animation-name: blink-border;
-		animation-duration: 1.5s;
-		animation-iteration-count: 2;
-		scroll-margin-top: 64px;
+	.feature-item {
+		&:not([hidden]) {
+			display: flex;
+			align-items: baseline;
+			flex-wrap: wrap;
+			gap: 0 0.4em;
+			padding: 0.5em 0;
+		}
+		&:nth-child(1 of .feature-item:not([hidden])) {
+			padding-top: 0;
+		}
 	}
 </style>

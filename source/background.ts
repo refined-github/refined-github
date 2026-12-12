@@ -58,9 +58,14 @@ handleMessages({
 		const response = await fetch(url);
 		return response.json();
 	},
-	async openOptionsPage(hash: string) {
+	async openOptionsPage(query: string) {
+		const url = new URL(chrome.runtime.getURL('assets/options.html'));
+		if (query) {
+			url.searchParams.set('q', query);
+		}
+
 		return safeCreateTab({
-			url: chrome.runtime.getURL(`assets/options.html${hash && `#${hash}`}`),
+			url: url.href,
 		});
 	},
 	async getStyleHotfixes() {
