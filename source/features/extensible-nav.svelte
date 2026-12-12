@@ -5,7 +5,7 @@
 	import Tooltip from '../components/tooltip.svelte';
 </script>
 
-<nav class="rgh-extensible-nav d-none">
+<nav class="rgh-extensible-nav d-none px-4">
 	<ul>
 		{#each $tabs as tab (tab.id)}
 			{@const id = `rgh-extensible-nav-${tab.id}`}
@@ -24,7 +24,6 @@
 					aria-current={isSelected ? 'page' : undefined}
 				>
 					<DomChef as={tab.icon} />
-					<!-- Don't use [hidden] because Svelte won't render it at all -->
 					<span class:d-none={!hasLabel} data-content={tab.label}>
 						{tab.label}
 					</span>
@@ -46,7 +45,6 @@
 		display: flex;
 		justify-content: space-between;
 		min-height: var(--base-size-48);
-		padding-inline: var(--base-size-16);
 		overflow: auto hidden;
 		box-shadow: inset 0 -1px 0 var(--borderColor-muted, fuchsia);
 	}
@@ -121,7 +119,6 @@
 				height: 2px;
 				border-radius: var(--borderRadius-medium);
 				background: var(--underlineNav-borderColor-active, fuchsia);
-				transform: none !important;
 			}
 		}
 
