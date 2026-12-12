@@ -82,15 +82,8 @@
 </div>
 
 <style>
-	@keyframes blink-border {
-		50% {
-			outline-color: #1f6feb;
-		}
-	}
-
 	input[type='checkbox'] {
 		flex-shrink: 0;
-		scroll-margin-top: 64px;
 	}
 
 	.feature-checkbox:not(:checked) + .info .feature-name {

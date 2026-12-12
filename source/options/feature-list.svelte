@@ -1,5 +1,9 @@
 <script lang="ts">
-	import {$$optional as querySelectorAllOptional} from 'select-dom';
+	import {
+		$$optional as querySelectorAllOptional,
+		closestElement,
+	} from 'select-dom';
+	import type {Action} from 'svelte/action';
 
 	import {featuresMeta, importedFeatures} from '../feature-data.js';
 	import {is} from '../helpers/css-selectors.js';
@@ -7,7 +11,8 @@
 	import {brokenFeatures} from '../helpers/hotfix.js';
 	import FeatureItem from './feature-item.svelte';
 
-	let filterText = $state('');
+	const searchQuery = new URLSearchParams(location.search).get('q') ?? '';
+	let filterText = $state(searchQuery);
 	let list = $state<HTMLElement>();
 	const keywords = $derived(
 		filterText
@@ -24,26 +29,58 @@
 		importedFeatures.includes(feature.id)
 	);
 
-	// Highlight the matches after the DOM has been filtered
 	$effect(() => {
 		// Firefox <140 lacks the Custom Highlight API
 		if (!list || !('highlights' in CSS)) {
 			return;
 		}
 
-		// `keywords` is read here, not inside the helper, so the effect keeps reacting to it even when no item is visible
-		return highlightText(
-			'feature-search',
-			querySelectorAllOptional(
-				':scope .feature-item:not([hidden]) ' + is(
-					'.feature-name',
-					'.description',
+		let cleanup: (() => void) | undefined;
+		function update(): void {
+			cleanup?.();
+			cleanup = highlightText(
+				'feature-search',
+				querySelectorAllOptional(
+					':scope .feature-item:not([hidden]) ' + is(
+						'.feature-name',
+						'.description',
+					),
+					list,
 				),
-				list,
-			),
-			keywords,
-		);
+				keywords,
+			);
+		}
+
+		update();
+		globalThis.addEventListener('rgh:update-count', update);
+		return () => {
+			globalThis.removeEventListener('rgh:update-count', update);
+			cleanup?.();
+		};
 	});
+
+	$effect(() => {
+		const url = new URL(location.href);
+
+		if (filterText) {
+			url.searchParams.set('q', filterText);
+		} else {
+			url.searchParams.delete('q');
+		}
+
+		if (url.href !== location.href) {
+			history.replaceState(history.state, '', url.href);
+		}
+	});
+
+	const revealSearch: Action = searchField => {
+		if (!searchQuery) {
+			return;
+		}
+
+		const details = closestElement('details', searchField);
+		details.open = true;
+	};
 </script>
 
 <p>
@@ -54,6 +91,7 @@
 		autocomplete="off"
 		autocapitalize="off"
 		bind:value={filterText}
+		use:revealSearch
 	>
 	<small style:opacity="80%">
 		Use the "Identify feature" section below if you can't find what you're
@@ -84,24 +122,16 @@
 {/await}
 
 <style>
-	.feature-item:not([hidden]) {
-		display: flex;
-		align-items: baseline;
-		flex-wrap: wrap;
-		gap: 0 0.4em;
-		padding: 0.5em 0;
-	}
-
-	.feature-item:first-of-type {
-		padding-top: 0;
-	}
-
-	.feature-item:target {
-		outline: solid 2px transparent;
-		border-radius: var(--border-radius);
-		animation-name: blink-border;
-		animation-duration: 1.5s;
-		animation-iteration-count: 2;
-		scroll-margin-top: 64px;
+	.feature-item {
+		&:not([hidden]) {
+			display: flex;
+			align-items: baseline;
+			flex-wrap: wrap;
+			gap: 0 0.4em;
+			padding: 0.5em 0;
+		}
+		&:nth-child(1 of .feature-item:not([hidden])) {
+			padding-top: 0;
+		}
 	}
 </style>
