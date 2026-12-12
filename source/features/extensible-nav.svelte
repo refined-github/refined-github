@@ -24,7 +24,7 @@
 					aria-current={isSelected ? 'page' : undefined}
 				>
 					<DomChef as={tab.icon} />
-					<span class:d-none={!hasLabel} data-content={tab.label}>
+					<span hidden={!hasLabel} data-content={tab.label}>
 						{tab.label}
 					</span>
 					<TabCounter counter={tab.counter} />
