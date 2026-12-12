@@ -1,5 +1,5 @@
-/* Hidden via the component class, restored via content script CSS (applies to Firefox and Safari) */
-nav.rgh-extensible-nav-hidden {
+/* Hidden via .d-none, restored via content script CSS (applies to Firefox and Safari) */
+nav.rgh-extensible-nav.d-none {
 	display: flex !important;
 }
 
