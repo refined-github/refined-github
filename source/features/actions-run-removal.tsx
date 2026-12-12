@@ -5,12 +5,12 @@ import * as pageDetect from 'github-url-detection';
 import SquareCircleIcon from 'octicons-plain-react/SquareCircle';
 import StopIcon from 'octicons-plain-react/Stop';
 import TrashIcon from 'octicons-plain-react/Trash';
-import {$, $optional, closestElement} from 'select-dom';
+import {$, $optional, closestElement, elementExists} from 'select-dom';
 
 import {withTooltipRef} from '../components/tooltip.js';
 import features from '../feature-manager.js';
 import withMenuOpen from '../github-helpers/with-menu-open.js';
-import {has, is} from '../helpers/css-selectors.js';
+import {has} from '../helpers/css-selectors.js';
 import observe from '../helpers/selector-observer.js';
 
 // TODO [2027-05-27]: Drop
@@ -38,19 +38,17 @@ function addQuickButtonsLegacy(contextMenuIcon: HTMLElement): void {
 	rightControlsContainer.prepend(menuItem);
 }
 
-const workflowDeleteOrStop = 'li' + has('.octicon-trash, .octicon-stop');
+let canUserManageWorkflows: boolean;
 
-async function addQuickButtons(statusIcon: HTMLElement): Promise<void> {
-	const workflowRun = closestElement('li', statusIcon);
-	const menuButton = $('button:has(> .octicon-kebab-horizontal)', workflowRun);
-	// It might be missing if the user has no write access to this repo
-	const menuItem = await withMenuOpen(menuButton, menu => $optional(workflowDeleteOrStop, menu));
-	if (!menuItem) {
+function addQuickButtons(statusIcon: SVGElement): void {
+	canUserManageWorkflows ??= elementExists('[data-component="PH_Actions"]');
+	if (!canUserManageWorkflows) {
 		features.unload(import.meta.url);
 		return;
 	}
 
-	const actionBar = menuButton.parentElement!;
+	const workflowRun = closestElement('li', statusIcon);
+	const actionBar = $('[class*="ActionBar"]', workflowRun);
 	// Classes can be reset if filters change
 	Object.assign(actionBar.style, {
 		flexDirection: 'column',
@@ -60,18 +58,25 @@ async function addQuickButtons(statusIcon: HTMLElement): Promise<void> {
 		paddingBottom: getComputedStyle(actionBar).paddingTop,
 	});
 
+	const isWorkflowRunStoppable = statusIcon.matches(['.octicon-dot-fill', '[class*="Spinner"]']);
 	const button = (
 		<button
-			ref={withTooltipRef({label: menuItem.textContent.trim(), direction: 'e'})}
+			ref={withTooltipRef({
+				label: isWorkflowRunStoppable ? 'Stop workflow run' : 'Delete workflow run',
+				direction: 'e',
+			})}
 			className="Button Button--iconOnly Button--invisible rgh-actions-run-removal"
 			style={{order: '1'}}
 			type="button"
-			onClick={async () =>
-				withMenuOpen(menuButton, menu => {
-					$(workflowDeleteOrStop, menu).click();
-				})}
+			onClick={() => {
+				// Menu button can be re-rendered if filters change
+				const menuButton = $('button:has(> .octicon-kebab-horizontal)', workflowRun);
+				void withMenuOpen(menuButton, menu => {
+					$('li' + has('.octicon-trash', '.octicon-stop'), menu).click();
+				});
+			}}
 		>
-			{menuItem.matches(':has(.octicon-stop)') ? <StopIcon /> : <TrashIcon />}
+			{isWorkflowRunStoppable ? <StopIcon /> : <TrashIcon />}
 		</button>
 	);
 
@@ -86,11 +91,7 @@ async function addQuickButtons(statusIcon: HTMLElement): Promise<void> {
 
 function init(signal: AbortSignal): void {
 	observe('#partial-actions-workflow-runs .Box-row details .octicon-kebab-horizontal', addQuickButtonsLegacy, {signal});
-	observe(
-		'section[aria-label^="Workflow runs"] li > div:nth-child(2) ' + is('.octicon', '[data-component="Spinner"]'),
-		addQuickButtons,
-		{signal},
-	);
+	observe('section[aria-label^="Workflow runs"] li > div:nth-child(2) svg', addQuickButtons, {signal});
 }
 
 void features.add(import.meta.url, {
