@@ -8,7 +8,7 @@ import observe from '../helpers/selector-observer.js';
 
 function linkify(reactor: Element): void {
 	const username = $('[class^="ReactorLogin"]', reactor).textContent.trim();
-	wrap(reactor, <a className="color-fg-default fgColor-default" href={'/' + username} />);
+	wrap(reactor, <a href={'/' + username} className="ActionListItem" style={{textDecoration: 'none'}} />);
 }
 
 function init(): void {
