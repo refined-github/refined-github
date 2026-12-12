@@ -11,7 +11,7 @@ function linkify(reactorList: HTMLElement): void {
 	reactorList.style.gap = '0';
 	for (const reactor of reactorList.children) {
 		const username = $('[class^="ReactorLogin"]', reactor).textContent.trim();
-		wrap(reactor, <a href={'/' + username} className="ActionListItem p-1 tmp-1" style={{textDecoration: 'none'}} />);
+		wrap(reactor, <a href={'/' + username} className="ActionListItem p-1 tmp-1 no-underline" />);
 	}
 }
 
