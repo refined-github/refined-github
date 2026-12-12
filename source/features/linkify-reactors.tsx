@@ -6,13 +6,16 @@ import features from '../feature-manager.js';
 import {wrap} from '../helpers/dom-utils.js';
 import observe from '../helpers/selector-observer.js';
 
-function linkify(reactor: Element): void {
-	const username = $('[class^="ReactorLogin"]', reactor).textContent.trim();
-	wrap(reactor, <a href={'/' + username} className="ActionListItem" style={{textDecoration: 'none'}} />);
+function linkify(reactors: Element): void {
+	reactors.classList.add('p-1', 'tmp-1', 'gap-1');
+	for (const reactor of reactors.children) {
+		const username = $('[class^="ReactorLogin"]', reactor).textContent.trim();
+		wrap(reactor, <a href={'/' + username} className="ActionListItem p-1 tmp-1" style={{textDecoration: 'none'}} />);
+	}
 }
 
 function init(): void {
-	observe('li[class^="Reactor"]', linkify);
+	observe('ul[class^="ReactorList"]', linkify);
 }
 
 void features.add(import.meta.url, {
