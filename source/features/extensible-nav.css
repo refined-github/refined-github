@@ -86,14 +86,14 @@ nav.rgh-extensible-nav {
 			&::after {
 				content: '';
 				position: absolute;
-				right: 50%;
+				right: 0;
 				bottom: calc(50% - var(--base-size-24));
 				z-index: 1;
 				width: 100%;
 				height: 2px;
 				border-radius: var(--borderRadius-medium);
 				background: var(--underlineNav-borderColor-active, fuchsia);
-				translate: 50% -50%;
+				transform: none !important;
 			}
 		}
 	}
