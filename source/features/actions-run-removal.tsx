@@ -2,7 +2,6 @@ import './actions-run-removal.css';
 
 import React from 'dom-chef';
 import * as pageDetect from 'github-url-detection';
-import SquareCircleIcon from 'octicons-plain-react/SquareCircle';
 import StopIcon from 'octicons-plain-react/Stop';
 import TrashIcon from 'octicons-plain-react/Trash';
 import {$, $optional, closestElement, elementExists} from 'select-dom';
@@ -12,31 +11,6 @@ import features from '../feature-manager.js';
 import withMenuOpen from '../github-helpers/with-menu-open.js';
 import {has} from '../helpers/css-selectors.js';
 import observe from '../helpers/selector-observer.js';
-
-// TODO [2027-05-27]: Drop
-function addQuickButtonsLegacy(contextMenuIcon: HTMLElement): void {
-	const contextMenuDetails = closestElement('details', contextMenuIcon);
-
-	// It might be missing if the user has no write access to this repo
-	const menuItem = $optional([
-		'form[action$="/cancel"]',
-		'li:has(> button[data-show-dialog-id^="delete-workflow-run"])',
-	], contextMenuDetails)?.cloneNode(true) as HTMLElement;
-	if (!menuItem) {
-		features.unload(import.meta.url);
-		return;
-	}
-
-	const button = $('button', menuItem);
-	button.ariaLabel = button.textContent.trim();
-	button.replaceChildren(menuItem.tagName === 'FORM' ? <SquareCircleIcon /> : <TrashIcon />);
-	button.classList = 'timeline-comment-action color-fg-muted btn-link rgh-actions-run-removal p-1';
-	$('summary', contextMenuDetails).classList.add('p-1');
-	const rightControlsContainer = contextMenuDetails.parentElement!;
-	// Prepending so that the cloned dialog opens instead of the one inside the menu, as it is hidden when the menu is closed
-	rightControlsContainer.classList.add('d-flex', 'flex-column-reverse', 'mt-n2', 'mb-n2');
-	rightControlsContainer.prepend(menuItem);
-}
 
 let canUserManageWorkflows: boolean;
 
@@ -90,7 +64,6 @@ function addQuickButtons(statusIcon: SVGElement): void {
 }
 
 function init(signal: AbortSignal): void {
-	observe('#partial-actions-workflow-runs .Box-row details .octicon-kebab-horizontal', addQuickButtonsLegacy, {signal});
 	observe('section[aria-label^="Workflow runs"] li > div:nth-child(2) svg', addQuickButtons, {signal});
 }
 
