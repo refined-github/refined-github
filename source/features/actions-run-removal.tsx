@@ -13,7 +13,7 @@ import withMenuOpen from '../github-helpers/with-menu-open.js';
 import {has} from '../helpers/css-selectors.js';
 import observe from '../helpers/selector-observer.js';
 
-function deleteOrStopWorkflowRun(event: DelegateEvent<MouseEvent, HTMLButtonElement>): void {
+function deleteOrCancelWorkflowRun(event: DelegateEvent<MouseEvent, HTMLButtonElement>): void {
 	const actionBar = event.delegateTarget.parentElement!;
 	const menuButton = $('button:has(> .octicon-kebab-horizontal)', actionBar);
 	void withMenuOpen(menuButton, menu => {
@@ -23,7 +23,7 @@ function deleteOrStopWorkflowRun(event: DelegateEvent<MouseEvent, HTMLButtonElem
 
 let canUserManageWorkflows: boolean;
 
-function addStopOrDeleteButtons(statusIcon: SVGElement): void {
+function addCancelOrDeleteButtons(statusIcon: SVGElement): void {
 	canUserManageWorkflows ??= elementExists('[data-component="PH_Actions"]');
 	if (!canUserManageWorkflows) {
 		features.unload(import.meta.url);
@@ -41,18 +41,18 @@ function addStopOrDeleteButtons(statusIcon: SVGElement): void {
 		paddingBottom: getComputedStyle(actionBar).paddingTop,
 	});
 
-	const isWorkflowRunStoppable = statusIcon.matches(['.octicon-dot-fill', '[class*="Spinner"]']);
+	const isWorkflowRunCancellable = statusIcon.matches(['.octicon-dot-fill', '[class*="Spinner"]']);
 	const newButton = (
 		<button
 			ref={withTooltipRef({
-				label: isWorkflowRunStoppable ? 'Stop workflow run' : 'Delete workflow run',
+				label: isWorkflowRunCancellable ? 'Cancel run' : 'Delete workflow run',
 				direction: 'e',
 			})}
 			className="Button Button--iconOnly Button--invisible rgh-actions-run-removal"
 			style={{order: '1'}}
 			type="button"
 		>
-			{isWorkflowRunStoppable ? <StopIcon /> : <TrashIcon />}
+			{isWorkflowRunCancellable ? <StopIcon /> : <TrashIcon />}
 		</button>
 	);
 
@@ -66,8 +66,8 @@ function addStopOrDeleteButtons(statusIcon: SVGElement): void {
 }
 
 function init(signal: AbortSignal): void {
-	observe('section[aria-label^="Workflow runs"] li > div:nth-child(2) svg', addStopOrDeleteButtons, {signal});
-	delegate('.rgh-actions-run-removal', 'click', deleteOrStopWorkflowRun, {signal});
+	observe('section[aria-label^="Workflow runs"] li > div:nth-child(2) svg', addCancelOrDeleteButtons, {signal});
+	delegate('.rgh-actions-run-removal', 'click', deleteOrCancelWorkflowRun, {signal});
 }
 
 void features.add(import.meta.url, {
