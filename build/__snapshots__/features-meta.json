@@ -445,7 +445,7 @@
 	},
 	{
 		"id": "linkify-reactors",
-		"description": "Makes rows in the reactor list clickable, linking to user profiles.",
+		"description": "Makes the list of reacting users clickable.",
 		"screenshot": "https://github.com/user-attachments/assets/4c2d95d8-2ff7-4b02-97ca-6cf5509b207c"
 	},
 	{
