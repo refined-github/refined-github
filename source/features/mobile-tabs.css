@@ -4,15 +4,15 @@
 			padding: 0;
 		}
 
-		.UnderlineNav {
+		.rgh-extensible-nav {
 			padding-inline: var(--base-size-16, 16px);
 			padding-block: 5px var(--control-medium-gap, 8px);
 
-			.UnderlineNav-body {
+			ul {
 				align-items: stretch;
 			}
 
-			.UnderlineNav-item {
+			a {
 				display: grid;
 				min-width: 50px;
 				grid:
@@ -32,12 +32,11 @@
 					);
 				}
 
-				&.selected::after {
+				&[aria-current]::after {
 					bottom: -9px !important;
 				}
 
-				&:not(:has(.Counter)),
-				&:has([hidden]) {
+				&:not(:has(.rgh-extensible-nav-counter)) {
 					grid-template-areas:
 						'icon icon'
 						'title title';
@@ -48,7 +47,7 @@
 				}
 
 				[data-content] {
-					display: block !important; /* Override `.d-none` if present */
+					display: block !important; /* Override `[hidden]` if present */
 					grid-area: title;
 					line-height: 1;
 					margin-top: 5px;
@@ -71,7 +70,7 @@
 					justify-self: end;
 				}
 
-				.Counter {
+				.rgh-extensible-nav-counter {
 					grid-area: counter;
 					background: none;
 					padding: 0;
