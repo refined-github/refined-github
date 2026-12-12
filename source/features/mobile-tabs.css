@@ -32,7 +32,7 @@
 					);
 				}
 
-				&[aria-current]:not([aria-current='false'])::after {
+				&[aria-current]::after {
 					bottom: -9px !important;
 				}
 

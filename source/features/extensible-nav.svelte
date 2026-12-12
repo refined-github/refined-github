@@ -9,11 +9,11 @@
 	<ul>
 		{#each $tabs as tab (tab.id)}
 			{@const id = `rgh-extensible-nav-${tab.id}`}
-			{@const ariaCurrent = tab.id === $selectedId ? 'page' : undefined}
+			{@const isSelected = tab.id === $selectedId}
 			<!-- Always show label if selected -->
-			{@const hasLabel = !tab.demoted || ariaCurrent}
+			{@const hasLabel = !tab.demoted || isSelected}
 			{@const tooltip = tab.tooltip ?? (hasLabel ? undefined : tab.label)}
-			<!-- Keep it demoted even if it has a forced label due to `aria-current` -->
+			<!-- Keep it demoted even if it has a forced label due to `isSelected` -->
 			<li class:demoted={tab.demoted} hidden={tab.removed}>
 				<a
 					{id}
@@ -21,11 +21,9 @@
 					data-turbo-frame="repo-content-turbo-frame"
 					data-react-nav={tab.reactNav}
 					aria-labelledby={tooltip ? `${id}-tooltip` : undefined}
-					aria-current={ariaCurrent}
+					aria-current={isSelected ? 'page' : undefined}
 				>
-					<span>
-						<DomChef as={tab.icon} />
-					</span>
+					<DomChef as={tab.icon} />
 					<!-- Don't use [hidden] because Svelte won't render it at all -->
 					<span
 						class:rgh-extensible-nav-label-hidden={!hasLabel}
@@ -47,13 +45,6 @@
 	</ul>
 </nav>
 <style>
-	a {
-		min-height: 1lh;
-		gap: 8px;
-	}
-	li.demoted:nth-child(1 of li.demoted) {
-		margin-left: 16px;
-	}
 	nav {
 		display: flex;
 		justify-content: space-between;
@@ -61,10 +52,10 @@
 		padding-inline: var(--base-size-16);
 		overflow: auto hidden;
 		box-shadow: inset 0 -1px 0 var(--borderColor-muted, fuchsia);
-	}
 
-	nav.rgh-extensible-nav-hidden {
-		display: none;
+		&.rgh-extensible-nav-hidden {
+			display: none;
+		}
 	}
 
 	ul {
@@ -78,6 +69,8 @@
 		position: relative;
 		display: flex;
 		align-items: center;
+		min-height: 1lh;
+		gap: 8px;
 		padding: 0 var(--control-medium-paddingInline-condensed);
 		border-radius: var(--borderRadius-medium);
 		color: var(--fgColor-default, fuchsia);
@@ -86,66 +79,68 @@
 		text-align: center;
 		white-space: nowrap;
 		cursor: pointer;
-	}
 
-	/* Larger hit area */
-	a::before {
-		content: '';
-		position: absolute;
-		top: 50%;
-		left: 50%;
-		width: 100%;
-		height: 100%;
-		min-height: 48px;
-		translate: -50% -50%;
-	}
+		/* Larger hit area */
+		&::before {
+			content: '';
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 100%;
+			height: 100%;
+			min-height: 48px;
+			translate: -50% -50%;
+		}
 
-	/* Reserve the width of the bold label so the tab doesn't resize when selected */
-	a [data-content]::before {
-		content: attr(data-content);
-		display: block;
-		height: 0;
-		font-weight: var(--base-text-weight-semibold);
-		visibility: hidden;
-	}
+		/* Reserve the width of the bold label so the tab doesn't resize when selected */
+		[data-content]::before {
+			content: attr(data-content);
+			display: block;
+			height: 0;
+			font-weight: var(--base-text-weight-semibold);
+			visibility: hidden;
+		}
 
-	a:hover,
-	a:focus-visible {
-		color: var(--fgColor-default, fuchsia);
-		text-decoration: none;
-	}
+		&:hover,
+		&:focus-visible {
+			color: var(--fgColor-default, fuchsia);
+			text-decoration: none;
+		}
 
-	@media (pointer: fine) {
-		a:hover {
-			background: var(--control-transparent-bgColor-hover, fuchsia);
-			transition: background 0.12s ease-out;
+		@media (pointer: fine) {
+			&:hover {
+				background: var(--control-transparent-bgColor-hover, fuchsia);
+				transition: background 0.12s ease-out;
+			}
+		}
+
+		&[aria-current] {
+			color: var(--fgColor-default, fuchsia);
+			font-weight: var(--base-text-weight-semibold);
+
+			&::after {
+				content: '';
+				position: absolute;
+				right: 0;
+				bottom: calc(50% - var(--base-size-24));
+				z-index: 1;
+				width: 100%;
+				height: 2px;
+				border-radius: var(--borderRadius-medium);
+				background: var(--underlineNav-borderColor-active, fuchsia);
+				transform: none !important;
+			}
+		}
+
+		:global(svg) {
+			margin: 0;
+			color: var(--fgColor-muted, fuchsia);
+			fill: var(--fgColor-muted, fuchsia);
 		}
 	}
-
-	a[aria-current]:not([aria-current='false']) {
-		color: var(--fgColor-default, fuchsia);
-		font-weight: var(--base-text-weight-semibold);
+	.demoted:nth-child(1 of .demoted) {
+		margin-left: 16px;
 	}
-
-	a[aria-current]:not([aria-current='false'])::after {
-		content: '';
-		position: absolute;
-		right: 0;
-		bottom: calc(50% - var(--base-size-24));
-		z-index: 1;
-		width: 100%;
-		height: 2px;
-		border-radius: var(--borderRadius-medium);
-		background: var(--underlineNav-borderColor-active, fuchsia);
-		transform: none !important;
-	}
-
-	a > span:first-child {
-		margin: 0;
-		color: var(--fgColor-muted, fuchsia);
-		fill: var(--fgColor-muted, fuchsia);
-	}
-
 	.rgh-extensible-nav-label-hidden {
 		display: none;
 	}
