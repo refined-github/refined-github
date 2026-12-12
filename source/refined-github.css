@@ -97,6 +97,16 @@
 	height: 72px;
 }
 
+/* Make saved replies popup taller (default is 256px) */
+/* Only allow flipping vertically, otherwise the taller popup may move to the side and swap its axes, making it wider instead */
+/* Info: https://github.com/refined-github/refined-github/issues/10109 */
+/* Test: https://github.com/refined-github/refined-github/issues/10109 */
+/* Test: https://github.com/refined-github/refined-github/pull/10438/changes (Submit review) */
+[class*='SelectPanel-Overlay']:has([class*='SavedReplies']) {
+	max-height: 432px;
+	position-try-fallbacks: flip-block;
+}
+
 /* TODO: Move to `release-download-count` after #9806 */
 /* Add hover effect to attachment row on the release page */
 /* Info: https://github.com/refined-github/refined-github/issues/8339 */
