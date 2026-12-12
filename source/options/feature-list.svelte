@@ -50,6 +50,20 @@
 		);
 	});
 
+	$effect(() => {
+		const url = new URL(location.href);
+
+		if (filterText) {
+			url.searchParams.set('q', filterText);
+		} else {
+			url.searchParams.delete('q');
+		}
+
+		if (url.href !== location.href) {
+			history.replaceState(history.state, '', url.href);
+		}
+	});
+
 	const revealSearch: Action = searchField => {
 		if (!searchQuery) {
 			return;
@@ -57,7 +71,6 @@
 
 		const details = closestElement('details', searchField);
 		details.open = true;
-		history.replaceState(null, "", location.pathname);
 	};
 </script>
 
