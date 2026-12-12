@@ -444,6 +444,11 @@
 		"screenshot": "https://github.com/refined-github/refined-github/assets/1402241/d5b67f4e-35c3-45d8-b72c-937b855168c3"
 	},
 	{
+		"id": "linkify-reactors",
+		"description": "Makes the list of reacting users clickable.",
+		"screenshot": "https://github.com/user-attachments/assets/aa74301c-8fad-4225-9bed-cd3e4df238b1"
+	},
+	{
 		"id": "linkify-text",
 		"description": "Makes certain text clickable, like issue references in the issue title and discussion sidebar.",
 		"screenshot": "https://github.com/user-attachments/assets/1d31f695-c198-477e-a3ae-cc0687417a90"
