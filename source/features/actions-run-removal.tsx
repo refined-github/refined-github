@@ -1,5 +1,6 @@
 import './actions-run-removal.css';
 
+import delegate, {type DelegateEvent} from 'delegate-it';
 import React from 'dom-chef';
 import * as pageDetect from 'github-url-detection';
 import StopIcon from 'octicons-plain-react/Stop';
@@ -12,9 +13,17 @@ import withMenuOpen from '../github-helpers/with-menu-open.js';
 import {has} from '../helpers/css-selectors.js';
 import observe from '../helpers/selector-observer.js';
 
+function deleteOrStopWorkflowRun(event: DelegateEvent<MouseEvent, HTMLButtonElement>): void {
+	const actionBar = event.delegateTarget.parentElement!;
+	const menuButton = $('button:has(> .octicon-kebab-horizontal)', actionBar);
+	void withMenuOpen(menuButton, menu => {
+		$('li' + has('.octicon-trash', '.octicon-stop'), menu).click();
+	});
+}
+
 let canUserManageWorkflows: boolean;
 
-function addQuickButtons(statusIcon: SVGElement): void {
+function addStopOrDeleteButtons(statusIcon: SVGElement): void {
 	canUserManageWorkflows ??= elementExists('[data-component="PH_Actions"]');
 	if (!canUserManageWorkflows) {
 		features.unload(import.meta.url);
@@ -33,7 +42,7 @@ function addQuickButtons(statusIcon: SVGElement): void {
 	});
 
 	const isWorkflowRunStoppable = statusIcon.matches(['.octicon-dot-fill', '[class*="Spinner"]']);
-	const button = (
+	const newButton = (
 		<button
 			ref={withTooltipRef({
 				label: isWorkflowRunStoppable ? 'Stop workflow run' : 'Delete workflow run',
@@ -42,29 +51,23 @@ function addQuickButtons(statusIcon: SVGElement): void {
 			className="Button Button--iconOnly Button--invisible rgh-actions-run-removal"
 			style={{order: '1'}}
 			type="button"
-			onClick={() => {
-				// Menu button can be re-rendered if filters change
-				const menuButton = $('button:has(> .octicon-kebab-horizontal)', workflowRun);
-				void withMenuOpen(menuButton, menu => {
-					$('li' + has('.octicon-trash', '.octicon-stop'), menu).click();
-				});
-			}}
 		>
 			{isWorkflowRunStoppable ? <StopIcon /> : <TrashIcon />}
 		</button>
 	);
 
 	// Missing on the first run
-	const currentButton = $optional('.rgh-actions-run-removal', actionBar);
-	if (currentButton) {
-		currentButton.replaceWith(button);
+	const existingButton = $optional('.rgh-actions-run-removal', actionBar);
+	if (existingButton) {
+		existingButton.replaceWith(newButton);
 	} else {
-		actionBar.append(button);
+		actionBar.append(newButton);
 	}
 }
 
 function init(signal: AbortSignal): void {
-	observe('section[aria-label^="Workflow runs"] li > div:nth-child(2) svg', addQuickButtons, {signal});
+	observe('section[aria-label^="Workflow runs"] li > div:nth-child(2) svg', addStopOrDeleteButtons, {signal});
+	delegate('.rgh-actions-run-removal', 'click', deleteOrStopWorkflowRun, {signal});
 }
 
 void features.add(import.meta.url, {
