@@ -7,12 +7,12 @@
 </script>
 
 {#if $counter !== undefined}
-	<span class="Counter">{
+	<span class="rgh-extensible-nav-counter">{
 		typeof $counter === 'number' ? abbreviateNumber($counter) : $counter
 	}</span>
 {/if}
 <style>
-	.Counter {
+	.rgh-extensible-nav-counter {
 		display: inline-block;
 		min-width: var(--base-size-20);
 		margin: 0;

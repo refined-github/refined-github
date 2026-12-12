@@ -5,8 +5,8 @@
 	import Tooltip from '../components/tooltip.svelte';
 </script>
 
-<nav class="UnderlineNav rgh-extensible-nav d-none px-4">
-	<ul class="UnderlineNav-body">
+<nav class="rgh-extensible-nav rgh-extensible-nav-hidden">
+	<ul class="rgh-extensible-nav-body">
 		{#each $tabs as tab (tab.id)}
 			{@const id = `rgh-extensible-nav-${tab.id}`}
 			{@const isSelected = tab.id === $selectedId}
@@ -18,17 +18,20 @@
 				<a
 					{id}
 					href={tab.href}
-					class="UnderlineNav-item"
+					class="rgh-extensible-nav-tab"
 					data-turbo-frame="repo-content-turbo-frame"
 					data-react-nav={tab.reactNav}
 					aria-labelledby={tooltip ? `${id}-tooltip` : undefined}
-					class:selected={isSelected}
+					class:rgh-extensible-nav-tab-selected={isSelected}
 				>
-					<span class="UnderlineNav-octicon">
+					<span class="rgh-extensible-nav-icon">
 						<DomChef as={tab.icon} />
 					</span>
 					<!-- Don't use [hidden] because Svelte won't render it at all -->
-					<span class:d-none={!hasLabel} data-content={tab.label}>
+					<span
+						class:rgh-extensible-nav-label-hidden={!hasLabel}
+						data-content={tab.label}
+					>
 						{tab.label}
 					</span>
 					<TabCounter counter={tab.counter} />
@@ -52,23 +55,27 @@
 	.demoted:nth-child(1 of .demoted) {
 		margin-left: 16px;
 	}
-	/* GitHub's newer Primer stylesheet no longer includes the base `UnderlineNav` and `Counter` styles. Restored here, scoped to the feature (same rules as @primer/css 21) */
-	nav.rgh-extensible-nav {
+	nav {
 		display: flex;
 		justify-content: space-between;
 		min-height: var(--base-size-48);
+		padding-inline: var(--base-size-16);
 		overflow: auto hidden;
 		box-shadow: inset 0 -1px 0 var(--borderColor-muted, fuchsia);
 	}
 
-	.UnderlineNav-body {
+	.rgh-extensible-nav-hidden {
+		display: none;
+	}
+
+	.rgh-extensible-nav-body {
 		display: flex;
 		align-items: center;
 		gap: var(--control-medium-gap);
 		list-style: none;
 	}
 
-	.UnderlineNav-item {
+	.rgh-extensible-nav-tab {
 		position: relative;
 		display: flex;
 		align-items: center;
@@ -83,7 +90,7 @@
 	}
 
 	/* Larger hit area */
-	.UnderlineNav-item::before {
+	.rgh-extensible-nav-tab::before {
 		content: '';
 		position: absolute;
 		top: 50%;
@@ -95,7 +102,7 @@
 	}
 
 	/* Reserve the width of the bold label so the tab doesn't resize when selected */
-	.UnderlineNav-item [data-content]::before {
+	.rgh-extensible-nav-tab [data-content]::before {
 		content: attr(data-content);
 		display: block;
 		height: 0;
@@ -103,27 +110,27 @@
 		visibility: hidden;
 	}
 
-	.UnderlineNav-item:hover,
-	.UnderlineNav-item:focus-visible {
+	.rgh-extensible-nav-tab:hover,
+	.rgh-extensible-nav-tab:focus-visible {
 		color: var(--fgColor-default, fuchsia);
 		text-decoration: none;
 	}
 
 	@media (pointer: fine) {
-		.UnderlineNav-item:hover {
+		.rgh-extensible-nav-tab:hover {
 			background: var(--control-transparent-bgColor-hover, fuchsia);
 			transition: background 0.12s ease-out;
 		}
 	}
 
-	.UnderlineNav-item.selected,
-	.UnderlineNav-item[aria-current]:not([aria-current='false']) {
+	.rgh-extensible-nav-tab.rgh-extensible-nav-tab-selected,
+	.rgh-extensible-nav-tab[aria-current]:not([aria-current='false']) {
 		color: var(--fgColor-default, fuchsia);
 		font-weight: var(--base-text-weight-semibold);
 	}
 
-	.UnderlineNav-item.selected::after,
-	.UnderlineNav-item[aria-current]:not([aria-current='false'])::after {
+	.rgh-extensible-nav-tab.rgh-extensible-nav-tab-selected::after,
+	.rgh-extensible-nav-tab[aria-current]:not([aria-current='false'])::after {
 		content: '';
 		position: absolute;
 		right: 0;
@@ -136,9 +143,13 @@
 		transform: none !important;
 	}
 
-	.UnderlineNav-octicon {
+	.rgh-extensible-nav-icon {
 		margin: 0;
 		color: var(--fgColor-muted, fuchsia);
 		fill: var(--fgColor-muted, fuchsia);
+	}
+
+	.rgh-extensible-nav-label-hidden {
+		display: none;
 	}
 </style>
