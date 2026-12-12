@@ -35,7 +35,7 @@ export function buildRepoUrl<S extends string>(
 export function getForkedRepo(): `${string}/${string}` | undefined {
 	// TODO: Drop octolytics in May 2027
 	const meta = $optional('meta[name="octolytics-dimension-repository_parent_nwo"]')?.content
-		?? $optional<HTMLAnchorElement>('[data-testid="fork-parent"] a')?.pathname.slice(1);
+		?? $optional('[data-testid="fork-parent"] a')?.pathname.slice(1);
 	return meta as `${string}/${string}` | undefined;
 }
 
