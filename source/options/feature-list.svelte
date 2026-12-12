@@ -29,25 +29,34 @@
 		importedFeatures.includes(feature.id)
 	);
 
-	// Highlight the matches after the DOM has been filtered
 	$effect(() => {
 		// Firefox <140 lacks the Custom Highlight API
 		if (!list || !('highlights' in CSS)) {
 			return;
 		}
 
-		// `keywords` is read here, not inside the helper, so the effect keeps reacting to it even when no item is visible
-		return highlightText(
-			'feature-search',
-			querySelectorAllOptional(
-				':scope .feature-item:not([hidden]) ' + is(
-					'.feature-name',
-					'.description',
+		let cleanup: (() => void) | undefined;
+		function update(): void {
+			cleanup?.();
+			cleanup = highlightText(
+				'feature-search',
+				querySelectorAllOptional(
+					':scope .feature-item:not([hidden]) ' + is(
+						'.feature-name',
+						'.description',
+					),
+					list,
 				),
-				list,
-			),
-			keywords,
-		);
+				keywords,
+			);
+		}
+
+		update();
+		globalThis.addEventListener('rgh:update-count', update);
+		return () => {
+			globalThis.removeEventListener('rgh:update-count', update);
+			cleanup?.();
+		};
 	});
 
 	$effect(() => {
