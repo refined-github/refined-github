@@ -24,7 +24,9 @@
 					aria-labelledby={tooltip ? `${id}-tooltip` : undefined}
 					class:selected={isSelected}
 				>
-					<DomChef as={tab.icon} class="UnderlineNav-octicon" />
+					<span class="UnderlineNav-octicon">
+						<DomChef as={tab.icon} />
+					</span>
 					<!-- Don't use [hidden] because Svelte won't render it at all -->
 					<span class:d-none={!hasLabel} data-content={tab.label}>
 						{tab.label}
@@ -47,11 +49,98 @@
 		min-height: 1lh;
 		gap: 8px;
 
-		:global(svg, .Counter) {
+		.UnderlineNav-octicon {
 			margin: 0;
 		}
 	}
 	.demoted:nth-child(1 of .demoted) {
 		margin-left: 16px;
+	}
+	/* GitHub's newer Primer stylesheet no longer includes the base `UnderlineNav` and `Counter` styles. Restored here, scoped to the feature (same rules as @primer/css 21) */
+	nav.rgh-extensible-nav {
+		display: flex;
+		justify-content: space-between;
+		min-height: var(--base-size-48);
+		overflow: auto hidden;
+		box-shadow: inset 0 -1px 0 var(--borderColor-muted, fuchsia);
+
+		.UnderlineNav-body {
+			display: flex;
+			align-items: center;
+			gap: var(--control-medium-gap);
+			list-style: none;
+		}
+
+		.UnderlineNav-item {
+			position: relative;
+			display: flex;
+			align-items: center;
+			padding: 0 var(--control-medium-paddingInline-condensed);
+			border-radius: var(--borderRadius-medium);
+			color: var(--fgColor-default, fuchsia);
+			font-size: var(--text-body-size-medium);
+			line-height: 30px;
+			text-align: center;
+			white-space: nowrap;
+			cursor: pointer;
+
+			/* Larger hit area */
+			&::before {
+				content: '';
+				position: absolute;
+				top: 50%;
+				left: 50%;
+				width: 100%;
+				height: 100%;
+				min-height: 48px;
+				translate: -50% -50%;
+			}
+
+			/* Reserve the width of the bold label so the tab doesn't resize when selected */
+			[data-content]::before {
+				content: attr(data-content);
+				display: block;
+				height: 0;
+				font-weight: var(--base-text-weight-semibold);
+				visibility: hidden;
+			}
+
+			&:hover,
+			&:focus-visible {
+				color: var(--fgColor-default, fuchsia);
+				text-decoration: none;
+			}
+
+			@media (pointer: fine) {
+				&:hover {
+					background: var(--control-transparent-bgColor-hover, fuchsia);
+					transition: background 0.12s ease-out;
+				}
+			}
+
+			&.selected,
+			&[aria-current]:not([aria-current='false']) {
+				color: var(--fgColor-default, fuchsia);
+				font-weight: var(--base-text-weight-semibold);
+
+				&::after {
+					content: '';
+					position: absolute;
+					right: 0;
+					bottom: calc(50% - var(--base-size-24));
+					z-index: 1;
+					width: 100%;
+					height: 2px;
+					border-radius: var(--borderRadius-medium);
+					background: var(--underlineNav-borderColor-active, fuchsia);
+					transform: none !important;
+				}
+			}
+		}
+
+		.UnderlineNav-octicon {
+			color: var(--fgColor-muted, fuchsia);
+			fill: var(--fgColor-muted, fuchsia);
+		}
 	}
 </style>
