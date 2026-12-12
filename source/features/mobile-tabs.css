@@ -8,11 +8,11 @@
 			padding-inline: var(--base-size-16, 16px);
 			padding-block: 5px var(--control-medium-gap, 8px);
 
-			.rgh-extensible-nav-body {
+			ul {
 				align-items: stretch;
 			}
 
-			.rgh-extensible-nav-tab {
+			a {
 				display: grid;
 				min-width: 50px;
 				grid:
@@ -32,7 +32,7 @@
 					);
 				}
 
-				&.rgh-extensible-nav-tab-selected::after {
+				&[aria-current]:not([aria-current='false'])::after {
 					bottom: -9px !important;
 				}
 

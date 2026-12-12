@@ -12,7 +12,7 @@
 	}</span>
 {/if}
 <style>
-	.rgh-extensible-nav-counter {
+	span.rgh-extensible-nav-counter {
 		display: inline-block;
 		min-width: var(--base-size-20);
 		margin: 0;
