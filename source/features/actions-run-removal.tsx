@@ -55,6 +55,7 @@ async function addQuickButtons(statusIcon: HTMLElement): Promise<void> {
 	Object.assign(actionBar.style, {
 		flexDirection: 'column',
 		alignItems: 'flex-end',
+		justifyContent: 'flex-start',
 		gap: '0',
 		paddingBottom: getComputedStyle(actionBar).paddingTop,
 	});
