@@ -67,7 +67,7 @@ export default defineConfig([
 			'unicorn/prefer-dom-node-html-methods': 'off', // TODO: 2027
 			'unicorn/prefer-iterator-to-array': 'off', // TODO: 2027
 			'unicorn/prefer-ternary': 'off', // Not always better
-			'unicorn/single-line-block-comment-style': 'off', // No thanks
+			'unicorn/single-line-block-comment-style': ['error', 'single-line'],
 
 			// Customized
 			'unicorn/prefer-query-selector': ['error', {allowWithVariables: true}],
@@ -93,7 +93,6 @@ export default defineConfig([
 			'@typescript-eslint/no-use-before-define': 'error',
 			'refined-github/avoid-backlinks': 'error',
 			'refined-github/prefer-selector-helper': 'error',
-			'refined-github/no-template-concatenation': 'error',
 
 			'@typescript-eslint/no-deprecated': 'off', // Reports on JSX type, can never enable
 			'@typescript-eslint/no-unsafe-assignment': 'off',
@@ -144,7 +143,7 @@ export default defineConfig([
 			'css/no-important': 'off', // Intentionally used to override GitHub styles
 			'css/use-baseline': 'off', // We support the latest browsers only
 			'unicorn/single-line-block-comment-style': ['error', 'single-line'],
-			'unicorn/no-adjacent-block-comments': 'off', // Each comment explains the rule right below it
+			'unicorn/no-adjacent-block-comments': 'off', // Less readable for our CSS style
 			'unicorn/name-replacements': ['error', {...nameReplacements, checkVariables: false}], // Class names come from GitHub, only check filenames
 			'css/no-invalid-properties': ['error', {
 				allowUnknownVariables: true,

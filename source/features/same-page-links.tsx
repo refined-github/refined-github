@@ -58,8 +58,4 @@ void features.add(import.meta.url, {
 	init,
 });
 
-/*
-
-Test URLs found inline
-
-*/
+/* Test URLs found inline */

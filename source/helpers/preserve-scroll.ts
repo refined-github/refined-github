@@ -3,9 +3,7 @@ export default function preserveScroll(
 ): VoidFunction {
 	const originalPosition = anchor.getBoundingClientRect().top;
 
-	/**
-	Resets the previously-saved scroll
-	*/
+	/** Resets the previously-saved scroll */
 	return () => {
 		requestAnimationFrame(() => {
 			const newPosition = anchor.getBoundingClientRect().top;
