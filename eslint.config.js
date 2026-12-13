@@ -8,6 +8,16 @@ import selectDom from 'select-dom/eslint-plugin';
 import refinedGithubPlugin from './eslint-rules/index.js';
 import restrictedSyntax from './eslint-rules/restricted-syntax.js';
 
+const nameReplacements = {
+	replacements: {
+		utils: false,
+		props: false,
+		ref: false,
+		nav: false,
+		repo: false, // No https://github.com/sindresorhus/eslint-plugin-unicorn/issues/3404
+	},
+};
+
 export default defineConfig([
 	globalIgnores(['safari', 'package-lock.json', 'build/__snapshots__']),
 	...eslintConfigXo({
@@ -62,18 +72,7 @@ export default defineConfig([
 			// Customized
 			'unicorn/prefer-query-selector': ['error', {allowWithVariables: true}],
 			'unicorn/prefer-short-arrow-method': ['error', 'consistent-as-needed'],
-			'unicorn/name-replacements': [
-				'error',
-				{
-					replacements: {
-						utils: false,
-						props: false,
-						ref: false,
-						nav: false,
-						repo: false, // No https://github.com/sindresorhus/eslint-plugin-unicorn/issues/3404
-					},
-				},
-			],
+			'unicorn/name-replacements': ['error', nameReplacements],
 
 			// Import-x rules customization
 			'import-x/prefer-default-export': 'error',
@@ -146,7 +145,7 @@ export default defineConfig([
 			'css/use-baseline': 'off', // We support the latest browsers only
 			'unicorn/single-line-block-comment-style': 'off', // No thanks
 			'unicorn/no-adjacent-block-comments': 'off', // Each comment explains the rule right below it
-			'unicorn/name-replacements': 'off', // Feature files use `repo`, like the identifiers
+			'unicorn/name-replacements': ['error', {...nameReplacements, checkVariables: false}], // Class names come from GitHub, only check filenames
 			'css/no-invalid-properties': ['error', {
 				allowUnknownVariables: true,
 			}],

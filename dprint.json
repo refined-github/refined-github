@@ -10,8 +10,7 @@
 	],
 	"excludes": [
 		"media/sponsor-*",
-		"safari",
-		"eslint-suppressions.json"
+		"safari"
 	],
 	"useTabs": true,
 	"markup": {
