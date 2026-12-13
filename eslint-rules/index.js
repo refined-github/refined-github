@@ -4,11 +4,13 @@ import cssDocumentation from './css-documentation.js';
 import noUselessFunction from './css-no-useless-function.js';
 import requireFuchsiaFallback from './css-require-fuchsia-fallback.js';
 import sortCompoundSelector from './css-sort-compound-selector.js';
+import noInlineObserveCallback from './no-inline-observe-callback.js';
 import noOptionalChaining from './no-optional-chaining.js';
 import preferSelectorHelper from './prefer-selector-helper.js';
 
 const refinedGithubPlugin = {
 	rules: {
+		'no-inline-observe-callback': noInlineObserveCallback,
 		'no-optional-chaining': noOptionalChaining,
 		'consistent-feature-add': consistentFeatureAdd,
 		'css-documentation': cssDocumentation,
