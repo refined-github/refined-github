@@ -66,8 +66,4 @@ void features.add(import.meta.url, {
 
 void features.addCssFeature(import.meta.url);
 
-/*
-
-Test URLs: Any page
-
-*/
+/* Test URLs: Any page */

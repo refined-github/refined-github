@@ -66,6 +66,7 @@ async function openUnreadNotifications({currentTarget: button}: React.MouseEvent
 	}, {
 		message: 'Loading notifications…',
 		doneMessage: false,
+		// eslint-disable-next-line unicorn/prefer-await -- Readability
 	}).finally(() => {
 		button.disabled = false;
 	});
@@ -123,8 +124,4 @@ void features.add(import.meta.url, {
 	init: onetime(initOnce),
 });
 
-/*
-
-Test URLs: anywhere :)
-
-*/
+/* Test URLs: anywhere :) */

@@ -15,11 +15,14 @@ import GetTagsOnCommit from './tags-on-commits-list.gql';
 
 type CommitTags = Record<string, Set<string>>;
 
-async function getTags(lastCommit: string, after?: string, tags: CommitTags = {}): Promise<CommitTags> {
+async function getTags(
+	lastCommit: string,
+	{after, tags = {}}: {after?: string; tags?: CommitTags} = {},
+): Promise<CommitTags> {
 	const {repository} = await api.v4(GetTagsOnCommit, {
 		variables: {
 			commit: lastCommit,
-			...after && {after},
+			...(after && {after}),
 		},
 	});
 	const {nodes} = repository.refs;
@@ -48,7 +51,7 @@ async function getTags(lastCommit: string, after?: string, tags: CommitTags = {}
 	}
 
 	// eslint-disable-next-line unicorn/no-useless-recursion -- Not much better
-	return getTags(lastCommit, repository.refs.pageInfo.endCursor, tags);
+	return getTags(lastCommit, {after: repository.refs.pageInfo.endCursor, tags});
 }
 
 function renderTags(commit: HTMLElement, tags: Set<string>): void {

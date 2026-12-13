@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/no-null -- `RuleTester` requires `output: null` when there is no autofix */
 import {run} from 'eslint-vitest-rule-tester';
 import path from 'node:path';
 import process from 'node:process';

@@ -12,6 +12,8 @@ import SearchQuery from '../github-helpers/search-query.js';
 import observe from '../helpers/selector-observer.js';
 import HasChecks from './pr-filters.gql';
 
+const nonBreakingSpace = '\u{A0}';
+
 const reviewsFilterSelector = '#reviews-select-menu';
 
 type FilterLink = {href: string; isSelected: boolean};
@@ -78,7 +80,7 @@ async function addChecksFilter(reviewsFilter: HTMLElement): Promise<void> {
 	const checksFilter = reviewsFilter.cloneNode(true);
 	checksFilter.id = '';
 
-	$('summary', checksFilter).firstChild!.textContent = 'Checks\u{A0}'; // Only replace text node, keep caret
+	$('summary', checksFilter).firstChild!.textContent = `Checks${nonBreakingSpace}`; // Only replace text node, keep caret
 	$('.SelectMenu-title', checksFilter).textContent = 'Filter by checks status';
 
 	const dropdown = $('.SelectMenu-list', checksFilter);
