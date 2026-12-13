@@ -14,7 +14,7 @@ const nameReplacements = {
 		props: false,
 		ref: false,
 		nav: false,
-		repo: false, // No https://github.com/sindresorhus/eslint-plugin-unicorn/issues/3404
+		repo: false,
 	},
 };
 
