@@ -20,12 +20,12 @@ const preferredMessage =
 // Reads from path like assets/features/NAME.js
 export function parseFeatureNameFromStack(stack: string = new Error('stack').stack!): FeatureId | undefined {
 	// The stack may show other features due to cross-feature imports, but we want the top-most caller so we need to reverse it
-	const match = stack
-		.split('\n')
-		.toReversed()
-		.join('\n')
-		// eslint-disable-next-line @typescript-eslint/prefer-regexp-exec -- Linear code is best
-		.match(/assets\/features\/(?<id>.+)\.js/);
+	const match = /assets\/features\/(?<id>.+)\.js/.exec(
+		stack
+			.split('\n')
+			.toReversed()
+			.join('\n'),
+	);
 	return match?.groups?.id as FeatureId | undefined;
 }
 

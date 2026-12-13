@@ -4,6 +4,7 @@
 	import delay from '../helpers/delay.js';
 
 	const ping = Promise.race([
+		// eslint-disable-next-line unicorn/prefer-await -- Not in an async context
 		messageRuntime({ping: true}).catch(() => undefined),
 		delay(500),
 	]);

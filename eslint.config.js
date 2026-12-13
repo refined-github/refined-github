@@ -9,7 +9,7 @@ import refinedGithubPlugin from './eslint-rules/index.js';
 import restrictedSyntax from './eslint-rules/restricted-syntax.js';
 
 export default defineConfig([
-	globalIgnores(['safari', 'package-lock.json']),
+	globalIgnores(['safari', 'package-lock.json', 'build/__snapshots__']),
 	...eslintConfigXo({
 		browser: true,
 		gitignore: import.meta.url,
@@ -30,6 +30,7 @@ export default defineConfig([
 	{
 		rules: {
 			'markdown/no-empty-links': 'off', // We use hidden links for documentation
+			'unicorn/no-empty-link-text': 'off', // We use hidden links for documentation
 		},
 	},
 	{
@@ -142,6 +143,9 @@ export default defineConfig([
 		rules: {
 			'css/no-important': 'off', // Intentionally used to override GitHub styles
 			'css/use-baseline': 'off', // We support the latest browsers only
+			'unicorn/single-line-block-comment-style': 'off', // No thanks
+			'unicorn/no-adjacent-block-comments': 'off', // Each comment explains the rule right below it
+			'unicorn/name-replacements': 'off', // Feature files use `repo`, like the identifiers
 			'css/no-invalid-properties': ['error', {
 				allowUnknownVariables: true,
 			}],
@@ -149,6 +153,12 @@ export default defineConfig([
 			'refined-github/css-no-useless-function': 'error',
 			'refined-github/avoid-backlinks': 'error',
 			'cssicorn/no-nesting-with-mixed-specificity': 'off', // TODO: Maybe later
+		},
+	},
+	{
+		files: ['.github/ISSUE_TEMPLATE/*.md'],
+		rules: {
+			'unicorn/filename-case': 'off', // Consistent with the other templates
 		},
 	},
 	{

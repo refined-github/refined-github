@@ -95,6 +95,7 @@
 	}
 
 	const tokenPromise = $derived(validateToken(tokenValue));
+	// eslint-disable-next-line unicorn/prefer-await -- Not in an async context
 	const settled = $derived(tokenPromise.catch(() => undefined));
 	$effect(() => {
 		if (!isEmpty) {
