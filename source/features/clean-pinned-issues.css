@@ -2,13 +2,18 @@ html:not([rgh-OFF-clean-pinned-issues]) {
 	@media (width >= 700px) {
 		div[class*='FilterContainer'] {
 			container-type: inline-size;
+
+			/* GitHub only uses vertical sorting when the list's wrapper is narrow. The list is vertical, so force it */
+			> div:has(> ul[aria-label='Drag and drop pinned issues list.']) {
+				max-width: 767px;
+			}
 		}
 
 		/* Pinned issues list */
 		ul[aria-label='Drag and drop pinned issues list.'] {
 			display: table !important;
-			/* Avoid overflow https://github.com/refined-github/refined-github/issues/9683 */
-			width: 100%;
+			/* Restore the original width, since the wrapper is narrowed below. Also avoids overflow https://github.com/refined-github/refined-github/issues/9683 */
+			width: 100cqw;
 			/* eslint-disable-next-line cssicorn/no-deprecated-features -- Not equivalent */
 			word-break: break-word;
 
