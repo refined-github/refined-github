@@ -75,7 +75,7 @@ async function init(signal: AbortSignal): Promise<void> {
 
 	observe(
 		[
-			'.react-overview-code-button-action-list > ul',
+			'[role="tabpanel"][id$="-panel-local"] > ul', // PR "Code" menu
 			'#local-panel > ul', // TODO [2027-01-01]: Drop after legacy PR files view is removed
 		],
 		addPrPatchDiffLinks,
