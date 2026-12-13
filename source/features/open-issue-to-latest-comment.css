@@ -17,6 +17,6 @@ React reuses these elements when the density changes, so the link must only be a
 
 	/* Same hover color as `Link--muted` */
 	&:has(> .rgh-latest-comment-link:hover) {
-		color: var(--fgColor-accent);
+		color: var(--fgColor-accent, fuchsia);
 	}
 }
