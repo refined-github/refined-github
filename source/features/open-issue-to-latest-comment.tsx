@@ -27,7 +27,11 @@ function linkify(item: HTMLElement): void {
 		url.hash = getHash(type);
 		// Don't move React's nodes: it reuses them when the display density changes and wouldn't be able to remove them
 		if (!elementExists(':scope > .rgh-latest-comment-link', item)) {
-			item.append(<a href={url.href} className="rgh-latest-comment-link" aria-label="Latest comment" />);
+			item.append(
+				<a href={url.href} className="rgh-latest-comment-link">
+					<span className="sr-only">Latest comment</span>
+				</a>,
+			);
 		}
 	}
 }
