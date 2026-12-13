@@ -1,5 +1,5 @@
 import * as pageDetect from 'github-url-detection';
-import {closestElement} from 'select-dom';
+import {$, closestElement} from 'select-dom';
 import {mount} from 'svelte';
 import {CachedFunction} from 'webext-storage-cache';
 
@@ -73,11 +73,12 @@ const repoDates = new CachedFunction('repo-dates', {
 async function addRepoAge(sidebarForksLinkIcon: HTMLElement): Promise<void> {
 	const {createdAt, firstCommitDate, lastCommitsPageUrl} = await repoDates.get();
 	const container = closestElement('.mt-2', sidebarForksLinkIcon);
+	const {className} = $('[data-component="Link"]', container);
 
 	mount(RepoAge, {
 		target: container.parentElement!,
 		anchor: container.nextElementSibling ?? undefined,
-		props: {createdAt, firstCommitDate, lastCommitsPageUrl},
+		props: {className, createdAt, firstCommitDate, lastCommitsPageUrl},
 	});
 }
 
