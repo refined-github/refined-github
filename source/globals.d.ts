@@ -15,7 +15,7 @@ type FeatureId = string & {feature: true};
 interface FeatureMeta {
 	id: FeatureId;
 	description: string;
-	screenshot: string | null; // eslint-disable-line @typescript-eslint/no-restricted-types -- We use `null` in the JSON file
+	screenshot: string | null; // eslint-disable-line unicorn/no-null -- We use `null` in the JSON file
 	css?: true;
 	cssOnly?: true;
 }
@@ -83,6 +83,7 @@ interface HTMLFormControlsCollection {
 
 // Make `element.cloneNode()` preserve its type instead of returning Node
 interface Node extends EventTarget {
+	// eslint-disable-next-line @typescript-eslint/method-signature-style -- Declaration merging requires a method signature
 	cloneNode(deep?: boolean): this;
 }
 

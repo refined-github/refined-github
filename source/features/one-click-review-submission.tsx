@@ -21,7 +21,7 @@ function replaceCheckboxes(originalSubmitButton: HTMLButtonElement): void {
 
 	// Do not use `$$` because elements can be outside `form`
 	// `RadioNodeList` is dynamic, so we need to make a copy
-	const radios = [...form.elements.namedItem('pull_request_review[event]') as RadioNodeList] as HTMLInputElement[];
+	const radios = [...(form.elements.namedItem('pull_request_review[event]') as RadioNodeList)] as HTMLInputElement[];
 	if (radios.length === 0) {
 		throw new Error('Could not find radio buttons');
 	}

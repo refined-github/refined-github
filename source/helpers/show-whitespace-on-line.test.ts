@@ -22,6 +22,7 @@ function serializeDom(element: Element): string {
 				break;
 			}
 
+			// eslint-disable-next-line unicorn/no-null -- `getAttribute` returns `null`
 			case null:
 			default:
 		}

@@ -1,8 +1,4 @@
-/*
-
-This feature is documented at https://github.com/refined-github/refined-github/wiki/Customization
-
-*/
+/* This feature is documented at https://github.com/refined-github/refined-github/wiki/Customization */
 
 import * as pageDetect from 'github-url-detection';
 

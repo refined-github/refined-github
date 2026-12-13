@@ -40,8 +40,4 @@ void features.add(import.meta.url, {
 	init: onetime(initOnce),
 });
 
-/*
-
-Test URL: anywhere
-
-*/
+/* Test URL: anywhere */
