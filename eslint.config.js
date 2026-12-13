@@ -155,6 +155,7 @@ export default defineConfig([
 		},
 	},
 	{
+		// TODO: Drop after https://github.com/sindresorhus/eslint-plugin-unicorn/issues/4092
 		files: ['.github/ISSUE_TEMPLATE/*.md'],
 		rules: {
 			'unicorn/filename-case': 'off', // Consistent with the other templates
