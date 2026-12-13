@@ -1,3 +1,4 @@
+/* eslint-disable no-template-curly-in-string -- Code snippets */
 import {run} from 'eslint-vitest-rule-tester';
 
 import rule from './no-template-concatenation.js';
@@ -7,7 +8,7 @@ run({
 	rule,
 	valid: [
 		'const a = `a${b}c`;',
-		'const a = `${b} and ${c}`;',
+		'const a = `a${b}c${d}e`;',
 		'const a = `plain`;',
 		'const a = html`${b}`;',
 	],
@@ -22,6 +23,10 @@ run({
 		},
 		{
 			code: 'const a = `${b}`;',
+			errors: 1,
+		},
+		{
+			code: 'const a = `${b}:${c}`;',
 			errors: 1,
 		},
 	],

@@ -24,8 +24,7 @@ export function parseFeatureNameFromStack(stack: string = new Error('stack').sta
 		.split('\n')
 		.toReversed()
 		.join('\n');
-	const match = /assets\/features\/(?<id>.+)\.js/.exec(flippedStack);
-	return match?.groups?.id as FeatureId | undefined;
+	return /assets\/features\/(?<id>.+)\.js/.exec(flippedStack)?.groups?.id as FeatureId | undefined;
 }
 
 /* Log errors only once */
