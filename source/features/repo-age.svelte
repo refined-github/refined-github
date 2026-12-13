@@ -5,14 +5,12 @@
 	import {randomArrayItem} from '../helpers/math.js';
 
 	type Props = {
-		className: string;
 		createdAt: string;
 		firstCommitDate: string;
 		lastCommitsPageUrl: string;
 	};
 
-	const {className, createdAt, firstCommitDate, lastCommitsPageUrl}: Props =
-		$props();
+	const {createdAt, firstCommitDate, lastCommitsPageUrl}: Props = $props();
 
 	const fresh = [
 		'Freshly baked',
@@ -59,8 +57,7 @@
 <div class="mt-2 tmp-mt-2">
 	<a
 		href={lastCommitsPageUrl}
-		class="{className} d-inline-flex flex-items-center"
-		data-muted="true"
+		class="rgh-muted-link d-inline-flex flex-items-center"
 		title="Created on {dateFormatter.format(birthday)}"
 	>
 		<DomChef as={RepoIcon} class="mr-2 tmp-mr-2" />
@@ -85,10 +82,21 @@
 		•
 		<a
 			href={lastCommitsPageUrl}
-			class="Link--muted"
+			class="rgh-muted-link"
 			title="First commit dated {dateFormatter.format(firstCommit)}"
 		>
 			<strong>{firstCommit.getFullYear()}</strong> commit
 		</a>
 	{/if}
 </div>
+
+<style>
+	.rgh-muted-link {
+		color: var(--fgColor-muted, #59636e);
+		text-decoration: none;
+
+		&:hover {
+			color: var(--fgColor-accent, #0969da);
+		}
+	}
+</style>
