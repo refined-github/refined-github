@@ -144,9 +144,12 @@ async function addIndicators(workflowLink: HTMLAnchorElement): Promise<void> {
 		return;
 	}
 
-	attachElement($('[data-sidebar-collapse-content]', workflowLink), {
+	const label = $('[data-sidebar-collapse-content]', workflowLink);
+	label.style.flex = '0 1 auto';
+
+	attachElement(label, {
 		after: () => (
-			<em>
+			<em style={{flex: '1 1 0%'}}>
 				{' '}
 				(<relative-time datetime={String(nextTime)} />)
 			</em>
