@@ -93,6 +93,7 @@ export default defineConfig([
 			'@typescript-eslint/no-use-before-define': 'error',
 			'refined-github/avoid-backlinks': 'error',
 			'refined-github/prefer-selector-helper': 'error',
+			'refined-github/no-template-concatenation': 'error',
 
 			'@typescript-eslint/no-deprecated': 'off', // Reports on JSX type, can never enable
 			'@typescript-eslint/no-unsafe-assignment': 'off',
