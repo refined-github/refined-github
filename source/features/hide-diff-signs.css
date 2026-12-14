@@ -6,7 +6,9 @@ html:not([rgh-OFF-hide-diff-signs]) {
 		.blob-code-marker-cell /* Commit page */
 	)::before,
 	/* React commit page */
-	.diff-text-marker {
+	.diff-text-marker,
+	/* React PR diff */
+	[data-diff-text-marker] {
 		visibility: hidden;
 	}
 }

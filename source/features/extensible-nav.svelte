@@ -5,8 +5,8 @@
 	import Tooltip from '../components/tooltip.svelte';
 </script>
 
-<nav class="UnderlineNav rgh-extensible-nav d-none px-4">
-	<ul class="UnderlineNav-body">
+<nav class="rgh-extensible-nav d-none px-4">
+	<ul>
 		{#each $tabs as tab (tab.id)}
 			{@const id = `rgh-extensible-nav-${tab.id}`}
 			{@const isSelected = tab.id === $selectedId}
@@ -18,15 +18,13 @@
 				<a
 					{id}
 					href={tab.href}
-					class="UnderlineNav-item"
 					data-turbo-frame="repo-content-turbo-frame"
 					data-react-nav={tab.reactNav}
 					aria-labelledby={tooltip ? `${id}-tooltip` : undefined}
-					class:selected={isSelected}
+					aria-current={isSelected ? 'page' : undefined}
 				>
-					<DomChef as={tab.icon} class="UnderlineNav-octicon" />
-					<!-- Don't use [hidden] because Svelte won't render it at all -->
-					<span class:d-none={!hasLabel} data-content={tab.label}>
+					<DomChef as={tab.icon} />
+					<span hidden={!hasLabel} data-content={tab.label}>
 						{tab.label}
 					</span>
 					<TabCounter counter={tab.counter} />
@@ -43,12 +41,91 @@
 	</ul>
 </nav>
 <style>
+	nav {
+		display: flex;
+		justify-content: space-between;
+		min-height: var(--base-size-48);
+		overflow: auto hidden;
+		box-shadow: inset 0 -1px 0 var(--borderColor-muted, fuchsia);
+	}
+
+	ul {
+		display: flex;
+		align-items: center;
+		gap: var(--control-medium-gap);
+		list-style: none;
+	}
+
 	a {
+		position: relative;
+		display: flex;
+		align-items: center;
 		min-height: 1lh;
 		gap: 8px;
+		padding: 0 var(--control-medium-paddingInline-condensed);
+		border-radius: var(--borderRadius-medium);
+		color: var(--fgColor-default, fuchsia);
+		font-size: var(--text-body-size-medium);
+		line-height: 30px;
+		text-align: center;
+		white-space: nowrap;
+		cursor: pointer;
 
-		:global(svg, .Counter) {
+		/* Larger hit area */
+		&::before {
+			content: '';
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			width: 100%;
+			height: 100%;
+			min-height: 48px;
+			translate: -50% -50%;
+		}
+
+		/* Reserve the width of the bold label so the tab doesn't resize when selected */
+		[data-content]::before {
+			content: attr(data-content);
+			display: block;
+			height: 0;
+			font-weight: var(--base-text-weight-semibold);
+			visibility: hidden;
+		}
+
+		&:hover,
+		&:focus-visible {
+			color: var(--fgColor-default, fuchsia);
+			text-decoration: none;
+		}
+
+		@media (pointer: fine) {
+			&:hover {
+				background: var(--control-transparent-bgColor-hover, fuchsia);
+				transition: background 0.12s ease-out;
+			}
+		}
+
+		&[aria-current] {
+			color: var(--fgColor-default, fuchsia);
+			font-weight: var(--base-text-weight-semibold);
+
+			&::after {
+				content: '';
+				position: absolute;
+				right: 0;
+				bottom: calc(50% - var(--base-size-24));
+				z-index: 1;
+				width: 100%;
+				height: 2px;
+				border-radius: var(--borderRadius-medium);
+				background: var(--underlineNav-borderColor-active, fuchsia);
+			}
+		}
+
+		:global(svg) {
 			margin: 0;
+			color: var(--fgColor-muted, fuchsia);
+			fill: var(--fgColor-muted, fuchsia);
 		}
 	}
 	.demoted:nth-child(1 of .demoted) {

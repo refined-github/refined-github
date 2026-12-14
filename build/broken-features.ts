@@ -50,7 +50,7 @@ const thresholds = [[5, 24], [10, 48]] as const;
 const since = new Date(Date.now() - (7 * 24 * hour)).toISOString().slice(0, 10);
 const response = await fetch('https://api.github.com/graphql', {
 	method: 'POST',
-	headers: {authorization: `Bearer ${process.env.GITHUB_TOKEN}`},
+	headers: {authorization: 'Bearer ' + process.env.GITHUB_TOKEN},
 	body: JSON.stringify({
 		query: `query($q: String!) {
 			search(query: $q, type: ISSUE, first: 100) {
@@ -95,7 +95,7 @@ for (const issue of data.search.nodes) {
 				...ids.flatMap(id => ['', '```csv', `${id},${issue.number},`, '```']),
 			].join('\n'),
 		);
-		console.log(`number=${issue.number}`);
+		console.log('number=' + issue.number);
 		break;
 	}
 }

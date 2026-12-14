@@ -32,7 +32,7 @@ function attachButtons(nativeDiffButtons: HTMLElement): void {
 	nativeDiffButtons.parentElement!.after(
 		<a
 			ref={withTooltipRef({
-				label: `${isHidingWhitespace() ? 'Show' : 'Hide'} whitespace changes`,
+				label: (isHidingWhitespace() ? 'Show' : 'Hide') + ' whitespace changes',
 				shortcut: 'd w',
 			})}
 			href={getAlternateUrl()}

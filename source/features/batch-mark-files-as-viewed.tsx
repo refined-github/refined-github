@@ -78,16 +78,15 @@ function onAltClick(event: DelegateEvent<MouseEvent, HTMLElement>): void {
 	void showToast(async () => {
 		// `clickAll` uses `$$`, which throws when the selector matches nothing.
 		// That happens when the alt-clicked file was the only one left in its
-		// previous state, so show an understandable message instead of the
-		// selector dump (or silently doing nothing with `$$optional` throughout).
+		// previous state, so show an understandable message instead.
 		if ($$optional(markAsViewedSelector(event.delegateTarget)).length === 0) {
 			throw new Error(`No other ${newState === 'viewed' ? 'unviewed' : 'viewed'} files found`);
 		}
 
 		markAsViewed(event);
 	}, {
-		message: `Marking visible files as ${newState}`,
-		doneMessage: `Files marked as ${newState}`,
+		message: 'Marking visible files as ' + newState,
+		doneMessage: 'Files marked as ' + newState,
 	});
 }
 

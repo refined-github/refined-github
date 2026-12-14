@@ -12,6 +12,8 @@ import SearchQuery from '../github-helpers/search-query.js';
 import observe from '../helpers/selector-observer.js';
 import HasChecks from './pr-filters.gql';
 
+const nonBreakingSpace = '\u{A0}';
+
 const reviewsFilterSelector = '#reviews-select-menu';
 
 type FilterLink = {href: string; isSelected: boolean};
@@ -22,7 +24,7 @@ function getFilterLink(filterCategory: string, filterValue: string): FilterLink 
 	const searchQuery = SearchQuery.from(location);
 	const isSelected = searchQuery.includes(filterQuery);
 
-	const filtersToRemove = searchQuery.getQueryParts().filter(part => part.startsWith(`${filterCategory}:`));
+	const filtersToRemove = searchQuery.getQueryParts().filter(part => part.startsWith(filterCategory + ':'));
 	searchQuery.remove(...filtersToRemove);
 
 	if (!isSelected) {
@@ -78,7 +80,7 @@ async function addChecksFilter(reviewsFilter: HTMLElement): Promise<void> {
 	const checksFilter = reviewsFilter.cloneNode(true);
 	checksFilter.id = '';
 
-	$('summary', checksFilter).firstChild!.textContent = 'Checks\u{A0}'; // Only replace text node, keep caret
+	$('summary', checksFilter).firstChild!.textContent = 'Checks' + nonBreakingSpace; // Only replace text node, keep caret
 	$('.SelectMenu-title', checksFilter).textContent = 'Filter by checks status';
 
 	const dropdown = $('.SelectMenu-list', checksFilter);
@@ -127,7 +129,7 @@ async function init(signal: AbortSignal): Promise<void> {
 	// The first item of the Reviews menu ("No reviews") is the only one with the "n" shortcut
 	observe('[role="menu"] > li[aria-keyshortcuts="n"]:first-child', addReactDraftFilter, {signal});
 	observe(reviewsFilterSelector, addChecksFilter, {signal});
-	observe(`${reviewsFilterSelector} .SelectMenu-list`, addDraftFilter, {signal});
+	observe(reviewsFilterSelector + ' .SelectMenu-list', addDraftFilter, {signal});
 }
 
 void features.add(import.meta.url, {

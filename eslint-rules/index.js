@@ -5,11 +5,13 @@ import noUselessFunction from './css-no-useless-function.js';
 import requireFuchsiaFallback from './css-require-fuchsia-fallback.js';
 import sortCompoundSelector from './css-sort-compound-selector.js';
 import noOptionalChaining from './no-optional-chaining.js';
+import noTemplateConcatenation from './no-template-concatenation.js';
 import preferSelectorHelper from './prefer-selector-helper.js';
 
 const refinedGithubPlugin = {
 	rules: {
 		'no-optional-chaining': noOptionalChaining,
+		'no-template-concatenation': noTemplateConcatenation,
 		'consistent-feature-add': consistentFeatureAdd,
 		'css-documentation': cssDocumentation,
 		'css-require-fuchsia-fallback': requireFuchsiaFallback,

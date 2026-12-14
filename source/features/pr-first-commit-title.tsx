@@ -57,9 +57,9 @@ function hasUserAlteredThePr(): boolean {
 	// There might not be a previous session
 	const sessionResumeId = $optional('meta[name="session-resume-id"]')?.content;
 	return Boolean(
-		sessionStorage.getItem(`copilot-generate-pull-title:${location.pathname}`)
+		sessionStorage.getItem('copilot-generate-pull-title:' + location.pathname)
 			// Remove after August 2026
-			?? (sessionResumeId && sessionStorage.getItem(`session-resume:${sessionResumeId}`)),
+			?? (sessionResumeId && sessionStorage.getItem('session-resume:' + sessionResumeId)),
 	);
 }
 

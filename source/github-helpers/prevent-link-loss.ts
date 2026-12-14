@@ -12,7 +12,7 @@ function getRepoReference(currentRepo: RepositoryInfo | undefined, repoNameWithO
 // TODO: Drop after we drop Safari <18.2 support https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/escape
 const escapeRegex = (string: string): string => string.replaceAll(/[$()*+.?[\\\]^{|}]/g, String.raw`\$&`);
 const prCommitPathnameRegex =
-	/[/]([^/]+[/][^/]+)[/]pull[/](\d+)[/](?:commits|changes)[/]([\da-f]{7})[\da-f]{33}(?:[.]{2}([\da-f]{7})[\da-f]{33})?(?:#[\w-]+)?\b/;
+	/[/]([^/]+[/][^/]+)[/]pull[/](\d+)[/](?:commits|changes)[/]([\da-f]{7})[\da-f]{33}(?:[.]{2}([\da-f]{40}|HEAD))?(?:#[\w-]+)?\b/;
 export const prCommitUrlRegex = new RegExp(
 	String.raw`\b` + escapeRegex(location.origin) + prCommitPathnameRegex.source,
 	'gi',
@@ -46,7 +46,7 @@ export function preventPrCommitLinkLoss(
 
 	const currentPr = getConversationNumber();
 	const prReference = currentPr && Number(pr) === currentPr ? '(this PR)' : `(#${pr})`;
-	const commitReference = commit2 ? `${commit}..${commit2}` : commit;
+	const commitReference = commit2 ? `${commit}..${commit2.slice(0, 7)}` : commit;
 	return `[${getRepoReference(getRepo(), repoNameWithOwner, '@')}\`${commitReference}\` ${prReference}](${url})`;
 }
 

@@ -11,7 +11,7 @@ function getActionUrl(repoLink: HTMLAnchorElement): URL {
 
 	const actionUrl = new URL('search', location.origin);
 	actionUrl.search = new URLSearchParams({
-		q: `${actionRepo} path:.github/workflows/ language:YAML`,
+		q: actionRepo + ' path:.github/workflows/ language:YAML',
 		type: 'Code',
 		s: 'indexed',
 		o: 'desc',

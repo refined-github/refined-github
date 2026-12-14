@@ -21,7 +21,7 @@ function add(rawButton: HTMLAnchorElement): void {
 					data-variant="default"
 					data-size="small"
 					// #3305
-					href={`https://refined-github-html-preview.kidonng.workers.dev${rawButton.pathname}`}
+					href={'https://refined-github-html-preview.kidonng.workers.dev' + rawButton.pathname}
 				>
 					Preview
 				</a>

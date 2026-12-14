@@ -60,7 +60,7 @@ handleMessages({
 	},
 	async openOptionsPage(hash: string) {
 		return safeCreateTab({
-			url: chrome.runtime.getURL(`assets/options.html${hash && `#${hash}`}`),
+			url: chrome.runtime.getURL('assets/options.html' + (hash && '#' + hash)),
 		});
 	},
 	async getStyleHotfixes() {

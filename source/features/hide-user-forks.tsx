@@ -9,21 +9,30 @@ function addSourceTypeToLink(link: HTMLAnchorElement): void {
 	link.search = String(search);
 }
 
+// Organization repo lists ignore `type=source`, so use the query of their native "Sources" filter
+function addSourcesQueryToLink(link: HTMLAnchorElement): void {
+	const search = new URLSearchParams(link.search);
+	search.set('q', 'mirror:false fork:false archived:false');
+	link.search = String(search);
+}
+
 const skipUrlsWithType = not(
 	'[href*="&type="]',
 	'.issues-reset-query',
 );
 
-const selectors = [
-	// User repos
-	`a[href*="?tab=repositories"]:is([href^="/"], [href^="${location.origin}/"])${skipUrlsWithType}`,
+const skipUrlsWithQuery = not(
+	'[href*="?q="]',
+	'[href*="&q="]',
+);
 
-	// Organization repos
-	`a[href*="/repositories"]:is([href^="/orgs/"], [href^="${location.origin}/orgs/"])${skipUrlsWithType}`,
-] as const;
+const userSelector = `a[href*="?tab=repositories"]:is([href^="/"], [href^="${location.origin}/"])${skipUrlsWithType}`;
+const organizationSelector =
+	`a[href*="/repositories"]:is([href^="/orgs/"], [href^="${location.origin}/orgs/"])${skipUrlsWithQuery}`;
 
 function initOnce(): void {
-	observe(selectors, addSourceTypeToLink);
+	observe(userSelector, addSourceTypeToLink);
+	observe(organizationSelector, addSourcesQueryToLink);
 }
 
 void features.add(import.meta.url, {

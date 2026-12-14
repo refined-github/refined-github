@@ -30,7 +30,7 @@ function linkifyFeature(possibleFeature: HTMLElement): void {
 	const href = getFeatureUrl(id);
 	// If the original text is different from the resolved ID, it's an old name
 	const isOldName = originalText !== id;
-	const title = isOldName ? `Now called ${id}` : undefined;
+	const title = isOldName ? 'Now called ' + id : undefined;
 	let anchorElement: Element | undefined;
 
 	const possibleLink = possibleFeature.firstElementChild ?? possibleFeature;
@@ -88,7 +88,7 @@ function init(signal: AbortSignal): void {
 			'.js-comment-body code', // Old view `hasComments`
 			'.markdown-body code', // `hasComments`, `isReleasesOrTags`
 			'[class*="commitMessageContainer"] code', // `isSingleCommit`,
-			`${is(commitTitleInLists)} code`, // `isCommitList`, `isCompare`
+			is(commitTitleInLists) + ' code', // `isCommitList`, `isCompare`
 			'.react-directory-commit-message code', // `isRepoTree`
 		],
 		linkifyFeature,

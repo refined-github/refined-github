@@ -27,7 +27,8 @@ const prTitleSelector = '[data-component="TitleArea"] h1';
 
 function createCommitTitle(): string {
 	const prTitle = $([
-		`${prTitleSelector} .markdown-title`,
+		prTitleSelector + ' [data-component="Text"]',
+		prTitleSelector + ' .markdown-title',
 		'div[class^="prc-PageLayout-Header"] input',
 	]);
 	const prTitleText = prTitle instanceof HTMLInputElement ? prTitle.value.trim() : parseRenderedText(prTitle);
@@ -73,7 +74,7 @@ async function updatePrTitle(): Promise<void> {
 	// Remove PR number from commit title
 	const title = cleanPrCommitTitle(getCurrentCommitTitle(), getConversationNumber()!);
 
-	await api.v3(`pulls/${getConversationNumber()!}`, {
+	await api.v3('pulls/' + getConversationNumber()!, {
 		method: 'PATCH',
 		body: {title},
 	});

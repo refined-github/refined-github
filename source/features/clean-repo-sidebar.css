@@ -11,10 +11,10 @@
 	}
 
 	/*
-	 * Hide "+ 65 releases" link
-	 * Hide "Learn more about GitHub Sponsors" link
-	 * Hide "+ 123 contributors" link
-	 */
+	Hide "+ 65 releases" link
+	Hide "Learn more about GitHub Sponsors" link
+	Hide "+ 123 contributors" link
+	*/
 	[class*='moreLink'] {
 		display: none;
 	}

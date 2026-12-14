@@ -113,6 +113,13 @@ test('preventPrCommitLinkLoss', () => {
 		'I like [turtles](https://github.com/refined-github/shorten-repo-url/pull/33/changes/3d8d1cc8d784c7d92788a8a21e2c30cf87be3658..cb44a4eb8cd5c66def3dc26dca0f386645fa29bb)',
 		'It should ignore Markdown diff (range) links',
 	);
+	assert.equal(
+		replacePrCommitLink(
+			'https://github.com/refined-github/shorten-repo-url/pull/33/changes/3d8d1cc8d784c7d92788a8a21e2c30cf87be3658..HEAD',
+		),
+		'[refined-github/shorten-repo-url@`3d8d1cc..HEAD` (#33)](https://github.com/refined-github/shorten-repo-url/pull/33/changes/3d8d1cc8d784c7d92788a8a21e2c30cf87be3658..HEAD)',
+		'It should handle diff (range) links to HEAD',
+	);
 
 	// Test "this PR" behavior when on same PR
 	location.assign('https://github.com/refined-github/refined-github/pull/3205');
