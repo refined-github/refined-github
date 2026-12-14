@@ -29,7 +29,7 @@ async function getNextPage(): Promise<DocumentFragment> {
 
 	if (pageDetect.isSingleReleaseOrTag()) {
 		const [, tag = ''] = getRepo()!.path.split('releases/tag/', 2); // Already URL-encoded
-		return fetchDom(buildRepoUrl(`tags?after=${tag}`));
+		return fetchDom(buildRepoUrl('tags?after=' + tag));
 	}
 
 	return new DocumentFragment();
@@ -108,11 +108,11 @@ async function init(): Promise<void> {
 			const compareLink = (
 				<a
 					ref={withTooltipRef({
-						label: `See commits between ${decodeURIComponent(previousTag)} and ${decodeURIComponent(currentTag)}`,
+						label: 'See commits between ' + decodeURIComponent(previousTag) + ' and ' + decodeURIComponent(currentTag),
 						direction: 'n',
 					})}
 					className="Link--muted"
-					href={buildRepoUrl(`compare/${previousTag}...${currentTag}`)}
+					href={buildRepoUrl('compare/' + previousTag + '...' + currentTag)}
 				>
 					<DiffIcon /> {pageDetect.isEnterprise() ? 'Commits' : <span className="ml-1 tmp-ml-1 wb-break-all">Commits</span>}
 				</a>

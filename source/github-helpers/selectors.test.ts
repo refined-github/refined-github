@@ -67,7 +67,7 @@ describe.concurrent.skip('selectors', () => {
 			document.write(html);
 			document.close();
 			const matches = $$optional(selector, document);
-			assert.equal(matches.length, expectations, `Got wrong number of matches on ${url}:\n${selector}`);
+			assert.equal(matches.length, expectations, 'Got wrong number of matches on ' + url + ':\n' + selector);
 		}));
 	});
 });

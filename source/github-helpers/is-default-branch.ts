@@ -24,5 +24,5 @@ export default async function isDefaultBranch(): Promise<boolean> {
 	// defaultBranch === 'a/b' && currentBranch === 'a'
 	const path = parts.join('/');
 	const defaultBranch = await getDefaultBranch();
-	return path === defaultBranch || path.startsWith(`${defaultBranch}/`);
+	return path === defaultBranch || path.startsWith(defaultBranch + '/');
 }

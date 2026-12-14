@@ -39,7 +39,7 @@ export default function getUserAvatar(username: string, size: number): string | 
 
 	const appAvatarId = appAvatarIds.get(cleanName);
 	if (appAvatarId) {
-		return `https://avatars.githubusercontent.com/in/${appAvatarId}?size=${size * 2}`;
+		return 'https://avatars.githubusercontent.com/in/' + appAvatarId + '?size=' + size * 2;
 	}
 
 	// Bots don't have a /$username.png URL, so unknown ones can't be resolved
@@ -50,5 +50,5 @@ export default function getUserAvatar(username: string, size: number): string | 
 
 	// Use full URLs: https://github.com/refined-github/refined-github/issues/9571
 	// Why use a 2x size: https://github.com/refined-github/refined-github/pull/4973#discussion_r735133613
-	return `${location.origin}/${cleanName}.png?size=${size * 2}`;
+	return location.origin + '/' + cleanName + '.png?size=' + size * 2;
 }

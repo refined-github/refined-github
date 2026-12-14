@@ -62,7 +62,7 @@ async function countBugs(): Promise<Bugs> {
 
 async function countExactBugs(query: string): Promise<number> {
 	const {search} = await api.v4(CountExactBugs, {
-		variables: {query: `repo:${getRepo()!.nameWithOwner} ${query}`},
+		variables: {query: 'repo:' + getRepo()!.nameWithOwner + ' ' + query},
 	});
 
 	return search.issueCount;
@@ -90,7 +90,7 @@ async function getBugsLabel(): Promise<string | undefined> {
 async function isBugsListing(): Promise<boolean> {
 	const query = SearchQuery.from(location);
 	const bugsLabel = await getBugsLabel();
-	return (bugsLabel !== undefined && query.includes(`label:${SearchQuery.escapeValue(bugsLabel)}`))
+	return (bugsLabel !== undefined && query.includes('label:' + SearchQuery.escapeValue(bugsLabel)))
 		|| query.includes(getFullSearchQuery(bugsLabel));
 }
 

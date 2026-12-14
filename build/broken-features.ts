@@ -32,7 +32,7 @@ function parseFeatures({title, body}: Issue): string[] {
 
 const csvResponse = await fetch(csvUrl);
 if (!csvResponse.ok) {
-	throw new Error(`${csvResponse.status} ${csvUrl}`);
+	throw new Error(String(csvResponse.status) + ' ' + csvUrl);
 }
 
 // Rows are `feature,issue,fix version`; a row without a version is still disabled
@@ -50,7 +50,7 @@ const thresholds = [[5, 24], [10, 48]] as const;
 const since = new Date(Date.now() - (7 * 24 * hour)).toISOString().slice(0, 10);
 const response = await fetch('https://api.github.com/graphql', {
 	method: 'POST',
-	headers: {authorization: `Bearer ${process.env.GITHUB_TOKEN}`},
+	headers: {authorization: 'Bearer ' + process.env.GITHUB_TOKEN},
 	body: JSON.stringify({
 		query: `query($q: String!) {
 			search(query: $q, type: ISSUE, first: 100) {
@@ -64,7 +64,7 @@ const response = await fetch('https://api.github.com/graphql', {
 				}
 			}
 		}`,
-		variables: {q: `repo:${repo} is:issue is:open label:bug created:>=${since}`},
+		variables: {q: 'repo:' + repo + ' is:issue is:open label:bug created:>=' + since},
 	}),
 });
 const {data, errors} = await response.json() as {data: {search: {nodes: Issue[]}}; errors?: unknown};
@@ -91,11 +91,12 @@ for (const issue of data.search.nodes) {
 		writeFileSync(
 			'message.md',
 			[
-				`${group} disable any of these features if they're broken, by adding them to [broken-features.csv](${csvEditUrl}):`,
-				...ids.flatMap(id => ['', '```csv', `${id},${issue.number},`, '```']),
+				group + " disable any of these features if they're broken, by adding them to [broken-features.csv](" + csvEditUrl
+				+ '):',
+				...ids.flatMap(id => ['', '```csv', id + ',' + issue.number + ',', '```']),
 			].join('\n'),
 		);
-		console.log(`number=${issue.number}`);
+		console.log('number=' + issue.number);
 		break;
 	}
 }

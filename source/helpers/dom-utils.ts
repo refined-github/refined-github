@@ -74,7 +74,7 @@ export const isTextNodeContaining = (node: Nullable<Text | ChildNode>, expectati
 	// Make sure only text is being considered, not links, icons, etc
 	if (!node || !isTextNode(node)) {
 		console.warn('Expected Text node', node);
-		throw new TypeError(`Expected Text node, received ${String(node?.nodeName)}`);
+		throw new TypeError('Expected Text node, received ' + String(node?.nodeName));
 	}
 
 	// The string/regex may expect spaces, like for `conventional-commits`
@@ -88,7 +88,9 @@ export const assertNodeContent = <N extends Text | ChildNode>(node: Nullable<N>,
 
 	console.warn('Expected node:', node?.parentElement);
 	const content = node?.textContent.trim();
-	throw new Error(`Expected node matching ${escapeMatcher(expectation)}, found ${escapeMatcher(content ?? 'null')}`);
+	throw new Error(
+		'Expected node matching ' + escapeMatcher(expectation) + ', found ' + escapeMatcher(content ?? 'null'),
+	);
 };
 
 /** Prefer `assertNodeContent` for more precise matches */
@@ -121,7 +123,7 @@ export function getElementByAriaLabelledBy<T extends HTMLElement>(baseSelector: 
 		}
 	}
 
-	throw new ElementNotFoundError(`Expected element labelled "${label}" not found in: ${baseSelector}`);
+	throw new ElementNotFoundError('Expected element labelled "' + label + '" not found in: ' + baseSelector);
 }
 
 export function getClasses(element: Element): Set<string> {

@@ -118,7 +118,7 @@ function addWidget(anchor: Element): void {
 
 function uncollapseTargetedComment(): void {
 	if (location.hash.startsWith('#issuecomment-')) {
-		$(is(timelineItem) + has(`.${collapsedClassName} ${location.hash}`))
+		$(is(timelineItem) + has('.' + collapsedClassName + ' ' + location.hash))
 			.classList
 			.remove(collapsedClassName);
 	}

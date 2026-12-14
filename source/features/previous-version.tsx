@@ -15,7 +15,7 @@ async function getPreviousCommitForFile(pathname: string): Promise<string | unde
 	const {resource} = await api.v4(GetPreviousCommitForFile, {
 		variables: {
 			filePath,
-			resource: `/${user}/${repository}/commit/${branch}`,
+			resource: '/' + user + '/' + repository + '/commit/' + branch,
 		},
 	});
 

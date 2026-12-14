@@ -15,7 +15,7 @@ const defaults = new Map([
 ]);
 
 function sessionKey(pathname: string): string {
-	return `rgh-conversation-activity-filter-state:${pathname}`;
+	return 'rgh-conversation-activity-filter-state:' + pathname;
 }
 
 function getInitialStateForUrl(pathname: string): State {

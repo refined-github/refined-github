@@ -25,7 +25,7 @@ function buildLastCommitsPageUrl(commitSha: string, commitsCount: number): strin
 	}
 
 	const offset = commitsCount - 2;
-	return buildRepoUrl('commits', `?after=${commitSha}+${offset}`);
+	return buildRepoUrl('commits', '?after=' + commitSha + '+' + offset);
 }
 
 async function getRepoAge(
@@ -34,7 +34,7 @@ async function getRepoAge(
 ): Promise<[committedDate: string, lastCommitsPageUrl: string]> {
 	const {repository} = await api.v4(GetRepoAge, {
 		variables: {
-			cursor: `${commitSha} ${commitsCount - Math.min(6, commitsCount)}`,
+			cursor: commitSha + ' ' + (commitsCount - Math.min(6, commitsCount)),
 		},
 	});
 

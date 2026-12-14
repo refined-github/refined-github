@@ -37,7 +37,7 @@ export function parseReferenceRaw(absolute: string, relative: string): PrReferen
 	const {owner, name, nameWithOwner, branch} = absoluteMatch.groups!;
 
 	// We must receive the relative reference because it also tells whether it's a cross-repo PR
-	const expectedRelative = [branch, `${owner}:${branch}`];
+	const expectedRelative = [branch, owner + ':' + branch];
 	if (!expectedRelative.includes(relative)) {
 		throw new TypeError(`Expected \`relative\` to be either "${expectedRelative.join('" or "')}", got "${relative}"`);
 	}

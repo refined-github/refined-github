@@ -48,7 +48,7 @@ function createResolveConflictsButtons(menuItems: Element[]): JSX.Element {
 					<div>
 						{isWebEditorItem && !isDisabled
 							? (
-								<a ref={ref} className={className} href={`${location.pathname}/conflicts`}>
+								<a ref={ref} className={className} href={location.pathname + '/conflicts'}>
 									{content}
 								</a>
 							)

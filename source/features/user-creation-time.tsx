@@ -9,7 +9,7 @@ import api from '../github-helpers/api.js';
 
 const userCreationTime = new CachedFunction('user-creation-time', {
 	async updater(user: string): Promise<string> {
-		const response = await api.v3(`/users/${user}`);
+		const response = await api.v3('/users/' + user);
 		return response.created_at;
 	},
 	maxAge: {days: 365},

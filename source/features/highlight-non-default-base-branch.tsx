@@ -65,7 +65,7 @@ function buildQuery(prsByRepo: Map<string, Pr[]>): string {
 }
 
 function renderBranches(pr: Pr, baseBranch: BaseBranch, nameWithOwner: string): void {
-	const branch = baseBranch.ref && `/${nameWithOwner}/tree/${baseBranch.refName}`;
+	const branch = baseBranch.ref && '/' + nameWithOwner + '/tree/' + baseBranch.refName;
 	const displayName = abbreviateString(baseBranch.refName, 25);
 
 	const badge = (
@@ -114,7 +114,7 @@ async function add(prLinks: HTMLAnchorElement[]): Promise<void> {
 		return;
 	}
 
-	const prsByRepo = Map.groupBy(prs, pr => `${pr.owner}/${pr.repo}`);
+	const prsByRepo = Map.groupBy(prs, pr => pr.owner + '/' + pr.repo);
 	const data = await api.v4(buildQuery(prsByRepo));
 
 	for (const repoPrs of prsByRepo.values()) {

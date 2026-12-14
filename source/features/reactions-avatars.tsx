@@ -109,7 +109,7 @@ function appendAvatars(reactions: Participant[][]): void {
 					className="d-block"
 					width={avatarSize}
 					height={avatarSize}
-					alt={`@${login}`}
+					alt={'@' + login}
 					loading="lazy"
 				/>
 			</span>,
@@ -139,7 +139,7 @@ async function showReactorAvatars(containers: Element[]): Promise<void> {
 		}
 		${
 			[...containersById.keys()].filter(id => id !== undefined).map(id =>
-				`${api.escapeKey(id)}: node(id: "${id}") {${reactorsQuery}}`
+				api.escapeKey(id) + ': node(id: "' + id + '") {' + reactorsQuery + '}'
 			).join('\n')
 		}
 	`);

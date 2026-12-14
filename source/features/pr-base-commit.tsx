@@ -17,7 +17,7 @@ function getBaseCommitNotice(prInfo: PullRequestInfo): JSX.Element {
 	const commit = linkifyCommit(prInfo.baseRefOid);
 	const count = pluralize(prInfo.behindBy, '$$ commit');
 	const countLink = (
-		<a href={buildRepoUrl('compare', `${prInfo.baseRefOid.slice(0, 8)}...${base.branch}`)}>
+		<a href={buildRepoUrl('compare', prInfo.baseRefOid.slice(0, 8) + '...' + base.branch)}>
 			{count}
 		</a>
 	);

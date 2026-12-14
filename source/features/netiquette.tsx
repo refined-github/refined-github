@@ -29,7 +29,7 @@ function makeFieldKinder(field: HTMLParagraphElement): void {
 		// https://github.com/refined-github/refined-github/pull/6991/files
 		field.textContent = 'Leave a comment, be kind';
 	} else {
-		throw new Error(`Unexpected placeholder text: ${field.textContent}`);
+		throw new Error('Unexpected placeholder text: ' + field.textContent);
 	}
 }
 

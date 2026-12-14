@@ -9,13 +9,13 @@ import observe from '../helpers/selector-observer.js';
 function getPrUrl(extension: 'patch' | 'diff'): string {
 	const pathname = getCleanPathname();
 	const [owner, repo, , id] = pathname.split('/', 4);
-	return `/${owner}/${repo}/pull/${id}.${extension}`;
+	return '/' + owner + '/' + repo + '/pull/' + id + '.' + extension;
 }
 
 function getCommitUrl(extension: 'patch' | 'diff'): string {
 	// The replacement avoids a redirection isPRCommit
 	const pathname = getCleanPathname().replace(/\/pull\/\d+\/commits/, '/commit');
-	return `/${pathname}.${extension}`;
+	return '/' + pathname + '.' + extension;
 }
 
 function updateCommitUrl(

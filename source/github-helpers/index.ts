@@ -139,12 +139,12 @@ const navigationBarSelector = is(
 
 export function areIssuesEnabled(): boolean {
 	const repo = getRepo()!;
-	return elementExists(`${navigationBarSelector} a[href^="/${repo.nameWithOwner}/issues"]`);
+	return elementExists(navigationBarSelector + ' a[href^="/' + repo.nameWithOwner + '/issues"]');
 }
 
 export function areDiscussionsEnabled(): boolean {
 	const repo = getRepo()!;
-	return elementExists(`${navigationBarSelector} a[href^="/${repo.nameWithOwner}/discussions"]`);
+	return elementExists(navigationBarSelector + ' a[href^="/' + repo.nameWithOwner + '/discussions"]');
 }
 
 export const cacheByRepo = (): string => getRepo()!.nameWithOwner;
@@ -203,7 +203,7 @@ const prTitleExtractionRegex = /\bby (?<author>[^·]+?) · Pull Request #\d+ · 
 export function getConversationAuthor(): string {
 	if (pageDetect.isPR()) {
 		const match = prTitleExtractionRegex.exec(document.title);
-		assert(match, `Failed to extract PR author from title: ${document.title}`);
+		assert(match, 'Failed to extract PR author from title: ' + document.title);
 		return match.groups!.author;
 	}
 
@@ -216,13 +216,13 @@ export function isOwnConversation(): boolean {
 
 export function assertCommitHash(hash: string): void {
 	if (!/^[0-9a-f]{40}$/.test(hash)) {
-		throw new Error(`Invalid commit hash: ${hash}`);
+		throw new Error('Invalid commit hash: ' + hash);
 	}
 }
 
 export function assertUsername(username: string | undefined): asserts username is string {
 	if (!username || /[^\w-]/.test(username)) {
-		throw new TypeError(`Expected a username, got ${username}`);
+		throw new TypeError('Expected a username, got ' + username);
 	}
 }
 

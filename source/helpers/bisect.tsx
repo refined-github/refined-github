@@ -14,7 +14,7 @@ export const state = new CachedValue<FeatureId[]>('bisect', {maxAge: {minutes: 1
 
 export async function startFeatureIdentification(origin?: string): Promise<void> {
 	const options = await perDomainOptions.getOptionsForOrigin(origin).getAll();
-	const enabledFeatures = importedFeatures.filter(featureId => options[`feature:${featureId}`]);
+	const enabledFeatures = importedFeatures.filter(featureId => options['feature:' + featureId]);
 	await state.set(enabledFeatures);
 }
 
@@ -105,7 +105,7 @@ export default async function bisectFeatures(): Promise<Record<string, boolean> 
 		return;
 	}
 
-	console.log(`Bisecting ${bisectedFeatures.length} features:\n${bisectedFeatures.join('\n')}`);
+	console.log('Bisecting ' + bisectedFeatures.length + ' features:\n' + bisectedFeatures.join('\n'));
 
 	const steps = Math.ceil(Math.log2(Math.max(bisectedFeatures.length))) + 1;
 	await elementReady('body');
@@ -141,7 +141,7 @@ export default async function bisectFeatures(): Promise<Record<string, boolean> 
 	const temporaryOptions: Record<string, boolean> = {};
 	for (const feature of importedFeatures) {
 		const index = bisectedFeatures.indexOf(feature);
-		temporaryOptions[`feature:${feature}`] = index !== -1 && index < half;
+		temporaryOptions['feature:' + feature] = index !== -1 && index < half;
 	}
 
 	console.log({temporaryOptions});

@@ -46,7 +46,7 @@ export function preventPrCommitLinkLoss(
 
 	const currentPr = getConversationNumber();
 	const prReference = currentPr && Number(pr) === currentPr ? '(this PR)' : `(#${pr})`;
-	const commitReference = commit2 ? `${commit}..${commit2.slice(0, 7)}` : commit;
+	const commitReference = commit2 ? commit + '..' + commit2.slice(0, 7) : commit;
 	return `[${getRepoReference(getRepo(), repoNameWithOwner, '@')}\`${commitReference}\` ${prReference}](${url})`;
 }
 
@@ -79,7 +79,8 @@ export function preventDiscussionLinkLoss(
 		return url;
 	}
 
-	return `[${getRepoReference(getRepo(), repoNameWithOwner)}#${discussion}${comment ? ' (comment)' : ''}](${url})`;
+	return '[' + getRepoReference(getRepo(), repoNameWithOwner) + '#' + discussion + (comment ? ' (comment)' : '') + ']('
+		+ url + ')';
 }
 
 export function isVulnerableToLinkLoss(value: string): boolean {

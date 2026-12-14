@@ -12,18 +12,18 @@ const defaults = Object.assign({
 	personalToken: [''],
 	logging: false,
 	logHttp: false,
-}, Object.fromEntries(importedFeatures.map(id => [`feature:${id}`, true])));
+}, Object.fromEntries(importedFeatures.map(id => ['feature:' + id, true])));
 
 export function isFeatureDisabled(options: RghOptions, id: string): boolean {
 	// Must check if it's specifically `false`: It could be undefined if not yet in the readme or if misread from the entry point #6606
-	return options[`feature:${id}`] === false;
+	return options['feature:' + id] === false;
 }
 
 const migrations = [
 	(options: RghOptions): void => {
 		for (const [from, to] of Object.entries(renamedFeatures)) {
-			if (typeof options[`feature:${from}`] === 'boolean') {
-				options[`feature:${to}`] = options[`feature:${from}`];
+			if (typeof options['feature:' + from] === 'boolean') {
+				options['feature:' + to] = options['feature:' + from];
 			}
 		}
 	},

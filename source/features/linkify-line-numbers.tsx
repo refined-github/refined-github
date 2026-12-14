@@ -19,9 +19,8 @@ function getLinkToLine(lineNumberCell: HTMLElement): string {
 	const fileLink = closestElement(['.Box', '.review-thread-component'], lineNumberCell)
 		.querySelector(['a[href*="#L"]', 'a[href*="#diff-"]'])!;
 
-	return fileLink.hash.startsWith('#diff-')
-		? fileLink.pathname + fileLink.hash + `R${lineNumber}`
-		: fileLink.pathname + `#L${lineNumber}`;
+	return (fileLink.hash.startsWith('#diff-') ? fileLink.pathname + fileLink.hash + 'R' : fileLink.pathname + '#L')
+		+ lineNumber;
 }
 
 function openLinkToLine(event: DelegateEvent<PointerEvent, HTMLElement>): void {
@@ -34,6 +33,7 @@ function openLinkToLineInNewTab(event: DelegateEvent<PointerEvent, HTMLElement>)
 	window.open(getLinkToLine(event.delegateTarget), '_blank');
 }
 
+// eslint-disable-next-line refined-github/no-template-concatenation -- Template literal type
 const lineNumberCellSelector = `td.blob-num${not('.blob-num-hunk', '.empty-cell')}` as const;
 
 function init(signal: AbortSignal): void {
