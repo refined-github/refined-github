@@ -19,7 +19,7 @@ const reviewsFilterSelector = '#reviews-select-menu';
 type FilterLink = {href: string; isSelected: boolean};
 
 function getFilterLink(filterCategory: string, filterValue: string): FilterLink {
-	const filterQuery = filterCategory + ':' + filterValue;
+	const filterQuery = `${filterCategory}:${filterValue}`;
 
 	const searchQuery = SearchQuery.from(location);
 	const isSelected = searchQuery.includes(filterQuery);

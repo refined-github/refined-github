@@ -49,7 +49,7 @@ export const tokenUser = new CachedFunction('token-user', {
 		// The exact token is forever associated to the user
 		days: 365,
 	},
-	cacheKey: ([apiBase, token]) => hashString(apiBase + '-' + token),
+	cacheKey: ([apiBase, token]) => hashString(`${apiBase}-${token}`),
 });
 
 /** GitHub usernames are case-insensitive, and the token user is cached so its case can be outdated */

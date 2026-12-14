@@ -62,7 +62,7 @@ async function countBugs(): Promise<Bugs> {
 
 async function countExactBugs(query: string): Promise<number> {
 	const {search} = await api.v4(CountExactBugs, {
-		variables: {query: 'repo:' + getRepo()!.nameWithOwner + ' ' + query},
+		variables: {query: `repo:${getRepo()!.nameWithOwner} ${query}`},
 	});
 
 	return search.issueCount;

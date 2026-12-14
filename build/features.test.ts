@@ -196,12 +196,12 @@ function validateTsx(file: FeatureFile): void {
 	if (file.contents().includes('.addCssFeature')) {
 		assert(
 			file.css.exists(),
-			file.id + ' uses `.addCssFeature`, but ' + file.css.name + ' is missing',
+			`${file.id} uses \`.addCssFeature\`, but ${file.css.name} is missing`,
 		);
 
 		assert(
 			file.css.contents().includes(`html:not([rgh-OFF-${file.id}])`),
-			file.css.name + ' should contain a `html:not([rgh-OFF-' + file.id + '])` selector',
+			`${file.css.name} should contain a \`html:not([rgh-OFF-${file.id}])\` selector`,
 		);
 	}
 

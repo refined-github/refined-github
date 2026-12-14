@@ -29,7 +29,7 @@ const lastUpdatedCache = new CachedFunction('last-updated', {
 		return repository;
 	},
 	maxAge: {minutes: 30},
-	cacheKey: ([issues]) => getRepo()!.nameWithOwner + ':' + String(issues),
+	cacheKey: ([issues]) => `${getRepo()!.nameWithOwner}:${String(issues)}`,
 });
 
 function getPinnedIssueNumber(pinnedIssueMetadata: HTMLElement): number {

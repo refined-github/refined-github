@@ -20,7 +20,7 @@ function getCurrentCommitTitle(): string {
 }
 
 export function formatPrCommitTitle(title: string, prNumber = getConversationNumber()!): string {
-	return title + ' (#' + prNumber + ')';
+	return `${title} (#${prNumber})`;
 }
 
 const prTitleSelector = '[data-component="TitleArea"] h1';

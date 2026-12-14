@@ -85,7 +85,7 @@ async function createLink(
 	return (
 		<a
 			className="btn px-2 tmp-px-2 tooltipped tooltipped-s"
-			href={buildRepoUrl('compare', latestTag + '...' + (await getDefaultBranch()))}
+			href={buildRepoUrl('compare', `${latestTag}...${await getDefaultBranch()}`)}
 			aria-label={label}
 		>
 			<span dangerouslySetInnerHTML={{__html: untaggedIcon}} />{' '}
@@ -178,7 +178,7 @@ async function addToNewRelease(header: HTMLElement): Promise<void> {
 
 	header.append(
 		' ',
-		<a target="_blank" href={buildRepoUrl('compare', latestTag + '...' + defaultBranch)}>
+		<a target="_blank" href={buildRepoUrl('compare', `${latestTag}...${defaultBranch}`)}>
 			{getLabel(aheadBy)}
 		</a>,
 		` on ${defaultBranch} since `,

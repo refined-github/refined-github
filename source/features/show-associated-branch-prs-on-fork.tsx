@@ -81,7 +81,7 @@ async function addLink(branch: HTMLElement): Promise<void> {
 			<a
 				href={prInfo.url}
 				data-hovercard-url={prInfo.url + '/hovercard'}
-				aria-label={'Link to the ' + (prInfo.isDraft ? 'draft ' : '') + 'pull request #' + prInfo.number}
+				aria-label={`Link to the ${prInfo.isDraft ? 'draft ' : ''}pull request #${prInfo.number}`}
 				className="rgh-pr-link"
 			>
 				<StateIcon width={14} height={14} className={stateClassName} />

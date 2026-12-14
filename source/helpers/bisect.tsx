@@ -105,7 +105,7 @@ export default async function bisectFeatures(): Promise<Record<string, boolean> 
 		return;
 	}
 
-	console.log('Bisecting ' + bisectedFeatures.length + ' features:\n' + bisectedFeatures.join('\n'));
+	console.log(`Bisecting ${bisectedFeatures.length} features:\n${bisectedFeatures.join('\n')}`);
 
 	const steps = Math.ceil(Math.log2(Math.max(bisectedFeatures.length))) + 1;
 	await elementReady('body');

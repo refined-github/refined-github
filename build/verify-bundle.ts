@@ -19,13 +19,12 @@ const featureFiles = files.filter(file => file.startsWith('features/'));
 const errors: string[] = [];
 
 if (cssFiles.length !== expectedCssFiles) {
-	errors.push('Expected ' + expectedCssFiles + ' CSS files, found ' + cssFiles.length + ': ' + cssFiles.join(', '));
+	errors.push(`Expected ${expectedCssFiles} CSS files, found ${cssFiles.length}: ${cssFiles.join(', ')}`);
 }
 
 if (Math.abs(featureFiles.length - expectedFeatureFiles) > featureFilesTolerance) {
 	errors.push(
-		'Expected ' + expectedFeatureFiles + ' ± ' + featureFilesTolerance + ' files in features/, found '
-			+ featureFiles.length,
+		`Expected ${expectedFeatureFiles} ± ${featureFilesTolerance} files in features/, found ${featureFiles.length}`,
 	);
 }
 

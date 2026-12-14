@@ -32,7 +32,7 @@ async function add(ownerLabel: HTMLElement): Promise<void> {
 
 function init(signal: AbortSignal): void {
 	const username = getRepo()!.owner;
-	observe(loaded + ' nav[data-component="Breadcrumbs"] a[href="/' + username + '"]', add, {signal});
+	observe(`${loaded} nav[data-component="Breadcrumbs"] a[href="/${username}"]`, add, {signal});
 }
 
 void features.add(import.meta.url, {

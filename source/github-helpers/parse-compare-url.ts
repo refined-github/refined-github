@@ -33,7 +33,6 @@ export default function parseCompareUrl(pathname: string): Comparison | undefine
 		throw new Error('Invalid compare URL format');
 	}
 
-	// eslint-disable-next-line refined-github/no-template-concatenation -- Template literal type
 	const headRepo: NameWithOwner = `${headOwner}/${headName}`;
 
 	return {

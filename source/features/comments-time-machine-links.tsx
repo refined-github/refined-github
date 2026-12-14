@@ -61,7 +61,7 @@ async function showTimeMachineBar(): Promise<void | false> {
 		void updateUrltoDatedSha(parsedUrl, date); // Don't await it, since the link will usually work without the update
 
 		// Set temporary URL AFTER calling `updateURLtoDatedSha`
-		parsedUrl.branch = parsedUrl.branch + '@{' + date + '}';
+		parsedUrl.branch = `${parsedUrl.branch}@{${date}}`;
 
 		// Use new path in link
 		url.pathname = parsedUrl.pathname;
@@ -180,7 +180,7 @@ async function init(signal: AbortSignal): Promise<void> {
 	);
 
 	observe(
-		commentSelector + ' a[href^="' + location.origin + '"]:not(.' + linkifiedUrlClass + ')',
+		`${commentSelector} a[href^="${location.origin}"]:not(.${linkifiedUrlClass})`,
 		addDateParameterToLink,
 		{signal},
 	);

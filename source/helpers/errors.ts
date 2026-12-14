@@ -63,7 +63,7 @@ export function logError(error: Error, featureId?: FeatureId): void {
 
 	const newIssueUrl = new URL('https://github.com/refined-github/refined-github/issues/new');
 	newIssueUrl.searchParams.set('template', '1_bug_report.yml');
-	newIssueUrl.searchParams.set('title', id ? '`' + id + '` - ' + message : message);
+	newIssueUrl.searchParams.set('title', id ? `\`${id}\` - ${message}` : message);
 	newIssueUrl.searchParams.set('repro', location.href);
 	newIssueUrl.searchParams.set(
 		'description',
@@ -77,7 +77,7 @@ export function logError(error: Error, featureId?: FeatureId): void {
 	// Don't change this to `throw Error` because Firefox doesn't show extensions' errors in the console
 	const scope = id ?? (isSafari() ? undefined : 'global'); // Safari masks the stack, so the scope is often unknown
 	console.group(scope ? '❌ Refined GitHub: ' + scope : '❌ Refined GitHub'); // Safari supports only one parameter
-	console.log('📕 ' + version + ' ' + (isEnterprise() ? 'GHE →' : '→'), error); // One parameter improves Safari formatting
+	console.log(`📕 ${version} ${isEnterprise() ? 'GHE →' : '→'}`, error); // One parameter improves Safari formatting
 	console.log('🚨 Report issue', newIssueUrl.href);
 	console.groupEnd();
 }

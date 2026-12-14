@@ -50,7 +50,7 @@ function mentionUser(author: string, comment: Element): void {
 	const spacer = /\s|^$/.test(precedingCharacter) ? '' : ' ';
 
 	// The space after closes the autocomplete box and places the cursor where the user would start typing
-	insertTextIntoField(newComment, spacer + prefixUserMention(author) + ' ');
+	insertTextIntoField(newComment, `${spacer}${prefixUserMention(author)} `);
 
 	// Safari doesn't scroll to the field on `focus()` or `execCommand`
 	scrollIntoViewIfNeeded(newComment);

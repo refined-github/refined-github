@@ -4,18 +4,19 @@ const noTemplateConcatenation = {
 		type: 'suggestion',
 		schema: [],
 		messages: {
-			concatenation: 'Avoid template literals that only concatenate. Use `+`.',
+			concatenation:
+				'Avoid template literals that only concatenate one value. Use `+` or `String()`, or add text on both sides.',
 		},
 	},
 
 	create: context => ({
 		TemplateLiteral(node) {
-			if (node.parent.type === 'TaggedTemplateExpression' || node.expressions.length === 0) {
+			if (node.parent.type === 'TaggedTemplateExpression' || node.expressions.length !== 1) {
 				return;
 			}
 
-			// Every `${}` needs text on both sides
-			if (node.quasis.some(quasi => quasi.value.raw === '')) {
+			const [before, after] = node.quasis;
+			if (before.value.raw === '' || after.value.raw === '') {
 				context.report({node, messageId: 'concatenation'});
 			}
 		},

@@ -18,7 +18,7 @@ test.each(oldNames)('old feature name cannot appear anywhere: "%s"', async oldNa
 		return;
 	}
 
-	throw new Error('Old feature name "' + oldName + '" found in ' + results);
+	throw new Error(`Old feature name "${oldName}" found in ${results}`);
 });
 
 test.concurrent.each(newNames)('new feature must exist: source/features/%s.tsx', async newName => {

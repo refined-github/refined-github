@@ -15,7 +15,7 @@ const countPrs = new CachedFunction('prs-on-forked-repo', {
 	async updater(forkedRepo: string): Promise<{count: number; firstPr?: number}> {
 		const {search} = await api.v4(GetPRs, {
 			variables: {
-				query: 'is:pr state:open archived:false repo:' + forkedRepo + ' author:' + getLoggedInUser()!,
+				query: `is:pr state:open archived:false repo:${forkedRepo} author:${getLoggedInUser()!}`,
 			},
 		});
 
@@ -31,7 +31,7 @@ const countPrs = new CachedFunction('prs-on-forked-repo', {
 	},
 	maxAge: {hours: 1},
 	staleWhileRevalidate: {days: 2},
-	cacheKey: ([forkedRepo]): string => forkedRepo + ':' + getRepo()!.nameWithOwner,
+	cacheKey: ([forkedRepo]): string => `${forkedRepo}:${getRepo()!.nameWithOwner}`,
 });
 
 // eslint-disable-next-line @typescript-eslint/no-restricted-types
@@ -46,7 +46,7 @@ async function getPrs(): Promise<[prCount: number, url: string] | []> {
 	const forkedRepo = getForkedRepo()!;
 	const {count, firstPr} = await countPrs.get(forkedRepo);
 	if (count === 1) {
-		return [count, '/' + forkedRepo + '/pull/' + firstPr!];
+		return [count, `/${forkedRepo}/pull/${firstPr!}`];
 	}
 
 	const url = new URL(`/${forkedRepo}/pulls`, location.origin);

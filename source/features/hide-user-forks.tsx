@@ -26,10 +26,9 @@ const skipUrlsWithQuery = not(
 	'[href*="&q="]',
 );
 
-const userSelector = 'a[href*="?tab=repositories"]:is([href^="/"], [href^="' + location.origin + '/"])'
-	+ skipUrlsWithType;
-const organizationSelector = 'a[href*="/repositories"]:is([href^="/orgs/"], [href^="' + location.origin + '/orgs/"])'
-	+ skipUrlsWithQuery;
+const userSelector = `a[href*="?tab=repositories"]:is([href^="/"], [href^="${location.origin}/"])${skipUrlsWithType}`;
+const organizationSelector =
+	`a[href*="/repositories"]:is([href^="/orgs/"], [href^="${location.origin}/orgs/"])${skipUrlsWithQuery}`;
 
 function initOnce(): void {
 	observe(userSelector, addSourceTypeToLink);

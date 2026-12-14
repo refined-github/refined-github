@@ -8,7 +8,8 @@ run({
 	rule,
 	valid: [
 		'const a = `a${b}c`;',
-		'const a = `a${b}c${d}e`;',
+		'const a = `${b} and ${c}`;',
+		'const a = `${b} text [link](${c}):`;',
 		'const a = `plain`;',
 		'const a = html`${b}`;',
 	],
@@ -27,10 +28,6 @@ run({
 		},
 		{
 			code: 'const a = `Checks${nonBreakingSpace}`;',
-			errors: 1,
-		},
-		{
-			code: 'const a = `${b}:${c}`;',
 			errors: 1,
 		},
 	],
