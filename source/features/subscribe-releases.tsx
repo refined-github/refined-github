@@ -31,7 +31,7 @@ async function subscribeRequest(repositoryId: string, threadTypes: string[]): Pr
 	);
 
 	if (!response.ok) {
-		throw new Error(`GitHub returned ${response.status}`);
+		throw new Error('GitHub returned ' + response.status);
 	}
 }
 

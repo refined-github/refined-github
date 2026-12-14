@@ -9,7 +9,7 @@ document.head.append(link);
 
 function navigateToCommits(branch: string, pathname: string): void {
 	link.href = `https://github.com/refined-github/refined-github/commits/${branch}.atom`;
-	link.title = `Recent Commits to ava:${branch}`;
+	link.title = 'Recent Commits to ava:' + branch;
 	location.pathname = pathname;
 }
 

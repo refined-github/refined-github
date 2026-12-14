@@ -197,7 +197,7 @@ async function add(url: string, ...loaders: FeatureLoader[]): Promise<void> {
 		} = loader;
 
 		if (include?.length === 0) {
-			throw new Error(`${id}: \`include\` cannot be an empty array, it means "run nowhere"`);
+			throw new Error(id + ': `include` cannot be an empty array, it means "run nowhere"');
 		}
 
 		let isFirstLoop = true;

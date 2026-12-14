@@ -69,7 +69,7 @@ async function addCounts(assetsList: HTMLElement): Promise<void> {
 			<span className={cx(getClasses(assetSize))}>
 				<span
 					className="d-inline-block text-right"
-					title={`${downloadCount} downloads`}
+					title={String(downloadCount) + ' downloads'}
 					data-rgh-heat={calculateHeatIndex(downloadCount)}
 				>
 					{abbreviateNumber(downloadCount)} <DownloadIcon />

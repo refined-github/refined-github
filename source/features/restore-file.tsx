@@ -127,7 +127,7 @@ async function handleClick(event: DelegateEvent<MouseEvent, HTMLButtonElement>):
 
 	const commitTitle = prompt(
 		'Are you sure you want to discard these changes? Enter the commit title',
-		`Discard changes to ${filenames.original}`,
+		'Discard changes to ' + filenames.original,
 	);
 
 	if (!commitTitle) {

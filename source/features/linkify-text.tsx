@@ -10,7 +10,7 @@ import observe from '../helpers/selector-observer.js';
 function linkifyIssue(paragraph: HTMLParagraphElement): void {
 	// Already linkified
 	if (elementExists('a', paragraph)) {
-		logError(new Error(`${paragraph.textContent} is already linkified`));
+		logError(new Error(paragraph.textContent + ' is already linkified'));
 	}
 
 	linkifyIssues(getRepo()!, paragraph);

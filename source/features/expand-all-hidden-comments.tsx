@@ -19,7 +19,7 @@ async function expandHidden(paginationButton: HTMLButtonElement | undefined): Pr
 			wrapper = wrapper.lastElementChild!;
 		}
 
-		paginationButton = $optional(`:scope > ${paginationButtonSelector}`, wrapper);
+		paginationButton = $optional(':scope > ' + paginationButtonSelector, wrapper);
 
 		// Missing if we reached the end
 		paginationButton?.click();

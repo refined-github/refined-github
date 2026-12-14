@@ -64,7 +64,7 @@ async function handler({delegateTarget: button}: DelegateEvent<MouseEvent, HTMLB
 		try {
 			await mergeBranches(options);
 		} catch (error) {
-			throw new Error(`Error updating the branch: ${(error as Error).message}`, {cause: error});
+			throw new Error('Error updating the branch: ' + (error as Error).message, {cause: error});
 		}
 	}, {
 		message: 'Updating branch…',

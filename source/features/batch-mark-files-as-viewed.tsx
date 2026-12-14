@@ -78,8 +78,8 @@ function onAltClick(event: DelegateEvent<MouseEvent, HTMLElement>): void {
 	void showToast(async () => {
 		markAsViewed(event);
 	}, {
-		message: `Marking visible files as ${newState}`,
-		doneMessage: `Files marked as ${newState}`,
+		message: 'Marking visible files as ' + newState,
+		doneMessage: 'Files marked as ' + newState,
 	});
 }
 
