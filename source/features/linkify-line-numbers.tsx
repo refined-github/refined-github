@@ -19,8 +19,9 @@ function getLinkToLine(lineNumberCell: HTMLElement): string {
 	const fileLink = closestElement(['.Box', '.review-thread-component'], lineNumberCell)
 		.querySelector(['a[href*="#L"]', 'a[href*="#diff-"]'])!;
 
-	return (fileLink.hash.startsWith('#diff-') ? fileLink.pathname + fileLink.hash + 'R' : fileLink.pathname + '#L')
-		+ lineNumber;
+	const hash = fileLink.hash.startsWith('#diff-') ? fileLink.hash + 'R' : '#L';
+
+	return fileLink.pathname + hash + lineNumber;
 }
 
 function openLinkToLine(event: DelegateEvent<PointerEvent, HTMLElement>): void {
