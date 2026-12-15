@@ -75,6 +75,7 @@ async function init(signal: AbortSignal): Promise<void> {
 
 	observe(
 		[
+			'[aria-label="Local checkout options"]', // PR "Code" menu
 			'.react-overview-code-button-action-list > ul',
 			'#local-panel > ul', // TODO [2027-01-01]: Drop after legacy PR files view is removed
 		],
