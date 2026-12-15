@@ -84,7 +84,7 @@ function onAltClick(event: DelegateEvent<MouseEvent, HTMLElement>): void {
 			// one left in its previous state, so show an understandable
 			// message instead of the selector dump.
 			if (error instanceof ElementNotFoundError) {
-				throw new Error(`No other ${newState === 'viewed' ? 'unviewed' : 'viewed'} files found`);
+				throw new Error(`No other ${newState === 'viewed' ? 'unviewed' : 'viewed'} files found`, {cause: error});
 			}
 
 			throw error;
