@@ -1,7 +1,7 @@
 import {onAbort} from 'abort-utils';
 import delegate, {type DelegateEvent} from 'delegate-it';
 import * as pageDetect from 'github-url-detection';
-import {$, $$, closestElement} from 'select-dom';
+import {$, $$, closestElement, ElementNotFoundError} from 'select-dom';
 
 import features from '../feature-manager.js';
 import showToast from '../github-helpers/toast.js';
@@ -72,14 +72,24 @@ function markAsViewedSelector(toggle: HTMLElement): string {
 const markAsViewed = clickAll(markAsViewedSelector);
 
 function onAltClick(event: DelegateEvent<MouseEvent, HTMLElement>): void {
-	const file = closestElement(fileSelector, event.delegateTarget);
-	const newState = isChecked(file) ? 'viewed' : 'unviewed';
+	const isViewed = isChecked(closestElement(fileSelector, event.delegateTarget));
+	const newLabel = isViewed ? 'viewed' : 'unviewed';
+	const oldLabel = isViewed ? 'unviewed' : 'viewed';
 
 	void showToast(async () => {
-		markAsViewed(event);
+		try {
+			markAsViewed(event);
+		} catch (error) {
+			// https://github.com/refined-github/refined-github/pull/10446
+			if (error instanceof ElementNotFoundError) {
+				throw new Error(`No other ${oldLabel} files found`, {cause: error});
+			}
+
+			throw error;
+		}
 	}, {
-		message: 'Marking visible files as ' + newState,
-		doneMessage: 'Files marked as ' + newState,
+		message: 'Marking visible files as ' + newLabel,
+		doneMessage: 'Files marked as ' + newLabel,
 	});
 }
 
