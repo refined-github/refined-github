@@ -1,7 +1,7 @@
 import {onAbort} from 'abort-utils';
 import delegate, {type DelegateEvent} from 'delegate-it';
 import * as pageDetect from 'github-url-detection';
-import {$, $$, $$optional, closestElement} from 'select-dom';
+import {$, $$, closestElement, ElementNotFoundError} from 'select-dom';
 
 import features from '../feature-manager.js';
 import showToast from '../github-helpers/toast.js';
@@ -76,14 +76,19 @@ function onAltClick(event: DelegateEvent<MouseEvent, HTMLElement>): void {
 	const newState = isChecked(file) ? 'viewed' : 'unviewed';
 
 	void showToast(async () => {
-		// `clickAll` uses `$$`, which throws when the selector matches nothing.
-		// That happens when the alt-clicked file was the only one left in its
-		// previous state, so show an understandable message instead.
-		if ($$optional(markAsViewedSelector(event.delegateTarget)).length === 0) {
-			throw new Error(`No other ${newState === 'viewed' ? 'unviewed' : 'viewed'} files found`);
-		}
+		try {
+			markAsViewed(event);
+		} catch (error) {
+			// `clickAll` uses `$$`, which throws when the selector matches
+			// nothing. That happens when the alt-clicked file was the only
+			// one left in its previous state, so show an understandable
+			// message instead of the selector dump.
+			if (error instanceof ElementNotFoundError) {
+				throw new Error(`No other ${newState === 'viewed' ? 'unviewed' : 'viewed'} files found`);
+			}
 
-		markAsViewed(event);
+			throw error;
+		}
 	}, {
 		message: 'Marking visible files as ' + newState,
 		doneMessage: 'Files marked as ' + newState,
