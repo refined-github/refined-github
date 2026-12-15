@@ -1,8 +1,4 @@
-/*
-
-This feature is documented at https://github.com/refined-github/refined-github/wiki/Customization#conventional-commits
-
-*/
+/* This feature is documented at https://github.com/refined-github/refined-github/wiki/Customization#conventional-commits */
 
 import './conventional-commits.css';
 

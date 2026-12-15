@@ -26,7 +26,7 @@ export async function baseApiFetch({apiBase, token, path}: BaseApiFetchOptions):
 			headers: {
 				'user-agent': 'Refined GitHub',
 				accept: 'application/vnd.github.v3+json',
-				authorization: `token ${token}`,
+				authorization: 'token ' + token,
 			},
 		},
 	);

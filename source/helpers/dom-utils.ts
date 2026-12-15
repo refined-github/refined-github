@@ -1,6 +1,6 @@
 import {$, $$, $optional, ElementNotFoundError} from 'select-dom';
 
-// eslint-disable-next-line @typescript-eslint/no-restricted-types -- Nodes may be exactly `null`
+// eslint-disable-next-line unicorn/no-null -- Nodes may be exactly `null`
 type Nullable<T> = T | null;
 
 /**
@@ -74,7 +74,7 @@ export const isTextNodeContaining = (node: Nullable<Text | ChildNode>, expectati
 	// Make sure only text is being considered, not links, icons, etc
 	if (!node || !isTextNode(node)) {
 		console.warn('Expected Text node', node);
-		throw new TypeError(`Expected Text node, received ${String(node?.nodeName)}`);
+		throw new TypeError('Expected Text node, received ' + String(node?.nodeName));
 	}
 
 	// The string/regex may expect spaces, like for `conventional-commits`

@@ -8,8 +8,18 @@ import selectDom from 'select-dom/eslint-plugin';
 import refinedGithubPlugin from './eslint-rules/index.js';
 import restrictedSyntax from './eslint-rules/restricted-syntax.js';
 
+const nameReplacements = {
+	replacements: {
+		utils: false,
+		props: false,
+		ref: false,
+		nav: false,
+		repo: false,
+	},
+};
+
 export default defineConfig([
-	globalIgnores(['safari', 'package-lock.json']),
+	globalIgnores(['safari', 'package-lock.json', 'build/__snapshots__']),
 	...eslintConfigXo({
 		browser: true,
 		gitignore: import.meta.url,
@@ -30,6 +40,7 @@ export default defineConfig([
 	{
 		rules: {
 			'markdown/no-empty-links': 'off', // We use hidden links for documentation
+			'unicorn/no-empty-link-text': 'off', // We use hidden links for documentation
 		},
 	},
 	{
@@ -56,23 +67,12 @@ export default defineConfig([
 			'unicorn/prefer-dom-node-html-methods': 'off', // TODO: 2027
 			'unicorn/prefer-iterator-to-array': 'off', // TODO: 2027
 			'unicorn/prefer-ternary': 'off', // Not always better
-			'unicorn/single-line-block-comment-style': 'off', // No thanks
+			'unicorn/single-line-block-comment-style': ['error', 'single-line'],
 
 			// Customized
 			'unicorn/prefer-query-selector': ['error', {allowWithVariables: true}],
 			'unicorn/prefer-short-arrow-method': ['error', 'consistent-as-needed'],
-			'unicorn/name-replacements': [
-				'error',
-				{
-					replacements: {
-						utils: false,
-						props: false,
-						ref: false,
-						nav: false,
-						repo: false, // No https://github.com/sindresorhus/eslint-plugin-unicorn/issues/3404
-					},
-				},
-			],
+			'unicorn/name-replacements': ['error', nameReplacements],
 
 			// Import-x rules customization
 			'import-x/prefer-default-export': 'error',
@@ -93,6 +93,7 @@ export default defineConfig([
 			'@typescript-eslint/no-use-before-define': 'error',
 			'refined-github/avoid-backlinks': 'error',
 			'refined-github/prefer-selector-helper': 'error',
+			'refined-github/no-template-concatenation': 'error',
 
 			'@typescript-eslint/no-deprecated': 'off', // Reports on JSX type, can never enable
 			'@typescript-eslint/no-unsafe-assignment': 'off',
@@ -143,6 +144,9 @@ export default defineConfig([
 		rules: {
 			'css/no-important': 'off', // Intentionally used to override GitHub styles
 			'css/use-baseline': 'off', // We support the latest browsers only
+			'unicorn/single-line-block-comment-style': ['error', 'single-line'],
+			'unicorn/no-adjacent-block-comments': 'off', // Less readable for our CSS style
+			'unicorn/name-replacements': ['error', {...nameReplacements, checkVariables: false}], // Class names come from GitHub, only check filenames
 			'css/no-invalid-properties': ['error', {
 				allowUnknownVariables: true,
 			}],
@@ -150,6 +154,13 @@ export default defineConfig([
 			'refined-github/css-no-useless-function': 'error',
 			'refined-github/avoid-backlinks': 'error',
 			'cssicorn/no-nesting-with-mixed-specificity': 'off', // TODO: Maybe later
+		},
+	},
+	{
+		// TODO: Drop after https://github.com/sindresorhus/eslint-plugin-unicorn/issues/4092
+		files: ['.github/ISSUE_TEMPLATE/*.md'],
+		rules: {
+			'unicorn/filename-case': 'off', // Consistent with the other templates
 		},
 	},
 	{

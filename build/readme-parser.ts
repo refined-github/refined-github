@@ -46,6 +46,7 @@ function extractDataFromMatch(match: RegExpMatchArray): FeatureMeta {
 		// `undefined` hides the key for features that have a .tsx file
 		cssOnly: (hasCss && !hasTsx) || undefined,
 		// `null` makes the keys visible in the JSON file
+		// eslint-disable-next-line unicorn/no-null -- See above
 		screenshot: urls.find(url => screenshotRegex.test(url)) ?? null,
 	};
 }

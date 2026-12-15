@@ -24,7 +24,7 @@ const gistStyles = css`
 
 // Fetch via background.js due to CORB policies. Also memoize to avoid multiple requests.
 const fetchGist = memoize(
-	async (url: string): Promise<GistData> => messageRuntime({fetchJson: `${url}.json`}),
+	async (url: string): Promise<GistData> => messageRuntime({fetchJson: url + '.json'}),
 );
 
 const isOnlyChild = (link: HTMLAnchorElement): boolean =>

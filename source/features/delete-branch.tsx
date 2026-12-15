@@ -13,7 +13,7 @@ import showToast from '../github-helpers/toast.js';
 import observe from '../helpers/selector-observer.js';
 
 async function deleteBranch(branchName: string): Promise<void> {
-	await api.v3(`git/refs/heads/${encodeURIComponent(branchName)}`, {
+	await api.v3('git/refs/heads/' + encodeURIComponent(branchName), {
 		method: 'DELETE',
 		responseFormat: 'text',
 	});

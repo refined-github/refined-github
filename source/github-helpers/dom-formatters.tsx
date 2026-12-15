@@ -82,9 +82,9 @@ export function linkifyIssues(
 		link.dataset.errorText = 'Failed to load title';
 		link.dataset.permissionText = 'Title is private';
 		link.dataset.url = link.href;
-		link.dataset.id = `rgh-issue-${issue!}`;
+		link.dataset.id = 'rgh-issue-' + issue!;
 		link.dataset.hovercardType = 'issue';
-		link.dataset.hovercardUrl = `${link.pathname}/hovercard`;
+		link.dataset.hovercardUrl = link.pathname + '/hovercard';
 	}
 
 	zipTextNodes(element, linkified);
@@ -108,7 +108,7 @@ function addNativeHovercard(link: HTMLAnchorElement): void {
 	}
 
 	link.dataset.hovercardType = hovercardTypeByUrlType[match.groups.type];
-	link.dataset.hovercardUrl = `${match[0]}/hovercard`;
+	link.dataset.hovercardUrl = match[0] + '/hovercard';
 }
 
 export function linkifyUrls(element: HTMLElement): void {

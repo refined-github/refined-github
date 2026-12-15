@@ -36,8 +36,8 @@ export function parseConventionalCommit(commitTitle: string): undefined | {
 
 	return {
 		rawType,
-		type: major ? `${type}!` : type,
-		scope: scope ? `${scope}: ` : undefined,
+		type: major ? type + '!' : type,
+		scope: scope ? scope + ': ' : undefined,
 		raw: match[0],
 	};
 }

@@ -11,6 +11,8 @@ import {getBranches} from '../github-helpers/pr-branches.js';
 import showToast from '../github-helpers/toast.js';
 import observe from '../helpers/selector-observer.js';
 
+const leftToRightMark = '\u{200E}';
+
 // Track the currently focused file container for removal after discard
 let focusedFileContainer: HTMLElement | undefined;
 
@@ -114,7 +116,7 @@ function getFilenames(menuItem: HTMLElement): {original: string; new: string} {
 	const fileNameElement = $('[class*="file-name"]', focusedFileContainer);
 	const span = $optional('span:not(.sr-only)', fileNameElement);
 	const [originalFileName, newFileName = originalFileName] = (span ?? fileNameElement)
-		.textContent.split('  ').map(text => text.replaceAll('\u{200E}', ''));
+		.textContent.split('  ').map(text => text.replaceAll(leftToRightMark, ''));
 
 	return {original: originalFileName, new: newFileName};
 }
@@ -125,7 +127,7 @@ async function handleClick(event: DelegateEvent<MouseEvent, HTMLButtonElement>):
 
 	const commitTitle = prompt(
 		'Are you sure you want to discard these changes? Enter the commit title',
-		`Discard changes to ${filenames.original}`,
+		'Discard changes to ' + filenames.original,
 	);
 
 	if (!commitTitle) {

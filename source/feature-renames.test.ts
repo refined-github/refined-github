@@ -22,6 +22,6 @@ test.each(oldNames)('old feature name cannot appear anywhere: "%s"', async oldNa
 });
 
 test.concurrent.each(newNames)('new feature must exist: source/features/%s.tsx', async newName => {
-	const filePath = path.join('source', 'features', `${newName}.tsx`);
+	const filePath = path.join('source', 'features', newName + '.tsx');
 	await expect(fs.stat(filePath)).resolves.toBeDefined();
 });

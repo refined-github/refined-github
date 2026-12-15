@@ -20,10 +20,10 @@ function manageSplitDiffState(tableBody: HTMLTableSectionElement): void {
 	}
 
 	// Avoid selecting suggested deletions/additions
-	if (!elementExists(`:scope > tr > td:nth-child(2) > ${is('.deletion', '[data-diff-type="deletion"]')}`, tableBody)) {
+	if (!elementExists(':scope > tr > td:nth-child(2) > ' + is('.deletion', '[data-diff-type="deletion"]'), tableBody)) {
 		table.classList.add('rgh-no-split-diff', 'rgh-only-additions');
 	} else if (
-		!elementExists(`:scope > tr > td:nth-child(4) > ${is('.addition', '[data-diff-type="addition"]')}`, tableBody)
+		!elementExists(':scope > tr > td:nth-child(4) > ' + is('.addition', '[data-diff-type="addition"]'), tableBody)
 	) {
 		table.classList.add('rgh-no-split-diff', 'rgh-only-deletions');
 	}

@@ -90,7 +90,7 @@ async function getBugsLabel(): Promise<string | undefined> {
 async function isBugsListing(): Promise<boolean> {
 	const query = SearchQuery.from(location);
 	const bugsLabel = await getBugsLabel();
-	return (bugsLabel !== undefined && query.includes(`label:${SearchQuery.escapeValue(bugsLabel)}`))
+	return (bugsLabel !== undefined && query.includes('label:' + SearchQuery.escapeValue(bugsLabel)))
 		|| query.includes(getFullSearchQuery(bugsLabel));
 }
 

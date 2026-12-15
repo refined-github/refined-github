@@ -13,7 +13,7 @@ const {version: currentVersion} = chrome.runtime.getManifest();
 
 async function fetchHotfix(path: string): Promise<string> {
 	// Use GitHub Pages host because the API is rate-limited
-	return webextFetch(`https://refined-github.github.io/yolo/${path}`, {
+	return webextFetch('https://refined-github.github.io/yolo/' + path, {
 		cache: 'no-store', // Disable caching altogether
 	});
 }
@@ -50,7 +50,7 @@ export function brokenFeaturesAsOptions(brokenFeaturesStorage: HotfixStorage = [
 	for (const [feature] of brokenFeaturesStorage) {
 		const currentFeature = getNewFeatureName(feature);
 		if (currentFeature) {
-			options[`feature:${currentFeature}`] = false;
+			options['feature:' + currentFeature] = false;
 		}
 	}
 

@@ -48,7 +48,7 @@ Ref callback that attaches a tooltip to the element it's bound to.
 */
 export function withTooltipRef(
 	content: string | TooltipOptions,
-	// eslint-disable-next-line @typescript-eslint/no-restricted-types -- Native type
+	// eslint-disable-next-line unicorn/no-null -- Native type
 ): (element: Element | null) => void {
 	return element => {
 		if (element) {
