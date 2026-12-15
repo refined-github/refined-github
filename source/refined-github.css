@@ -37,6 +37,16 @@
 	.rgh-hide-if-empty:empty {
 		display: none !important;
 	}
+
+	/* For `repo-age`: GitHub dropped `.Link--muted` from its CSS on some accounts */
+	.rgh-muted-link {
+		color: var(--fgColor-muted, fuchsia);
+		text-decoration: none;
+
+		&:hover {
+			color: var(--fgColor-accent, fuchsia);
+		}
+	}
 }
 
 /* For `open-all-selected` and `pr-filters`: set a reduced padding for all buttons */

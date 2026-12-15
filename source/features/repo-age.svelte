@@ -57,30 +57,32 @@
 <div class="mt-2 tmp-mt-2">
 	<a
 		href={lastCommitsPageUrl}
-		class="Link--muted"
+		class="rgh-muted-link d-inline-flex flex-items-center"
 		title="Created on {dateFormatter.format(birthday)}"
 	>
 		<DomChef as={RepoIcon} class="mr-2 tmp-mr-2" />
-		{#if isFresh}
-			{freshLabel}
-		{:else if firstCommitIsOlder}
-			<!-- Differences under a year are ignored -->
-			<strong>{year}</strong> repo
-		{:else if days < 30}
-			<strong>{days}</strong> {days === 1 ? 'day' : 'days'} old
-		{:else if year === now.getFullYear()}
-			Since <strong>{month}</strong>
-		{:else if year === now.getFullYear() - 1}
-			Since <strong>{month} {year}</strong>
-		{:else}
-			Since <strong>{year}</strong>
-		{/if}
+		<span>
+			{#if isFresh}
+				{freshLabel}
+			{:else if firstCommitIsOlder}
+				<!-- Differences under a year are ignored -->
+				<strong>{year}</strong> repo
+			{:else if days < 30}
+				<strong>{days}</strong> {days === 1 ? 'day' : 'days'} old
+			{:else if year === now.getFullYear()}
+				Since <strong>{month}</strong>
+			{:else if year === now.getFullYear() - 1}
+				Since <strong>{month} {year}</strong>
+			{:else}
+				Since <strong>{year}</strong>
+			{/if}
+		</span>
 	</a>
 	{#if firstCommitIsOlder}
 		•
 		<a
 			href={lastCommitsPageUrl}
-			class="Link--muted"
+			class="rgh-muted-link"
 			title="First commit dated {dateFormatter.format(firstCommit)}"
 		>
 			<strong>{firstCommit.getFullYear()}</strong> commit
