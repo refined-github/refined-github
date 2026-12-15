@@ -70,8 +70,7 @@
 	"web_accessible_resources": [
 		{
 			"resources": ["assets/*"],
-			"matches": ["https://*/*", "chrome-extension://*/*"],
-			"use_dynamic_url": true
+			"matches": ["https://*/*"]
 		}
 	]
 }
