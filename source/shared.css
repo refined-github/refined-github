@@ -48,3 +48,106 @@
 		color: var(--fgColor-accent, fuchsia);
 	}
 }
+
+/* For `small-user-avatars`, `reactions-avatars` and `repo-avatars`: GitHub dropped `.avatar` from its CSS on some pages */
+.rgh-avatar {
+	display: inline-block;
+	overflow: hidden;
+	line-height: 1;
+	vertical-align: middle;
+	background-color: var(--avatar-bgColor, fuchsia);
+	border-radius: var(--borderRadius-medium, 6px);
+	flex-shrink: 0;
+	box-shadow: 0 0 0 1px var(--avatar-borderColor, fuchsia);
+
+	&.rgh-avatar-user {
+		border-radius: var(--borderRadius-full, 50%);
+	}
+}
+
+/* For `status-subscription`, `unreleased-commits` and `default-branch-button`: GitHub dropped `.BtnGroup` from its CSS on some pages */
+.rgh-btn-group {
+	display: inline-block;
+	vertical-align: middle;
+
+	&::before {
+		display: table;
+		content: '';
+	}
+
+	&::after {
+		display: table;
+		clear: both;
+		content: '';
+	}
+
+	+ :is(.rgh-btn-group, .btn) {
+		margin-left: var(--base-size-4, 4px);
+	}
+
+	.rgh-btn-group-item {
+		position: relative;
+		float: left;
+		border-right-width: 0;
+		border-radius: 0;
+
+		&:first-child {
+			border-top-left-radius: 6px;
+			border-bottom-left-radius: 6px;
+		}
+
+		&:last-child {
+			border-right-width: 1px;
+			border-top-right-radius: 6px;
+			border-bottom-right-radius: 6px;
+		}
+
+		&:is(.selected, [aria-selected='true'], :focus, :active, :hover) {
+			border-right-width: 1px;
+
+			+ .rgh-btn-group-item,
+			+ .rgh-btn-group-parent .rgh-btn-group-item {
+				border-left-width: 0;
+			}
+		}
+
+		&:is(:focus, :active) {
+			z-index: 1;
+		}
+	}
+
+	.rgh-btn-group-parent {
+		float: left;
+
+		&:first-child .rgh-btn-group-item {
+			border-top-left-radius: 6px;
+			border-bottom-left-radius: 6px;
+		}
+
+		&:last-child .rgh-btn-group-item {
+			border-right-width: 1px;
+			border-top-right-radius: 6px;
+			border-bottom-right-radius: 6px;
+		}
+
+		.rgh-btn-group-item {
+			border-right-width: 0;
+			border-radius: 0;
+		}
+
+		&:is(.selected, [aria-selected='true'], :focus, :active, :hover) {
+			.rgh-btn-group-item {
+				border-right-width: 1px;
+			}
+
+			+ .rgh-btn-group-item,
+			+ .rgh-btn-group-parent .rgh-btn-group-item {
+				border-left-width: 0;
+			}
+		}
+
+		&:is(:focus, :active) {
+			z-index: 1;
+		}
+	}
+}

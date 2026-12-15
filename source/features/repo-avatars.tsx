@@ -19,8 +19,8 @@ async function add(ownerLabel: HTMLElement): Promise<void> {
 	ownerLabel.prepend(
 		<img
 			className={cx(
-				'avatar mr-2 tmp-mr-2',
-				!pageDetect.isOrganizationProfile() && 'avatar-user',
+				'rgh-avatar mr-2 tmp-mr-2',
+				!pageDetect.isOrganizationProfile() && 'rgh-avatar-user',
 			)}
 			src={source}
 			width={size}

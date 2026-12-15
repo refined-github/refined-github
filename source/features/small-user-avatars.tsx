@@ -18,7 +18,7 @@ function createAvatar(username: string): JSX.Element | undefined {
 	return source
 		? (
 			<img
-				className="avatar avatar-user rgh-small-user-avatars"
+				className="rgh-avatar rgh-avatar-user rgh-small-user-avatars"
 				src={source}
 				width={size}
 				height={size}

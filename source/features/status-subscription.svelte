@@ -20,7 +20,7 @@
 </script>
 
 <fieldset
-	class="BtnGroup d-flex width-full"
+	class="rgh-btn-group d-flex width-full"
 	disabled={$disabled}
 >
 	<Button
@@ -59,7 +59,7 @@
 
 {#if isLegacy}
 	<!-- Always submitted, but ignored unless the value is `subscribe_to_custom_notifications` -->
-	<!-- Keep outside BtnGroup -->
+	<!-- Keep outside `rgh-btn-group` -->
 	<input type="hidden" name="events[]" value="merged" />
 	<input type="hidden" name="events[]" value="closed" />
 	<input type="hidden" name="events[]" value="reopened" />

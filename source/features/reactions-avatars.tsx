@@ -103,7 +103,7 @@ function appendAvatars(reactions: Participant[][]): void {
 
 	for (const {button, login, avatarUrl} of flatParticipants) {
 		button.append(
-			<span className="avatar-user avatar rgh-reactions-avatar p-0 tmp-p-0 flex-self-center">
+			<span className="rgh-avatar rgh-avatar-user rgh-reactions-avatar p-0 tmp-p-0 flex-self-center">
 				<img
 					src={avatarUrl}
 					className="d-block"

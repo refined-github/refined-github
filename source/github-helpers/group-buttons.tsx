@@ -3,24 +3,24 @@ import {$, closestElementOptional} from 'select-dom';
 
 import {wrapAll} from '../helpers/dom-utils.js';
 
-// Wrap a list of elements with BtnGroup + ensure each has BtnGroup-item
+// Wrap a list of elements with `rgh-btn-group` + ensure each has `rgh-btn-group-item`
 export function groupButtons(buttons: Element[], ...classes: string[]): HTMLElement {
 	// Ensure every button has this class
 	for (let button of buttons) {
 		if (!button.matches('button, .btn')) {
-			button.classList.add('BtnGroup-parent');
+			button.classList.add('rgh-btn-group-parent');
 			button = $('.btn', button);
 		}
 
-		button.classList.add('BtnGroup-item');
+		button.classList.add('rgh-btn-group-item');
 	}
 
 	// They may already be part of a group
-	let group = closestElementOptional('.BtnGroup', buttons[0]);
+	let group = closestElementOptional('.rgh-btn-group', buttons[0]);
 
 	// If it doesn't exist, wrap them in a new group
 	if (!group) {
-		group = <div className="BtnGroup" />;
+		group = <div className="rgh-btn-group" />;
 		wrapAll(group, ...buttons);
 	}
 
