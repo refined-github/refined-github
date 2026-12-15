@@ -79,10 +79,7 @@ function onAltClick(event: DelegateEvent<MouseEvent, HTMLElement>): void {
 		try {
 			markAsViewed(event);
 		} catch (error) {
-			// `clickAll` uses `$$`, which throws when the selector matches
-			// nothing. That happens when the alt-clicked file was the only
-			// one left in its previous state, so show an understandable
-			// message instead of the selector dump.
+			// This happens when there are no other files to toggle #10446
 			if (error instanceof ElementNotFoundError) {
 				throw new Error(`No other ${newState === 'viewed' ? 'unviewed' : 'viewed'} files found`, {cause: error});
 			}
