@@ -89,14 +89,3 @@
 		</a>
 	{/if}
 </div>
-
-<style>
-	.rgh-muted-link {
-		color: var(--fgColor-muted, #59636e);
-		text-decoration: none;
-
-		&:hover {
-			color: var(--fgColor-accent, #0969da);
-		}
-	}
-</style>
