@@ -68,6 +68,7 @@
 			{@const hotfixIssue = fixes.find(([hotfixId]) => hotfixId === feature.id)?.[1]}
 
 			<div
+				id={feature.id}
 				class="feature-item"
 				data-text={searchText}
 				hidden={keywords.some(word => !searchText.includes(word))}
