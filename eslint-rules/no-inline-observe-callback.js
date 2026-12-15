@@ -19,7 +19,7 @@ const noInlineObserveCallback = {
 
 		return {
 			ThisExpression(node) {
-				for (const ancestor of sourceCode.getAncestors(node).reverse()) {
+				for (const ancestor of sourceCode.getAncestors(node).toReversed()) {
 					if (thisBoundaries.has(ancestor.type)) {
 						break;
 					}
