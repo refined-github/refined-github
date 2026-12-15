@@ -23,7 +23,7 @@ const siteSuffixesRegex = new RegExp(
 function getLinkToSite(repoTitle: HTMLElement, className?: string): JSX.Element {
 	return (
 		<a
-			href={`https://${repoTitle.textContent.trim().replace(/\.github\.com$/, '.github.io')}`}
+			href={'https://' + repoTitle.textContent.trim().replace(/\.github\.com$/, '.github.io')}
 			className={className}
 		>
 			<LinkIcon className="v-align-middle" />

@@ -181,7 +181,7 @@ const v3uncached = async (
 			'user-agent': 'Refined GitHub',
 			accept: 'application/vnd.github.v3+json',
 			...Object.fromEntries(new Headers(headers)),
-			...(personalToken && {Authorization: `token ${personalToken}`}),
+			...(personalToken && {Authorization: 'token ' + personalToken}),
 		},
 	});
 	let apiResponse: AnyObject;
@@ -299,7 +299,7 @@ const v4uncached = async (
 		headers: {
 			'user-agent': 'Refined GitHub',
 			'Content-Type': 'application/json',
-			Authorization: `bearer ${personalToken}`,
+			Authorization: 'bearer ' + personalToken,
 		},
 		method: 'POST',
 		body: JSON.stringify({

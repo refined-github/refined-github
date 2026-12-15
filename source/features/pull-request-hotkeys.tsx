@@ -34,7 +34,7 @@ async function init(signal: AbortSignal): Promise<void> {
 	const tabs = $$('a', tabnav);
 	for (const [index, tab] of tabs.entries()) {
 		// Reset previous hotkeys because the DOM persists across soft navigations
-		overrideHotkey(tab, `g ${index + 1}`);
+		overrideHotkey(tab, 'g ' + (index + 1));
 	}
 }
 

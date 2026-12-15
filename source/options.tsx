@@ -9,7 +9,7 @@ import 'webext-bugs/target-blank';
 
 import elementReady from 'element-ready';
 import {enableTabToIndent} from 'indent-textarea';
-import {$, $$} from 'select-dom';
+import {$, $$, $optional} from 'select-dom';
 import {assertDefined} from 'ts-extras';
 
 import clearCacheHandler from './helpers/clear-cache-handler.js';
@@ -40,6 +40,18 @@ function updateListDom(): void {
 	globalThis.dispatchEvent(new CustomEvent('rgh:update-count'));
 }
 
+// The list is rendered and sorted after the page loads, so the browser can't deep-link to a feature on its own
+function openLinkedFeature(): void {
+	const id = decodeURIComponent(location.hash.slice(1));
+	if (!id || !$optional('.feature-item#' + CSS.escape(id))) {
+		return;
+	}
+
+	$('details#features').open = true;
+	// Navigate again so the item becomes `:target` and scrolls into view
+	location.replace(location.hash);
+}
+
 function informComponentOfExternalUpdate(field: HTMLInputElement | HTMLTextAreaElement): void {
 	field.dispatchEvent(new InputEvent('input', {bubbles: true}));
 }
@@ -63,6 +75,7 @@ for (const tokenField of $$('input[name="personalToken[]"]')) {
 // Decorate list
 updateListDom();
 initToggleAllButtons();
+openLinkedFeature();
 
 // JS loaded, remove message before it appears
 $('#js-failed').remove();

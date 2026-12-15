@@ -37,7 +37,7 @@ function getMenuItem(viewFile: HTMLElement, name: string, route: string, icon: R
 	link.href = new GitHubFileUrl(fileLink).assign({route}).href;
 	link.dataset.turbo = String(route !== 'raw');
 	link.removeAttribute('aria-labelledby');
-	$('[class^="prc-ActionList-ItemLabel"]', menuItem).textContent = `View ${name}`;
+	$('[class^="prc-ActionList-ItemLabel"]', menuItem).textContent = 'View ' + name;
 	$('[class^="prc-ActionList-LeadingVisual"]', menuItem).replaceChildren(icon);
 	return menuItem;
 }

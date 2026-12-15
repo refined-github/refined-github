@@ -29,7 +29,7 @@ async function getNextPage(): Promise<DocumentFragment> {
 
 	if (pageDetect.isSingleReleaseOrTag()) {
 		const [, tag = ''] = getRepo()!.path.split('releases/tag/', 2); // Already URL-encoded
-		return fetchDom(buildRepoUrl(`tags?after=${tag}`));
+		return fetchDom(buildRepoUrl('tags?after=' + tag));
 	}
 
 	return new DocumentFragment();

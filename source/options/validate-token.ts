@@ -37,14 +37,14 @@ export async function checkToken(
 	}
 
 	// Build status message with user and expiration
-	let message = `👤 @${user}`;
+	let message = '👤 @' + user;
 	if (tokenInfo.expiration) {
 		const msUntilExpiration = new Date(tokenInfo.expiration).getTime()
 			- Date.now();
 		const daysUntilExpiration = Math.ceil(
 			msUntilExpiration / (1000 * 60 * 60 * 24),
 		);
-		message += `, expires ${rtf.format(daysUntilExpiration, 'day')}`;
+		message += ', expires ' + rtf.format(daysUntilExpiration, 'day');
 	}
 
 	return {user, message, scopes: tokenInfo.scopes};

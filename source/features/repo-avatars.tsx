@@ -25,7 +25,7 @@ async function add(ownerLabel: HTMLElement): Promise<void> {
 			src={source}
 			width={size}
 			height={size}
-			alt={`@${username}`}
+			alt={'@' + username}
 		/>,
 	);
 }

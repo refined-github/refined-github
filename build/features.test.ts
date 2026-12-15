@@ -131,12 +131,13 @@ function validateCss(file: FeatureFile): void {
 			`Should be imported by \`${entryPoint}\` or removed if it is not needed`,
 		);
 
-		// `github-bugs` has its own ESLint rule for test URLs
-		if (file.id !== 'github-bugs') {
+		// `github-bugs` and `small-tweaks` have their own ESLint rule for test URLs
+		if (file.id !== 'github-bugs' && file.id !== 'small-tweaks') {
 			assert(/test url/i.test(file.contents()), 'Should have test URLs');
 		}
 
-		if (!isFeaturePrivate(file.name)) {
+		// `small-tweaks` is a collection of unrelated tweaks, not a feature
+		if (!isFeaturePrivate(file.name) && file.id !== 'small-tweaks') {
 			validateReadme(file.id);
 		}
 
@@ -188,7 +189,8 @@ function validateTsx(file: FeatureFile): void {
 	) {
 		assert(
 			/requiresToken:\s*true|hasToken|expectTokenScope/.test(file.contents()),
-			`${file.id} uses the v4 API, so it should include \`requiresToken: true\`, or if the token is optional, \`hasToken\` anywhere`,
+			file.id
+				+ ' uses the v4 API, so it should include `requiresToken: true`, or if the token is optional, `hasToken` anywhere',
 		);
 	}
 
@@ -207,13 +209,14 @@ function validateTsx(file: FeatureFile): void {
 	if (file.contents().includes('deduplicate:')) {
 		assert(
 			!file.contents().includes('observe('),
-			`${file.id} should not use both "deduplicate" and "observe()", the observer already takes care of deduplication`,
+			file.id + ' should not use both "deduplicate" and "observe()", the observer already takes care of deduplication',
 		);
 
 		if (file.contents().includes('delegate(')) {
 			assert(
 				!file.contents().includes('(signal: AbortSignal)'),
-				`${file.id} should not use "deduplicate" and "delegate()" together with an abort signal, or else the event listener might be removed and not restored due to the deduplicator https://github.com/refined-github/refined-github/issues/5871`,
+				file.id
+					+ ' should not use "deduplicate" and "delegate()" together with an abort signal, or else the event listener might be removed and not restored due to the deduplicator https://github.com/refined-github/refined-github/issues/5871',
 			);
 		}
 	}

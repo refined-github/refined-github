@@ -93,6 +93,7 @@ export default defineConfig([
 			'@typescript-eslint/no-use-before-define': 'error',
 			'refined-github/avoid-backlinks': 'error',
 			'refined-github/prefer-selector-helper': 'error',
+			'refined-github/no-template-concatenation': 'error',
 
 			'@typescript-eslint/no-deprecated': 'off', // Reports on JSX type, can never enable
 			'@typescript-eslint/no-unsafe-assignment': 'off',
@@ -130,6 +131,7 @@ export default defineConfig([
 	{
 		files: ['source/features/**/*.tsx'],
 		rules: {
+			'refined-github/no-inline-observe-callback': 'error',
 			'refined-github/no-optional-chaining': 'error',
 			'refined-github/consistent-feature-add': 'error',
 			'unicorn/no-top-level-side-effects': 'off', // Incompatible with the features that export helpers
@@ -162,7 +164,7 @@ export default defineConfig([
 		},
 	},
 	{
-		files: ['source/features/github-bugs.css', 'source/refined-github.css'],
+		files: ['source/features/github-bugs.css', 'source/features/small-tweaks.css'],
 		rules: {
 			'refined-github/css-documentation': 'error',
 		},

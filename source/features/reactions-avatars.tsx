@@ -109,7 +109,7 @@ function appendAvatars(reactions: Participant[][]): void {
 					className="d-block"
 					width={avatarSize}
 					height={avatarSize}
-					alt={`@${login}`}
+					alt={'@' + login}
 					loading="lazy"
 				/>
 			</span>,

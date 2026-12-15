@@ -17,7 +17,7 @@ import addNotice from '../github-helpers/notice-bar.js';
 import showToast from '../github-helpers/toast.js';
 import observe from '../helpers/selector-observer.js';
 
-const tooltip = {label: 'Instant deletion via', shortcut: `${altKey} click`} as const;
+const tooltip = {label: 'Instant deletion via', shortcut: altKey + ' click'} as const;
 const buttonHashSelector = '#dialog-show-repo-delete-menu-dialog';
 
 // Only if the repository hasn't been starred

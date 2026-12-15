@@ -13,7 +13,7 @@ import observe from '../helpers/selector-observer.js';
 import GetPrsByFile from './list-prs-for-file.gql';
 
 function getPrUrl(prNumber: number): string {
-	const hash = `#:~:text=${new GitHubFileUrl(location.href).filePath}`;
+	const hash = '#:~:text=' + new GitHubFileUrl(location.href).filePath;
 	return buildRepoUrl('pull', prNumber, 'files') + hash;
 }
 

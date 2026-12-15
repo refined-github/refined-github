@@ -19,7 +19,7 @@ const emojis = ['🚀', '🐿️', '⚡️', '🤌', '🥳', '🥰', '🤩', '�
 // Be careful not to select the "Submit review" button in the dialog
 const reviewMenuButtonSelector = 'button[class*="ReviewMenuButton"]';
 const openReviewMenuDeepLink = 'review-changes-modal';
-const openReviewMenuDeepLinkSelector = `#${openReviewMenuDeepLink}`;
+const openReviewMenuDeepLinkSelector = '#' + openReviewMenuDeepLink;
 const prFilesChangedTabSelector = [
 	'a#prs-files-anchor-tab',
 	// GHES still uses the legacy files tab without this ID #9937
@@ -41,7 +41,7 @@ async function quickApprove(event: MouseEvent): Promise<void> {
 
 	await showToast(call, {
 		message: 'Approving…',
-		doneMessage: `${randomArrayItem(emojis)} Approved`,
+		doneMessage: randomArrayItem(emojis) + ' Approved',
 	});
 
 	// Update timeline and scroll to bottom so the new review appears in view
