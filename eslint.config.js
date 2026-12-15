@@ -131,6 +131,7 @@ export default defineConfig([
 	{
 		files: ['source/features/**/*.tsx'],
 		rules: {
+			'refined-github/no-inline-observe-callback': 'error',
 			'refined-github/no-optional-chaining': 'error',
 			'refined-github/consistent-feature-add': 'error',
 			'unicorn/no-top-level-side-effects': 'off', // Incompatible with the features that export helpers
