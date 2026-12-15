@@ -3,10 +3,10 @@
 import './features/rgh-deduplicator.js';
 
 import './shared.css';
-import './features/small-tweaks.css';
 import './github-helpers/heat-map.css';
 
 // CSS-only features
+import './features/small-tweaks.css';
 import './features/github-bugs.css';
 import './features/tab-size.css';
 import './features/reactions-popup.css';
