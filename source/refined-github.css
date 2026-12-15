@@ -40,11 +40,11 @@
 
 	/* For `repo-age`: GitHub dropped `.Link--muted` from its CSS on some accounts */
 	.rgh-muted-link {
-		color: var(--fgColor-muted, #59636e);
+		color: var(--fgColor-muted, fuchsia);
 		text-decoration: none;
 
 		&:hover {
-			color: var(--fgColor-accent, #0969da);
+			color: var(--fgColor-accent, fuchsia);
 		}
 	}
 }
