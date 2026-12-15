@@ -97,6 +97,12 @@
 		padding-top: 0;
 	}
 
+	@keyframes blink-border {
+		50% {
+			outline-color: #1f6feb;
+		}
+	}
+
 	.feature-item:target {
 		outline: solid 2px transparent;
 		border-radius: var(--border-radius);
