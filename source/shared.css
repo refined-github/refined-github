@@ -1,0 +1,50 @@
+:root {
+	--rgh-green: var(--fgColor-success, var(--color-success-fg, #1a7f37));
+	--rgh-red: var(--fgColor-danger, var(--color-danger-fg, #cf222e));
+	--rgh-yellow: var(--fgColor-attention, #c69026);
+	--rgh-border-color: var(
+		--borderColor-muted,
+		var(--color-border-muted, #d8dee4)
+	);
+	--rgh-border-outer-color: var(
+		--borderColor-default,
+		var(--color-border-default, #d1d9e0)
+	);
+	--rgh-background: var(--bgColor-default, var(--color-canvas-default, #fff));
+}
+
+.rgh-bg-none {
+	background: none !important;
+}
+
+.rgh-z-index-5 {
+	position: relative;
+	z-index: 5;
+}
+
+.rgh-display-contents {
+	display: contents !important;
+}
+
+.rgh-anchored-link {
+	position: absolute !important;
+	position-area: center;
+	z-index: 2;
+	pointer-events: auto;
+	/* For debugging */
+	/* color: red !important; */
+}
+
+.rgh-hide-if-empty:empty {
+	display: none !important;
+}
+
+/* For `repo-age`: GitHub dropped `.Link--muted` from its CSS on some accounts */
+.rgh-muted-link {
+	color: var(--fgColor-muted, fuchsia);
+	text-decoration: none;
+
+	&:hover {
+		color: var(--fgColor-accent, fuchsia);
+	}
+}

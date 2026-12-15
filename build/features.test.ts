@@ -131,12 +131,13 @@ function validateCss(file: FeatureFile): void {
 			`Should be imported by \`${entryPoint}\` or removed if it is not needed`,
 		);
 
-		// `github-bugs` has its own ESLint rule for test URLs
-		if (file.id !== 'github-bugs') {
+		// `github-bugs` and `small-tweaks` have their own ESLint rule for test URLs
+		if (file.id !== 'github-bugs' && file.id !== 'small-tweaks') {
 			assert(/test url/i.test(file.contents()), 'Should have test URLs');
 		}
 
-		if (!isFeaturePrivate(file.name)) {
+		// `small-tweaks` is a collection of unrelated tweaks, not a feature
+		if (!isFeaturePrivate(file.name) && file.id !== 'small-tweaks') {
 			validateReadme(file.id);
 		}
 

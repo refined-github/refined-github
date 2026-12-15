@@ -164,7 +164,7 @@ export default defineConfig([
 		},
 	},
 	{
-		files: ['source/features/github-bugs.css', 'source/refined-github.css'],
+		files: ['source/features/github-bugs.css', 'source/features/small-tweaks.css'],
 		rules: {
 			'refined-github/css-documentation': 'error',
 		},
