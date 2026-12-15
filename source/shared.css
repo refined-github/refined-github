@@ -34,6 +34,7 @@
 	/* For debugging */
 	/* color: red !important; */
 }
+
 .rgh-hide-if-empty:empty {
 	display: none !important;
 }
