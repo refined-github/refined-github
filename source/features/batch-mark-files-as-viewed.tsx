@@ -74,14 +74,15 @@ const markAsViewed = clickAll(markAsViewedSelector);
 function onAltClick(event: DelegateEvent<MouseEvent, HTMLElement>): void {
 	const file = closestElement(fileSelector, event.delegateTarget);
 	const newState = isChecked(file) ? 'viewed' : 'unviewed';
+	const oldState = newState === 'viewed' ? 'unviewed' : 'viewed';
 
 	void showToast(async () => {
 		try {
 			markAsViewed(event);
 		} catch (error) {
-			// This happens when there are no other files to toggle #10446
+			// https://github.com/refined-github/refined-github/pull/10446
 			if (error instanceof ElementNotFoundError) {
-				throw new Error(`No other ${newState === 'viewed' ? 'unviewed' : 'viewed'} files found`, {cause: error});
+				throw new Error(`No other ${oldState} files found`, {cause: error});
 			}
 
 			throw error;
