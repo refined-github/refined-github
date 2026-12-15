@@ -50,6 +50,7 @@ async function getRepositoryInfo(): Promise<RepositoryInfo> {
 }
 
 async function add(breadcrumbs: HTMLElement): Promise<void> {
+	// eslint-disable-next-line unicorn/prefer-await -- Readability
 	const info = await getRepositoryInfo().finally(() => {
 		// Show the breadcrumbs even if the request fails
 		// https://github.com/refined-github/refined-github/issues/9986
@@ -79,7 +80,7 @@ async function add(breadcrumbs: HTMLElement): Promise<void> {
 }
 
 async function init(signal: AbortSignal): Promise<void> {
-	observe(`${loaded} .GlobalNav nav[data-component="Breadcrumbs"] ol`, add, {signal});
+	observe(loaded + ' .GlobalNav nav[data-component="Breadcrumbs"] ol', add, {signal});
 }
 
 void features.addCssFeature(import.meta.url);

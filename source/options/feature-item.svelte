@@ -8,6 +8,7 @@
 		// eslint-disable-next-line no-undef
 		id: FeatureId;
 		description: string;
+		// eslint-disable-next-line unicorn/no-null -- We use `null` in the JSON file
 		screenshot?: string | null;
 		hotfixIssue?: string;
 	} = $props();
@@ -38,7 +39,7 @@
 
 <input
 	type="checkbox"
-	name={hotfixIssue ? null : `feature:${id}`}
+	name={hotfixIssue ? undefined : `feature:${id}`}
 	id={fieldId}
 	class="feature-checkbox"
 	disabled={Boolean(hotfixIssue)}

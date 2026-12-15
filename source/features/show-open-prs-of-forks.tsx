@@ -83,23 +83,15 @@ async function initDeleteHint(): Promise<void | false> {
 	);
 }
 
-async function isForkedRepo(): Promise<boolean> {
-	if (pageDetect.isForkedRepo()) {
-		return true;
-	}
-
-	return Boolean(await elementReady('[data-testid="fork-parent"]'));
-}
-
 void features.add(import.meta.url, {
 	asLongAs: [
-		isForkedRepo,
+		pageDetect.isForkedRepo,
 	],
 	requiresToken: true,
 	init: initHeadHint,
 }, {
 	asLongAs: [
-		isForkedRepo,
+		pageDetect.isForkedRepo,
 	],
 	include: [
 		pageDetect.isRepoMainSettings,

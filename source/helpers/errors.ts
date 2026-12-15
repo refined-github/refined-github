@@ -20,13 +20,11 @@ const preferredMessage =
 // Reads from path like assets/features/NAME.js
 export function parseFeatureNameFromStack(stack: string = new Error('stack').stack!): FeatureId | undefined {
 	// The stack may show other features due to cross-feature imports, but we want the top-most caller so we need to reverse it
-	const match = stack
+	const flippedStack = stack
 		.split('\n')
 		.toReversed()
-		.join('\n')
-		// eslint-disable-next-line @typescript-eslint/prefer-regexp-exec -- Linear code is best
-		.match(/assets\/features\/(?<id>.+)\.js/);
-	return match?.groups?.id as FeatureId | undefined;
+		.join('\n');
+	return /assets\/features\/(?<id>.+)\.js/.exec(flippedStack)?.groups?.id as FeatureId | undefined;
 }
 
 /* Log errors only once */
@@ -78,7 +76,7 @@ export function logError(error: Error, featureId?: FeatureId): void {
 
 	// Don't change this to `throw Error` because Firefox doesn't show extensions' errors in the console
 	const scope = id ?? (isSafari() ? undefined : 'global'); // Safari masks the stack, so the scope is often unknown
-	console.group(scope ? `❌ Refined GitHub: ${scope}` : '❌ Refined GitHub'); // Safari supports only one parameter
+	console.group(scope ? '❌ Refined GitHub: ' + scope : '❌ Refined GitHub'); // Safari supports only one parameter
 	console.log(`📕 ${version} ${isEnterprise() ? 'GHE →' : '→'}`, error); // One parameter improves Safari formatting
 	console.log('🚨 Report issue', newIssueUrl.href);
 	console.groupEnd();

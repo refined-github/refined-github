@@ -13,7 +13,7 @@ const getReleaseEditLinkSelector = () => `a[href^="/${getRepo()!.nameWithOwner}/
 
 async function convertToDraft(): Promise<void> {
 	const tagName = location.pathname.split('/').pop()!;
-	const release = await api.v3(`releases/tags/${tagName}`);
+	const release = await api.v3('releases/tags/' + tagName);
 	await api.v3(release.url, {
 		method: 'PATCH',
 		body: {

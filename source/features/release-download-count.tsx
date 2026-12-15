@@ -1,8 +1,4 @@
-/*
-
-This feature is documented at https://github.com/refined-github/refined-github/wiki/Customization
-
-*/
+/* This feature is documented at https://github.com/refined-github/refined-github/wiki/Customization */
 
 import './release-download-count.css';
 
@@ -73,7 +69,7 @@ async function addCounts(assetsList: HTMLElement): Promise<void> {
 			<span className={cx(getClasses(assetSize))}>
 				<span
 					className="d-inline-block text-right"
-					title={`${downloadCount} downloads`}
+					title={String(downloadCount) + ' downloads'}
 					data-rgh-heat={calculateHeatIndex(downloadCount)}
 				>
 					{abbreviateNumber(downloadCount)} <DownloadIcon />

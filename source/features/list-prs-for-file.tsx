@@ -13,7 +13,7 @@ import observe from '../helpers/selector-observer.js';
 import GetPrsByFile from './list-prs-for-file.gql';
 
 function getPrUrl(prNumber: number): string {
-	const hash = `#:~:text=${new GitHubFileUrl(location.href).filePath}`;
+	const hash = '#:~:text=' + new GitHubFileUrl(location.href).filePath;
 	return buildRepoUrl('pull', prNumber, 'files') + hash;
 }
 
@@ -73,9 +73,7 @@ function getDropdown(prs: number[]): HTMLElement {
 	);
 }
 
-/**
-@returns prsByFile {"filename1": [10, 3], "filename2": [2]}
-*/
+/** @returns prsByFile {"filename1": [10, 3], "filename2": [2]} */
 const prsByFileCache = new CachedFunction('files-with-prs', {
 	async updater(): Promise<Record<string, number[]>> {
 		const {repository} = await api.v4(GetPrsByFile, {

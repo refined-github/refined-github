@@ -5,3 +5,9 @@
 		color: var(--fgColor-danger, fuchsia) !important;
 	}
 }
+
+/* Prevent tooltip from blocking stop/delete button */
+span[data-component='Tooltip']:has(+ .rgh-actions-run-removal),
+.rgh-actions-run-removal ~ span[data-component='Tooltip'] {
+	pointer-events: none;
+}

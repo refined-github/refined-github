@@ -8,7 +8,7 @@ import type {Tab} from './extensible-nav-store.js';
 const icon = {} as typeof CodeIcon;
 
 function makeTab(id: string, extra: Partial<Tab> = {}): Tab {
-	return {id, href: `/${id}`, label: id, icon, ...extra};
+	return {id, href: '/' + id, label: id, icon, ...extra};
 }
 
 // eslint-disable-next-line @typescript-eslint/explicit-function-return-type

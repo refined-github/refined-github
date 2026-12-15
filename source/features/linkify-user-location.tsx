@@ -11,7 +11,7 @@ function addLocation({nextElementSibling, nextSibling}: SVGElement): Element {
 	const userLocation = nextElementSibling ?? nextSibling as Element;
 
 	const locationName = userLocation.textContent.trim();
-	const mapLink = `https://www.openstreetmap.org/search?query=${encodeURIComponent(locationName)}`;
+	const mapLink = 'https://www.openstreetmap.org/search?query=' + encodeURIComponent(locationName);
 
 	userLocation.before(' '); // Keeps the link’s underline from extending out to the icon
 	const link = <a className="Link--primary" href={mapLink} />;

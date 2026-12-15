@@ -188,7 +188,8 @@ function validateTsx(file: FeatureFile): void {
 	) {
 		assert(
 			/requiresToken:\s*true|hasToken|expectTokenScope/.test(file.contents()),
-			`${file.id} uses the v4 API, so it should include \`requiresToken: true\`, or if the token is optional, \`hasToken\` anywhere`,
+			file.id
+				+ ' uses the v4 API, so it should include `requiresToken: true`, or if the token is optional, `hasToken` anywhere',
 		);
 	}
 
@@ -207,13 +208,14 @@ function validateTsx(file: FeatureFile): void {
 	if (file.contents().includes('deduplicate:')) {
 		assert(
 			!file.contents().includes('observe('),
-			`${file.id} should not use both "deduplicate" and "observe()", the observer already takes care of deduplication`,
+			file.id + ' should not use both "deduplicate" and "observe()", the observer already takes care of deduplication',
 		);
 
 		if (file.contents().includes('delegate(')) {
 			assert(
 				!file.contents().includes('(signal: AbortSignal)'),
-				`${file.id} should not use "deduplicate" and "delegate()" together with an abort signal, or else the event listener might be removed and not restored due to the deduplicator https://github.com/refined-github/refined-github/issues/5871`,
+				file.id
+					+ ' should not use "deduplicate" and "delegate()" together with an abort signal, or else the event listener might be removed and not restored due to the deduplicator https://github.com/refined-github/refined-github/issues/5871',
 			);
 		}
 	}
