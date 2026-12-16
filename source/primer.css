@@ -1,19 +1,9 @@
 /* eslint-disable cssicorn/prefer-modern-syntax, cssicorn/prefer-nesting -- Copied from Primer, it must stay comparable to the original */
 /*
-Restores Primer's legacy global classes (`.avatar`, `.BtnGroup`, `.Box`…). GitHub no longer loads them on every page, so the features that use them lose their styles.
+Legacy Primer global classes that GitHub no longer loads on every page. Copied from `@primer/css` with their original class names (not for `prc-*` classes).
 
-Copied from `@primer/css@21.5.1` (`dist/<module>.css`, named above each group) with the original class names. Only two edits are allowed:
-- Rules with a single class are wrapped in `:where()`, so GitHub's own rules win whenever they're present. `.BtnGroup` is kept as-is because it has to override `.btn`.
-- `, fuchsia` is added to color variables (required by lint).
-
-To add a rule:
-1. `npm pack @primer/css@21.5.1 && tar xzf primer-css-*.tgz`
-2. Find the rule in `package/dist/*.css`, e.g. `grep -o '\.Label{[^}]*}' package/dist/labels.css`
-3. Paste it under a comment naming its file, apply the two edits above, and run `npm run fix`
-
-To verify a rule, run the same `grep` and compare: apart from the two edits, selector and declarations must match. Then check the feature on a page where GitHub doesn't style the class anymore (see the "Test URLs" of the PR that added it).
-
-Only for `@primer/css` classes. GitHub's `prc-*` classes aren't covered.
+To add a rule: copy it from `@primer/css`, wrapping single-class selectors in `:where()` (except `.BtnGroup`, which has to override `.btn`).
+To verify a rule: compare it with the original, then check the feature on a page where GitHub doesn't style the class.
 */
 
 /* avatars.css */
