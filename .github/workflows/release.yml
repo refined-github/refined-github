@@ -58,6 +58,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      # Chrome only: Firefox rejects `use_dynamic_url` and `chrome-extension://` matches
+      - name: Prevent extension enumeration via web_accessible_resources
+        run: yq -i '.web_accessible_resources[0].matches += ["chrome-extension://*/*"] | .web_accessible_resources[0].use_dynamic_url = true' manifest.json
       - run: npx chrome-webstore-upload-cli@3
         env:
           EXTENSION_ID: ${{ secrets.EXTENSION_ID }}
