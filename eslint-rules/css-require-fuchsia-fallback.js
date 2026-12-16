@@ -10,7 +10,8 @@ const cssRequireFuchsiaFallback = {
 	},
 	create(context) {
 		const {sourceCode} = context;
-		const colorVariableRegex = /^--(?:[a-z]+Color-|color-)/;
+		// Any variable containing "color", except the extension's own `--rgh-*` ones
+		const colorVariableRegex = /^--(?!rgh-).*color/i;
 		const fallbackColorPatternRegex = /fuchsia|cyan/;
 
 		return {

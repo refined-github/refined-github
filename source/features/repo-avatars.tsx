@@ -20,7 +20,7 @@ async function add(ownerLabel: HTMLElement): Promise<void> {
 		<img
 			className={cx(
 				'avatar mr-2 tmp-mr-2',
-				!pageDetect.isOrganizationProfile() && 'avatar-user',
+				!pageDetect.isOrganizationProfile() && 'circle',
 			)}
 			src={source}
 			width={size}

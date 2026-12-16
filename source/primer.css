@@ -1,0 +1,259 @@
+/* eslint-disable cssicorn/prefer-modern-syntax, cssicorn/prefer-nesting -- Copied from Primer, it must stay comparable to the original */
+/*
+Legacy Primer global classes that GitHub no longer loads on every page. Copied from `@primer/css` with their original class names (not for `prc-*` classes).
+
+To add a rule: copy only the rules and classes the extension uses from `@primer/css`, wrapping single-class selectors in `:where()` (except `.BtnGroup`, which has to override `.btn`).
+To verify a rule: compare it with the original, then check the feature on a page where GitHub doesn't style the class.
+*/
+
+/* alerts.css (`.flash` was removed in `@primer/css` 22; copied from 21.5.1) */
+:where(.flash:not(.Banner)) {
+	background-image: linear-gradient(
+		var(--bgColor-accent-muted, fuchsia),
+		var(--bgColor-accent-muted, fuchsia)
+	);
+	border-color: var(--borderColor-accent-muted, fuchsia);
+	border-radius: var(--borderRadius-medium);
+	border-style: solid;
+	border-width: var(--borderWidth-thin);
+	color: var(--fgColor-default, fuchsia);
+	padding: var(--base-size-20) var(--control-medium-paddingInline-spacious);
+	position: relative;
+}
+:where(.flash:not(.Banner) .octicon) {
+	color: var(--fgColor-accent, fuchsia);
+	margin-right: var(--base-size-12);
+}
+:where(.flash-close:not(.Banner-close)) {
+	appearance: none;
+	background: none;
+	border: 0;
+	cursor: pointer;
+	float: right;
+	margin-top: calc(var(--base-size-4) * -1);
+	text-align: center;
+}
+:where(.flash-close:not(.Banner-close) .octicon) {
+	margin-right: 0;
+}
+:where(.flash-warn:not(.Banner)) {
+	background-image: linear-gradient(
+		var(--bgColor-attention-muted, fuchsia),
+		var(--bgColor-attention-muted, fuchsia)
+	);
+	border-color: var(--borderColor-attention-muted, fuchsia);
+	color: var(--fgColor-default, fuchsia);
+}
+:where(.flash-warn:not(.Banner) .octicon) {
+	color: var(--fgColor-attention, fuchsia);
+}
+:where(.flash-error:not(.Banner)) {
+	background-image: linear-gradient(
+		var(--bgColor-danger-muted, fuchsia),
+		var(--bgColor-danger-muted, fuchsia)
+	);
+	border-color: var(--borderColor-danger-muted, fuchsia);
+	color: var(--fgColor-default, fuchsia);
+}
+:where(.flash-error:not(.Banner) .octicon) {
+	color: var(--fgColor-danger, fuchsia);
+}
+:where(.flash-success:not(.Banner)) {
+	background-image: linear-gradient(
+		var(--bgColor-success-muted, fuchsia),
+		var(--bgColor-success-muted, fuchsia)
+	);
+	border-color: var(--borderColor-success-muted, fuchsia);
+	color: var(--fgColor-default, fuchsia);
+}
+:where(.flash-success:not(.Banner) .octicon) {
+	color: var(--fgColor-success, fuchsia);
+}
+:where(.flash-full:not(.Banner)) {
+	border-radius: 0;
+	border-width: var(--borderWidth-thin) 0;
+	margin-top: calc(var(--borderWidth-thin) * -1);
+}
+
+/* avatars.css */
+:where(.avatar) {
+	background-color: var(--avatar-bgColor, fuchsia);
+	border-radius: var(--borderRadius-medium);
+	box-shadow: 0 0 0 1px var(--avatar-borderColor, fuchsia);
+	display: inline-block;
+	flex-shrink: 0;
+	line-height: 1;
+	overflow: hidden;
+	vertical-align: middle;
+}
+
+/* box.css */
+:where(.Box) {
+	background-color: var(--bgColor-default, fuchsia);
+	border-color: var(--borderColor-default, fuchsia);
+	border-radius: var(--borderRadius-medium);
+	border-style: solid;
+	border-width: var(--borderWidth-thin);
+}
+:where(.Box-row) {
+	border-top: var(--borderWidth-thin) solid var(--borderColor-muted, fuchsia);
+	list-style-type: none;
+	margin-top: calc(var(--borderWidth-thin) * -1);
+	padding: var(--stack-padding-normal);
+}
+:where(.Box-row:first-of-type) {
+	border-top-left-radius: var(--borderRadius-medium);
+	border-top-right-radius: var(--borderRadius-medium);
+}
+:where(.Box-row:last-of-type) {
+	border-bottom-left-radius: var(--borderRadius-medium);
+	border-bottom-right-radius: var(--borderRadius-medium);
+}
+
+/* buttons.css */
+:where(.btn-link) {
+	display: inline-block;
+	padding: 0;
+	font-size: inherit;
+	color: var(--fgColor-accent, var(--color-accent-fg, fuchsia));
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	-webkit-user-select: none;
+	user-select: none;
+	background-color: rgba(0, 0, 0, 0);
+	border: 0;
+	appearance: none;
+}
+:where(.btn-link:hover) {
+	text-decoration: underline;
+}
+:where(.btn-link:disabled),
+:where(.btn-link:disabled:hover),
+:where(.btn-link[aria-disabled='true']),
+:where(.btn-link[aria-disabled='true']:hover) {
+	color: var(--fgColor-disabled, var(--color-primer-fg-disabled, fuchsia));
+	cursor: default;
+}
+:where(.btn-link:not(.dropdown-item):focus),
+:where(.btn-link:not(.dropdown-item):focus-visible) {
+	border-radius: 6px;
+	outline-offset: 0;
+}
+
+/* buttons.css (kept as-is: overrides `.btn`) */
+.BtnGroup {
+	display: inline-block;
+	vertical-align: middle;
+}
+.BtnGroup::before {
+	display: table;
+	content: '';
+}
+.BtnGroup::after {
+	display: table;
+	clear: both;
+	content: '';
+}
+.BtnGroup + .BtnGroup, .BtnGroup + .btn {
+	margin-left: var(--base-size-4);
+}
+.BtnGroup-item {
+	position: relative;
+	float: left;
+	border-right-width: 0;
+	border-radius: 0;
+}
+.BtnGroup-item:first-child {
+	border-top-left-radius: 6px;
+	border-bottom-left-radius: 6px;
+}
+.BtnGroup-item:last-child {
+	border-right-width: 1px;
+	border-top-right-radius: 6px;
+	border-bottom-right-radius: 6px;
+}
+.BtnGroup-item.selected,
+.BtnGroup-item[aria-selected='true'],
+.BtnGroup-item:focus,
+.BtnGroup-item:active,
+.BtnGroup-item:hover {
+	border-right-width: 1px;
+}
+.BtnGroup-item.selected + .BtnGroup-item,
+.BtnGroup-item.selected + .BtnGroup-parent .BtnGroup-item,
+.BtnGroup-item[aria-selected='true'] + .BtnGroup-item,
+.BtnGroup-item[aria-selected='true'] + .BtnGroup-parent .BtnGroup-item,
+.BtnGroup-item:focus + .BtnGroup-item,
+.BtnGroup-item:focus + .BtnGroup-parent .BtnGroup-item,
+.BtnGroup-item:active + .BtnGroup-item,
+.BtnGroup-item:active + .BtnGroup-parent .BtnGroup-item,
+.BtnGroup-item:hover + .BtnGroup-item,
+.BtnGroup-item:hover + .BtnGroup-parent .BtnGroup-item {
+	border-left-width: 0;
+}
+.BtnGroup-parent {
+	float: left;
+}
+.BtnGroup-parent:first-child .BtnGroup-item {
+	border-top-left-radius: 6px;
+	border-bottom-left-radius: 6px;
+}
+.BtnGroup-parent:last-child .BtnGroup-item {
+	border-right-width: 1px;
+	border-top-right-radius: 6px;
+	border-bottom-right-radius: 6px;
+}
+.BtnGroup-parent .BtnGroup-item {
+	border-right-width: 0;
+	border-radius: 0;
+}
+.BtnGroup-parent.selected .BtnGroup-item,
+.BtnGroup-parent[aria-selected='true'] .BtnGroup-item,
+.BtnGroup-parent:focus .BtnGroup-item,
+.BtnGroup-parent:active .BtnGroup-item,
+.BtnGroup-parent:hover .BtnGroup-item {
+	border-right-width: 1px;
+}
+.BtnGroup-parent.selected + .BtnGroup-item,
+.BtnGroup-parent.selected + .BtnGroup-parent .BtnGroup-item,
+.BtnGroup-parent[aria-selected='true'] + .BtnGroup-item,
+.BtnGroup-parent[aria-selected='true'] + .BtnGroup-parent .BtnGroup-item,
+.BtnGroup-parent:focus + .BtnGroup-item,
+.BtnGroup-parent:focus + .BtnGroup-parent .BtnGroup-item,
+.BtnGroup-parent:active + .BtnGroup-item,
+.BtnGroup-parent:active + .BtnGroup-parent .BtnGroup-item,
+.BtnGroup-parent:hover + .BtnGroup-item,
+.BtnGroup-parent:hover + .BtnGroup-parent .BtnGroup-item {
+	border-left-width: 0;
+}
+.BtnGroup-item:focus,
+.BtnGroup-item:active,
+.BtnGroup-parent:focus,
+.BtnGroup-parent:active {
+	z-index: 1;
+}
+
+/* links.css */
+:where(.Link--muted) {
+	color: var(--fgColor-muted, fuchsia) !important;
+}
+:where(.Link--muted:hover) {
+	color: var(--fgColor-accent, fuchsia) !important;
+	-webkit-text-decoration: none;
+	text-decoration: none;
+}
+:where(.Link--onHover:hover) {
+	color: var(--fgColor-accent, fuchsia) !important;
+	cursor: pointer;
+	-webkit-text-decoration: underline;
+	text-decoration: underline;
+}
+:is(.Link--secondary, .Link--primary, .Link--muted):hover [class*='color-fg'] {
+	color: inherit !important;
+}
+
+/* utilities.css */
+:where(.circle) {
+	border-radius: var(--borderRadius-full, 50%) !important;
+}
