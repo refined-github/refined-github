@@ -2,7 +2,7 @@
 /*
 Legacy Primer global classes that GitHub no longer loads on every page. Copied from `@primer/css` with their original class names (not for `prc-*` classes).
 
-To add a rule: copy it from `@primer/css`, wrapping single-class selectors in `:where()` (except `.BtnGroup`, which has to override `.btn`).
+To add a rule: copy only the rules and classes the extension uses from `@primer/css`, wrapping single-class selectors in `:where()` (except `.BtnGroup`, which has to override `.btn`).
 To verify a rule: compare it with the original, then check the feature on a page where GitHub doesn't style the class.
 */
 
@@ -21,9 +21,6 @@ To verify a rule: compare it with the original, then check the feature on a page
 	color: var(--fgColor-accent, fuchsia);
 	margin-right: var(--base-size-12);
 }
-:where(.flash:not(.Banner) p:last-child) {
-	margin-bottom: 0;
-}
 :where(.flash-close:not(.Banner-close)) {
 	appearance: none;
 	background: none;
@@ -32,12 +29,6 @@ To verify a rule: compare it with the original, then check the feature on a page
 	float: right;
 	margin-top: calc(var(--base-size-4) * -1);
 	text-align: center;
-}
-:where(.flash-close:not(.Banner-close):hover) {
-	opacity: 0.7;
-}
-:where(.flash-close:not(.Banner-close):active) {
-	opacity: 0.5;
 }
 :where(.flash-close:not(.Banner-close) .octicon) {
 	margin-right: 0;
