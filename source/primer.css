@@ -6,6 +6,72 @@ To add a rule: copy it from `@primer/css`, wrapping single-class selectors in `:
 To verify a rule: compare it with the original, then check the feature on a page where GitHub doesn't style the class.
 */
 
+/* alerts.css (`.flash` was removed in `@primer/css` 22; copied from 21.5.1) */
+:where(.flash:not(.Banner)) {
+	background-image: linear-gradient(var(--bgColor-accent-muted, fuchsia), var(--bgColor-accent-muted, fuchsia));
+	border-color: var(--borderColor-accent-muted, fuchsia);
+	border-radius: var(--borderRadius-medium);
+	border-style: solid;
+	border-width: var(--borderWidth-thin);
+	color: var(--fgColor-default, fuchsia);
+	padding: var(--base-size-20) var(--control-medium-paddingInline-spacious);
+	position: relative;
+}
+:where(.flash:not(.Banner) .octicon) {
+	color: var(--fgColor-accent, fuchsia);
+	margin-right: var(--base-size-12);
+}
+:where(.flash:not(.Banner) p:last-child) {
+	margin-bottom: 0;
+}
+:where(.flash-close:not(.Banner-close)) {
+	appearance: none;
+	background: none;
+	border: 0;
+	cursor: pointer;
+	float: right;
+	margin-top: calc(var(--base-size-4) * -1);
+	text-align: center;
+}
+:where(.flash-close:not(.Banner-close):hover) {
+	opacity: 0.7;
+}
+:where(.flash-close:not(.Banner-close):active) {
+	opacity: 0.5;
+}
+:where(.flash-close:not(.Banner-close) .octicon) {
+	margin-right: 0;
+}
+:where(.flash-warn:not(.Banner)) {
+	background-image: linear-gradient(var(--bgColor-attention-muted, fuchsia), var(--bgColor-attention-muted, fuchsia));
+	border-color: var(--borderColor-attention-muted, fuchsia);
+	color: var(--fgColor-default, fuchsia);
+}
+:where(.flash-warn:not(.Banner) .octicon) {
+	color: var(--fgColor-attention, fuchsia);
+}
+:where(.flash-error:not(.Banner)) {
+	background-image: linear-gradient(var(--bgColor-danger-muted, fuchsia), var(--bgColor-danger-muted, fuchsia));
+	border-color: var(--borderColor-danger-muted, fuchsia);
+	color: var(--fgColor-default, fuchsia);
+}
+:where(.flash-error:not(.Banner) .octicon) {
+	color: var(--fgColor-danger, fuchsia);
+}
+:where(.flash-success:not(.Banner)) {
+	background-image: linear-gradient(var(--bgColor-success-muted, fuchsia), var(--bgColor-success-muted, fuchsia));
+	border-color: var(--borderColor-success-muted, fuchsia);
+	color: var(--fgColor-default, fuchsia);
+}
+:where(.flash-success:not(.Banner) .octicon) {
+	color: var(--fgColor-success, fuchsia);
+}
+:where(.flash-full:not(.Banner)) {
+	border-radius: 0;
+	border-width: var(--borderWidth-thin) 0;
+	margin-top: calc(var(--borderWidth-thin) * -1);
+}
+
 /* avatars.css */
 :where(.avatar) {
 	background-color: var(--avatar-bgColor);
