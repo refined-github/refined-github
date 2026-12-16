@@ -26,6 +26,7 @@ function linkify(item: HTMLElement): void {
 		const type = pageDetect.isIssue(url) ? 'issue' : 'pr';
 		url.hash = getHash(type);
 		// Don't move React's nodes: it reuses them when the display density changes and wouldn't be able to remove them
+		item.classList.add('rgh-latest-comment-container'); // Keeps `:has()` off unrelated elements
 		if (!elementExists(':scope > .rgh-latest-comment-link', item)) {
 			item.append(
 				<a href={url.href} className="rgh-latest-comment-link">

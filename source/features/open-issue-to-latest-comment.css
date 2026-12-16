@@ -6,7 +6,7 @@ React reuses these elements when the density changes, so the link must only be a
 	display: none;
 }
 
-:has(> svg.octicon-comment):has(> .rgh-latest-comment-link) {
+.rgh-latest-comment-container:has(> svg.octicon-comment) {
 	position: relative;
 
 	> .rgh-latest-comment-link {
