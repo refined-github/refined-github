@@ -95,14 +95,13 @@ function replace(nativeNav: HTMLElement): () => void {
 	};
 }
 
-async function initOnce(): Promise<void> {
-	// Some repository headers have neither `.loaded` nor `data-render-ssr`. Wait for the active tab instead.
-	const readyNav = 'nav[aria-label="Repository"]:has(a[data-tab-item][aria-current])';
+const readyNav = 'nav[aria-label="Repository"]:has(a[data-tab-item][aria-current])';
 
+async function initOnce(): Promise<void> {
 	// Wait for the initial navigation's children to be parsed.
 	await elementReady(readyNav);
 
-	// Also handle late arrivals and headers that GitHub replaces, for example when removing tabs #10038.
+	// Use `observe` because GitHub occasionally removes and re-adds the entire header, for example when removing tabs #10038
 	observe(readyNav, singleton(replace));
 }
 
