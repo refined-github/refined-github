@@ -2,6 +2,7 @@
 // Core feature that needs to run first; it serves the `deduplicate` key.
 import './features/rgh-deduplicator.js';
 
+import './primer.css'; // Must be before shared.css
 import './shared.css';
 import './github-helpers/heat-map.css';
 
