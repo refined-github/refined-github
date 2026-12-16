@@ -157,14 +157,6 @@ export default defineConfig([
 		},
 	},
 	{
-		// Copied from Primer, it must stay comparable to the original
-		files: ['source/primer.css'],
-		rules: {
-			'cssicorn/prefer-modern-syntax': 'off',
-			'cssicorn/prefer-nesting': 'off',
-		},
-	},
-	{
 		// TODO: Drop after https://github.com/sindresorhus/eslint-plugin-unicorn/issues/4092
 		files: ['.github/ISSUE_TEMPLATE/*.md'],
 		rules: {

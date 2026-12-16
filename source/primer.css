@@ -1,3 +1,4 @@
+/* eslint-disable cssicorn/prefer-modern-syntax, cssicorn/prefer-nesting -- Copied from Primer, it must stay comparable to the original */
 /*
 Restores Primer's legacy global classes (`.avatar`, `.BtnGroup`, `.Box`…). GitHub no longer loads them on every page, so the features that use them lose their styles.
 
