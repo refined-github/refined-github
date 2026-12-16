@@ -77,9 +77,9 @@ To verify a rule: compare it with the original, then check the feature on a page
 
 /* avatars.css */
 :where(.avatar) {
-	background-color: var(--avatar-bgColor);
+	background-color: var(--avatar-bgColor, fuchsia);
 	border-radius: var(--borderRadius-medium);
-	box-shadow: 0 0 0 1px var(--avatar-borderColor);
+	box-shadow: 0 0 0 1px var(--avatar-borderColor, fuchsia);
 	display: inline-block;
 	flex-shrink: 0;
 	line-height: 1;

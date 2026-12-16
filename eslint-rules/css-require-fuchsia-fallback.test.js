@@ -33,5 +33,13 @@ run({
 			code: '.selector { color: var(--fgColor-muted, var(--color-fg-muted)); }',
 			errors: [{messageId: 'missingColorFallback'}],
 		},
+		{
+			code: '.selector { background-color: var(--avatar-bgColor); }',
+			errors: [{messageId: 'missingColorFallback'}],
+		},
+		{
+			code: '.selector { box-shadow: 0 0 0 1px var(--avatar-borderColor); }',
+			errors: [{messageId: 'missingColorFallback'}],
+		},
 	],
 });
