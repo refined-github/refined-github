@@ -183,3 +183,8 @@ To verify a rule: compare it with the original, then check the feature on a page
 :is(.Link--secondary, .Link--primary, .Link--muted):hover [class*='color-fg'] {
 	color: inherit !important;
 }
+
+/* utilities.css */
+:where(.circle) {
+	border-radius: var(--borderRadius-full, 50%) !important;
+}
