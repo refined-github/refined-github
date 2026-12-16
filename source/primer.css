@@ -1,8 +1,8 @@
-/* eslint-disable cssicorn/prefer-modern-syntax, cssicorn/prefer-nesting -- Copied from Primer, it must stay comparable to the original */
+/* eslint-disable cssicorn/prefer-modern-syntax, cssicorn/prefer-nesting, cssicorn/no-redundant-longhand-properties, cssicorn/no-ineffective-properties, cssicorn/prefer-explicit-viewport-units, css/no-invalid-properties -- Copied from Primer, it must stay comparable to the original */
 /*
-Legacy Primer global classes that GitHub no longer loads on every page. Copied from `@primer/css` with their original class names (not for `prc-*` classes).
+Legacy Primer global classes that GitHub no longer loads on every page. Copied from `@primer/css` and `@primer/view-components` with their original class names (not for `prc-*` classes).
 
-To add a rule: copy only the rules and classes the extension uses from `@primer/css`, wrapping single-class selectors in `:where()` (except `.BtnGroup`, which has to override `.btn`).
+To add a rule: copy only the rules and classes the extension uses from `@primer/css` or `@primer/view-components`, wrapping single-class selectors in `:where()` (except `.BtnGroup`, which has to override `.btn`).
 To verify a rule: compare it with the original, then check the feature on a page where GitHub doesn't style the class.
 */
 
@@ -232,6 +232,331 @@ To verify a rule: compare it with the original, then check the feature on a page
 .BtnGroup-parent:focus,
 .BtnGroup-parent:active {
 	z-index: 1;
+}
+
+/* action_list.css (`@primer/view-components`; only what the extension uses) */
+:where(:root) {
+	--actionListContent-paddingBlock: var(--control-medium-paddingBlock);
+}
+:where(.ActionListWrap) {
+	list-style: none;
+}
+:where(.ActionListWrap--inset),
+:where(.ActionListWrap--inset[popover]) {
+	padding: var(--base-size-8);
+}
+:where(.ActionListItem) {
+	position: relative;
+	list-style: none;
+	background-color: var(--control-transparent-bgColor-rest, fuchsia);
+	border-radius: var(--borderRadius-medium);
+}
+:where(.ActionListItem:active),
+:where(.ActionListItem:hover) {
+	cursor: pointer;
+}
+:where(.ActionListItem[aria-selected='true']) {
+	font-weight: var(--base-text-weight-normal);
+	background: var(--control-transparent-bgColor-selected, fuchsia);
+}
+@media (hover: hover) {
+	:where(.ActionListItem[aria-selected='true']:hover) {
+		background-color: var(--control-transparent-bgColor-hover, fuchsia);
+	}
+}
+:where(.ActionListItem[aria-selected='true'] + .ActionListItem)::before,
+:where(.ActionListItem[aria-selected='true'])::before {
+	visibility: hidden;
+}
+:where(.ActionListItem[aria-selected='true'])::after {
+	position: absolute;
+	top: calc(50% - 12px);
+	left: calc(-1 * var(--base-size-4));
+	width: var(--base-size-4);
+	height: var(--base-size-24);
+	content: '';
+	background: var(--borderColor-accent-emphasis, fuchsia);
+	border-radius: var(--borderRadius-medium);
+}
+:where(.ActionListContent) {
+	position: relative;
+	display: grid;
+	width: 100%;
+	padding-block: var(--actionListContent-paddingBlock);
+	padding-inline: var(--control-medium-paddingInline-condensed);
+	color: var(--control-fgColor-rest, fuchsia);
+	text-align: left;
+	-webkit-user-select: none;
+	user-select: none;
+	background-color: initial;
+	border: none;
+	border-radius: var(--borderRadius-medium);
+	transition: background 33.333ms linear;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+	grid-template-rows: min-content;
+	grid-template-areas:
+		'leadingAction leadingVisual label trailingVisual trailingAction';
+	grid-template-columns:
+		min-content min-content minmax(0, auto) min-content min-content;
+	align-items: start;
+}
+:where(.ActionListContent > :not(:last-child)) {
+	margin-right: var(--control-medium-gap);
+}
+:where(.ActionListContent:hover) {
+	-webkit-text-decoration: none;
+	text-decoration: none;
+}
+:where(.ActionListContent[aria-disabled='true'] .ActionListItem-visual) {
+	fill: var(--control-fgColor-disabled, fuchsia);
+}
+@media (hover: hover) {
+	:where(.ActionListContent[aria-disabled='true']:hover) {
+		cursor: not-allowed;
+		background-color: initial;
+	}
+}
+:where(
+	:is(
+		.ActionListContent[aria-checked='true'],
+		.ActionListContent[aria-selected='true']
+	)
+		.ActionListItem-singleSelectCheckmark
+) {
+	visibility: visible;
+}
+:where(
+	:is(
+		.ActionListContent[aria-checked='false'],
+		.ActionListContent[aria-selected='false']
+	)
+		.ActionListItem-singleSelectCheckmark
+) {
+	visibility: hidden;
+	transition: visibility 0s linear 0.2s;
+}
+@media (pointer: coarse) {
+	:where(.ActionListContent) {
+		--actionListContent-paddingBlock: var(--control-large-paddingBlock);
+	}
+}
+:where(.ActionListItem-action--leading) {
+	grid-area: leadingAction;
+}
+:where(.ActionListItem-label) {
+	position: relative;
+	font-size: var(--text-body-size-medium);
+	font-weight: var(--base-text-weight-normal);
+	line-height: var(--text-body-lineHeight-medium);
+	color: var(--fgColor-default, fuchsia);
+	grid-area: label;
+}
+
+@media (hover: hover) {
+	:where(.ActionListItem:hover) {
+		background-color: var(--control-transparent-bgColor-hover, fuchsia);
+	}
+	:where(.ActionListItem:hover:not(:focus-visible)) {
+		outline: solid var(--borderWidth-thin) #0000;
+		outline-offset: calc(-1 * var(--borderWidth-thin));
+		box-shadow: var(--boxShadow-thin)
+			var(--control-transparent-borderColor-active, fuchsia);
+	}
+}
+:where(.ActionListItem:active) {
+	background: var(--control-transparent-bgColor-active, fuchsia);
+	outline: solid var(--borderWidth-thin) #0000;
+	outline-offset: calc(-1 * var(--borderWidth-thin));
+	box-shadow: var(--boxShadow-thin)
+		var(--control-transparent-borderColor-active, fuchsia);
+}
+:where(action-list) {
+	display: block;
+}
+:where(anchored-position[popover]) {
+	position: absolute;
+	min-width: 192px;
+	padding: 0;
+	overflow: visible;
+	border-width: 0;
+	background: none;
+}
+
+/* button.css (`@primer/view-components`; only what the extension uses) */
+:where(.Button) {
+	position: relative;
+	display: inline-flex;
+	min-width: max-content;
+	height: var(--control-medium-size);
+	padding: 0 var(--control-medium-paddingInline-normal);
+	font-size: var(--text-body-size-medium);
+	font-weight: var(--base-text-weight-medium);
+	color: var(--button-default-fgColor-rest, fuchsia);
+	text-align: center;
+	cursor: pointer;
+	flex-direction: row;
+	-webkit-user-select: none;
+	user-select: none;
+	background-color: initial;
+	border: var(--borderWidth-thin) solid;
+	border-color: #0000;
+	border-radius: var(--borderRadius-medium);
+	transition: var(--duration-fast) var(--easing-easeInOut);
+	transition-property: color, fill, background-color, border-color;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--base-size-4);
+}
+:where(.Button:hover) {
+	transition-duration: var(--duration-fast);
+}
+:where(.Button:active) {
+	transition: none;
+}
+:where(.Button:disabled),
+:where(.Button[aria-disabled='true']) {
+	cursor: not-allowed;
+	box-shadow: none;
+}
+:where(:is(a.Button, summary.Button):hover) {
+	-webkit-text-decoration: none;
+	text-decoration: none;
+}
+:where(.Button-content) {
+	flex: 1 0 auto;
+	display: grid;
+	grid-template-areas: 'leadingVisual text trailingVisual';
+	grid-template-columns: min-content minmax(0, auto) min-content;
+	align-items: center;
+	place-content: center;
+}
+:where(.Button-content > :not(:last-child)) {
+	margin-right: var(--control-medium-gap);
+}
+:where(.Button-visual) {
+	display: flex;
+	pointer-events: none;
+}
+:where(.Button-label) {
+	line-height: var(--text-body-lineHeight-medium);
+	white-space: nowrap;
+	grid-area: text;
+}
+:where(.Button-leadingVisual) {
+	grid-area: leadingVisual;
+}
+:where(.Button-leadingVisual svg) {
+	fill: currentcolor;
+}
+:where(.Button-trailingVisual) {
+	grid-area: trailingVisual;
+}
+:where(.Button--secondary) {
+	color: var(--button-default-fgColor-rest, fuchsia);
+	fill: var(--fgColor-muted, fuchsia);
+	background-color: var(--button-default-bgColor-rest, fuchsia);
+	border-color: var(--button-default-borderColor-rest, fuchsia);
+	box-shadow:
+		var(--button-default-shadow-resting),
+		var(--button-default-shadow-inset);
+}
+:where(.Button--secondary:active:not(:disabled)) {
+	background-color: var(--button-default-bgColor-active, fuchsia);
+	border-color: var(--button-default-borderColor-active, fuchsia);
+}
+:where(.Button--secondary[aria-pressed='true']) {
+	background-color: var(--button-default-bgColor-selected, fuchsia);
+	box-shadow: var(--shadow-inset);
+}
+:where(.Button--secondary:disabled),
+:where(.Button--secondary[aria-disabled='true']) {
+	color: var(--control-fgColor-disabled, fuchsia);
+	fill: var(--control-fgColor-disabled, fuchsia);
+	background-color: var(--button-default-bgColor-disabled, fuchsia);
+	border-color: var(--button-default-borderColor-disabled, fuchsia);
+}
+:where(.Button--invisible) {
+	color: var(--button-invisible-fgColor-rest, fuchsia);
+}
+:where(.Button--invisible:active:not(:disabled)),
+:where(.Button--invisible[aria-pressed='true']) {
+	background-color: var(--button-invisible-bgColor-active, fuchsia);
+}
+:where(.Button--invisible:disabled),
+:where(.Button--invisible[aria-disabled='true']) {
+	color: var(--button-invisible-fgColor-disabled, fuchsia);
+	fill: var(--button-invisible-fgColor-disabled, fuchsia);
+	background-color: var(--button-invisible-bgColor-disabled, fuchsia);
+	border-color: var(--button-invisible-borderColor-disabled, fuchsia);
+}
+:where(.Button--invisible .Button-visual) {
+	color: var(--button-invisible-iconColor-rest, var(--color-fg-muted, fuchsia));
+}
+
+/* overlay.css (`@primer/css` 21.5.1, and `anchored-position` from `@primer/view-components`) */
+@property --dialog-scrollgutter {
+	initial-value: 0;
+	inherits: false;
+	syntax: '<length>';
+}
+dialog.Overlay:not([open]) {
+	display: none;
+}
+:where(.Overlay) {
+	background-color: var(--overlay-bgColor, fuchsia);
+	border: 0;
+	border-radius: var(--borderRadius-large);
+	box-shadow: var(--shadow-floating-small);
+	color: var(--fgColor-default, fuchsia);
+	display: flex;
+	flex-direction: column;
+	inset: 0;
+	margin: auto;
+	max-height: min(100vh - 2rem, var(--overlay-height));
+	min-width: 192px;
+	opacity: 1;
+	padding: 0;
+	position: static;
+	white-space: normal;
+	width: min(var(--overlay-width), 100vw - 2rem);
+}
+:where(.Overlay.Overlay--size-auto) {
+	max-height: calc(100vh - 2rem);
+	max-width: calc(100vw - 2rem);
+	min-width: 192px;
+}
+:where(.Overlay.Overlay--size-small-portrait) {
+	--overlay-height: 432px;
+	--overlay-width: 320px;
+}
+:where(.Overlay:modal) {
+	position: fixed;
+}
+:where(.Overlay-body) {
+	flex-grow: 1;
+	font-size: var(--text-body-size-medium);
+	overflow-y: auto;
+	padding: var(--stack-padding-normal);
+	padding-top: 0;
+	scrollbar-width: thin;
+}
+:where(.Overlay-body.Overlay-body--paddingNone) {
+	padding: 0;
+}
+:where(.Overlay-footer) {
+	display: flex;
+	flex-direction: row;
+	flex-shrink: 0;
+	flex-wrap: wrap;
+	padding: 0 var(--stack-padding-normal) var(--stack-padding-normal)
+		var(--stack-padding-normal);
+	z-index: 1;
+}
+:where(.Overlay-footer.Overlay-footer--divided) {
+	box-shadow: inset 0 var(--borderWidth-thin)
+		var(--borderColor-default, fuchsia);
+	padding-top: var(--stack-padding-normal);
 }
 
 /* links.css */
