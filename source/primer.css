@@ -8,7 +8,10 @@ To verify a rule: compare it with the original, then check the feature on a page
 
 /* alerts.css (`.flash` was removed in `@primer/css` 22; copied from 21.5.1) */
 :where(.flash:not(.Banner)) {
-	background-image: linear-gradient(var(--bgColor-accent-muted, fuchsia), var(--bgColor-accent-muted, fuchsia));
+	background-image: linear-gradient(
+		var(--bgColor-accent-muted, fuchsia),
+		var(--bgColor-accent-muted, fuchsia)
+	);
 	border-color: var(--borderColor-accent-muted, fuchsia);
 	border-radius: var(--borderRadius-medium);
 	border-style: solid;
@@ -34,7 +37,10 @@ To verify a rule: compare it with the original, then check the feature on a page
 	margin-right: 0;
 }
 :where(.flash-warn:not(.Banner)) {
-	background-image: linear-gradient(var(--bgColor-attention-muted, fuchsia), var(--bgColor-attention-muted, fuchsia));
+	background-image: linear-gradient(
+		var(--bgColor-attention-muted, fuchsia),
+		var(--bgColor-attention-muted, fuchsia)
+	);
 	border-color: var(--borderColor-attention-muted, fuchsia);
 	color: var(--fgColor-default, fuchsia);
 }
@@ -42,7 +48,10 @@ To verify a rule: compare it with the original, then check the feature on a page
 	color: var(--fgColor-attention, fuchsia);
 }
 :where(.flash-error:not(.Banner)) {
-	background-image: linear-gradient(var(--bgColor-danger-muted, fuchsia), var(--bgColor-danger-muted, fuchsia));
+	background-image: linear-gradient(
+		var(--bgColor-danger-muted, fuchsia),
+		var(--bgColor-danger-muted, fuchsia)
+	);
 	border-color: var(--borderColor-danger-muted, fuchsia);
 	color: var(--fgColor-default, fuchsia);
 }
@@ -50,7 +59,10 @@ To verify a rule: compare it with the original, then check the feature on a page
 	color: var(--fgColor-danger, fuchsia);
 }
 :where(.flash-success:not(.Banner)) {
-	background-image: linear-gradient(var(--bgColor-success-muted, fuchsia), var(--bgColor-success-muted, fuchsia));
+	background-image: linear-gradient(
+		var(--bgColor-success-muted, fuchsia),
+		var(--bgColor-success-muted, fuchsia)
+	);
 	border-color: var(--borderColor-success-muted, fuchsia);
 	color: var(--fgColor-default, fuchsia);
 }
