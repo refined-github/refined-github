@@ -98,7 +98,7 @@ function replace(nativeNav: HTMLElement): () => void {
 const readyNav = 'nav[aria-label="Repository"]:has(a[data-tab-item][aria-current])';
 
 async function initOnce(): Promise<void> {
-	// Wait for the initial navigation's children to be parsed.
+	// Use `element-ready` to ensure that the native navigation is fully loaded before replacing it for the first time.
 	await elementReady(readyNav);
 
 	// Use `observe` because GitHub occasionally removes and re-adds the entire header, for example when removing tabs #10038
