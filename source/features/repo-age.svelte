@@ -57,7 +57,7 @@
 <div class="mt-2 tmp-mt-2">
 	<a
 		href={lastCommitsPageUrl}
-		class="rgh-muted-link d-inline-flex flex-items-center"
+		class="Link--muted d-inline-flex flex-items-center"
 		title="Created on {dateFormatter.format(birthday)}"
 	>
 		<DomChef as={RepoIcon} class="mr-2 tmp-mr-2" />
@@ -82,7 +82,7 @@
 		•
 		<a
 			href={lastCommitsPageUrl}
-			class="rgh-muted-link"
+			class="Link--muted"
 			title="First commit dated {dateFormatter.format(firstCommit)}"
 		>
 			<strong>{firstCommit.getFullYear()}</strong> commit
