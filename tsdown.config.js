@@ -1,5 +1,4 @@
 /* eslint-disable jsdoc/imports-as-dependencies -- False positive */
-import {rmSync} from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import svelte from 'rollup-plugin-svelte';
@@ -7,10 +6,6 @@ import webpackStatsPlugin from 'rollup-plugin-webpack-stats';
 import {defineConfig} from 'tsdown';
 
 import svelteConfig from './svelte.config.js';
-
-// Clean once on startup. `clean: true` would also delete the CSS files in watch mode on every rebuild, but they're only rebuilt when their own imports change
-// TODO: Update after https://github.com/rolldown/tsdown/issues/1177
-rmSync('distribution/assets', {recursive: true, force: true});
 
 const noise = new Set([
 	'index',
@@ -89,6 +84,8 @@ export default defineConfig([
 	{
 		...shared,
 		entry: Object.fromEntries(js),
+		// Scoped to JS: the CSS files are written by the other configs
+		clean: ['distribution/assets/**/*.js'],
 		unbundle: true,
 		root: 'source',
 		copy: [
