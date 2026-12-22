@@ -386,6 +386,12 @@
 		"screenshot": "https://github-production-user-asset-6210df.s3.amazonaws.com/83146190/260874191-69d386a0-7c1f-42ae-84fd-4f67f90982da.png"
 	},
 	{
+		"id": "image-lightbox",
+		"description": "Opens images in PR and issue comments in an in-page lightbox with per-comment gallery navigation, zoom, and table-aware breadcrumb titles.",
+		"css": true,
+		"screenshot": "https://raw.githubusercontent.com/antfu/refined-github/screenshots/image-lightbox/lightbox-table.png"
+	},
+	{
 		"id": "improve-shortcut-help",
 		"description": "Shows all of Refined GitHub’s new keyboard shortcuts in the help modal (<kbd>?</kbd> hotkey).",
 		"css": true,

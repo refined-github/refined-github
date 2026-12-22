@@ -225,3 +225,4 @@ import './features/absolute-time.js';
 import './features/fork-you.js';
 import './features/user-creation-time.js';
 import './features/linkify-reactors.js';
+import './features/image-lightbox.js';

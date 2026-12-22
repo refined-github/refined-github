@@ -184,6 +184,7 @@ https://github.com/refined-github/refined-github/wiki/Contributing#metadata-guid
 - [](# "keyboard-navigation") [Adds shortcuts to issues, PRs conversations, and PR file lists: <kbd>j</kbd> focuses the comment/file below; <kbd>k</kbd> focuses the comment/file above; <kbd>x</kbd> marks the file as viewed/unviewed.](https://user-images.githubusercontent.com/1402241/86573176-48665900-bf74-11ea-8996-a5c46cb7bdfd.gif)
 - [](# "hidden-content") [Informs you that there are hidden comments or files when pressing <kbd>Cmd</kbd><kbd>F</kbd> or <kbd>Ctrl</kbd><kbd>F</kbd>.](https://github.com/user-attachments/assets/5437d8fc-c539-4d13-98b3-d7049d2d92e7)
 - [](# "linkify-reactors") [Makes the list of reacting users clickable.](https://github.com/user-attachments/assets/aa74301c-8fad-4225-9bed-cd3e4df238b1)
+- [](# "image-lightbox") [Opens images in PR and issue comments in an in-page lightbox with per-comment gallery navigation, zoom, and table-aware breadcrumb titles.](https://raw.githubusercontent.com/antfu/refined-github/screenshots/image-lightbox/lightbox-table.png)
 
 <!--
 Refer to style guide in the wiki. Keep this message between sections.
