@@ -42,7 +42,7 @@ jobs:
 
       - name: Post comment if unlabeled
         if: steps.check.outputs.result == 'true'
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         with:
           message: 'To maintainers: Please add labels to this PR'
 
@@ -94,7 +94,7 @@ jobs:
             return String(isForcePush && hasComments);
 
       - if: steps.check.outputs.result == 'true'
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         with:
           message: |
             Please don't force-push to this PR, it makes it harder to see what changed since the last review.
@@ -120,13 +120,13 @@ jobs:
           jq -e '.version == "0.0.0"' source/manifest.json
 
       - if: failure()
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         with:
           header: manifest-version
           message: ❌ Please change `source/manifest.json`'s `"version"` back to `"0.0.0"` before merging.
 
       - if: success()
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         with:
           header: manifest-version
           delete: true
