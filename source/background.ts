@@ -63,6 +63,10 @@ handleMessages({
 			url: chrome.runtime.getURL('assets/options.html' + (hash && '#' + hash)),
 		});
 	},
+	async getPlatformInfo() {
+		// Not available in content scripts: `navigator.userAgent` and `navigator.platform` report Intel even on Apple Silicon
+		return chrome.runtime.getPlatformInfo();
+	},
 	async getStyleHotfixes() {
 		return styleHotfixes.get(version);
 	},

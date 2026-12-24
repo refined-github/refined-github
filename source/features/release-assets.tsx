@@ -1,6 +1,6 @@
 /* This feature is documented at https://github.com/refined-github/refined-github/wiki/Customization */
 
-import './release-download-count.css';
+import './release-assets.css';
 
 import cx from 'clsx';
 import React from 'dom-chef';
@@ -8,13 +8,15 @@ import * as pageDetect from 'github-url-detection';
 import {abbreviateNumber} from 'js-abbreviation-number';
 import DownloadIcon from 'octicons-plain-react/Download';
 import {$, $$, $optional, closestElement, closestElementOptional} from 'select-dom';
+import {messageRuntime} from 'webext-msg';
 
 import features from '../feature-manager.js';
 import api from '../github-helpers/api.js';
 import {assertNodeContent, getClasses} from '../helpers/dom-utils.js';
+import isAssetForSystem from '../helpers/is-asset-for-system.js';
 import {createHeatIndexFunction} from '../helpers/math.js';
 import observe from '../helpers/selector-observer.js';
-import GetReleaseDownloadCount from './release-download-count.gql';
+import GetReleaseDownloadCount from './release-assets.gql';
 
 async function getAssetsForTag(tag: string): Promise<Record<string, number>> {
 	type Asset = {
@@ -26,7 +28,7 @@ async function getAssetsForTag(tag: string): Promise<Record<string, number>> {
 	return Object.fromEntries(assets.map(({name, downloadCount}) => [name, downloadCount]));
 }
 
-async function addCounts(assetsList: HTMLElement): Promise<void> {
+async function enhanceAssets(assetsList: HTMLElement): Promise<void> {
 	// Both pages have .Box but in the list .Box doesn't include the tag
 	const container = closestElementOptional('section', assetsList) // Single-release page
 		?? closestElement('.Box:not(.Box--condensed)', assetsList); // Releases list, excludes the assets list’s own .Box
@@ -36,16 +38,21 @@ async function addCounts(assetsList: HTMLElement): Promise<void> {
 		.textContent
 		.trim();
 
-	const assets = await getAssetsForTag(releaseName);
+	const [assets, platform] = await Promise.all([
+		getAssetsForTag(releaseName),
+		messageRuntime<chrome.runtime.PlatformInfo>({getPlatformInfo: true}),
+	]);
 
 	const calculateHeatIndex = createHeatIndexFunction(Object.values(assets));
 	for (const assetLink of $$('.octicon-package ~ a', assetsList)) {
 		// Match the asset in the DOM to the asset in the API response
-		const downloadCount = assets[assetLink.pathname.split('/').pop()!] ?? 0;
+		const fileName = assetLink.pathname.split('/').pop()!;
+		const downloadCount = assets[fileName] ?? 0;
 
 		// Avoid overflow/overlap
 		const row = closestElement('.Box-row', assetLink);
 		row.classList.add('flex-wrap');
+		row.classList.toggle('rgh-release-asset-match', isAssetForSystem(fileName, platform));
 
 		// Re-align the asset size
 		const assetSize = $(
@@ -63,7 +70,7 @@ async function addCounts(assetsList: HTMLElement): Promise<void> {
 		}
 
 		// Add class to parent in order to define "columns"
-		assetSize.parentElement!.classList.add('rgh-release-download-count', 'gap-4');
+		assetSize.parentElement!.classList.add('rgh-release-assets', 'gap-4');
 
 		const widget = (
 			<span className={cx(getClasses(assetSize))}>
@@ -96,7 +103,7 @@ async function addCounts(assetsList: HTMLElement): Promise<void> {
 }
 
 async function init(signal: AbortSignal): Promise<void> {
-	observe('.Box-footer .Box--condensed:has(.octicon-package)', addCounts, {signal});
+	observe('.Box-footer .Box--condensed:has(.octicon-package)', enhanceAssets, {signal});
 }
 
 void features.add(import.meta.url, {
@@ -115,6 +122,7 @@ Test URLs
 - One release: https://github.com/refined-github/sandbox/releases/tag/v1.0.0
 - List of releases: https://github.com/cli/cli/releases
 - Lots of assets: https://github.com/notepad-plus-plus/notepad-plus-plus/releases
+- Assets for many systems: https://github.com/PowerShell/PowerShell/releases/tag/v7.6.3
 - Assets without hashes: https://github.com/NateShoffner/Disable-Nvidia-Telemetry/releases/tag/1.1
 
 */
