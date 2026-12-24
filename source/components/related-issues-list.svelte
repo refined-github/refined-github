@@ -68,7 +68,7 @@
 							target="_blank"
 							rel="noopener noreferrer"
 							class="Link--primary wb-break-word"
-							use:parseBackticks
+							{@attach parseBackticks}
 						>
 							{issue.title}
 						</a>

@@ -32,9 +32,7 @@
 	<a
 		href={relatedIssuesHref}
 		data-turbo-frame="repo-content-turbo-frame"
-		class={excludeFromDomTextExtraction}
-		class:tooltipped={tooltip}
-		class:tooltipped-n={tooltip}
+		class={[excludeFromDomTextExtraction, {tooltipped: tooltip, 'tooltipped-n': tooltip}]}
 		aria-label={tooltip || undefined}
 	>
 		{text}
@@ -46,12 +44,14 @@
 		{@render linked('Related issues')}
 	{/if}
 {:then count}
-	{@const openIssuesLabel = pluralize(
-		count,
-		'1 mention',
-		'$$ mentions',
-		'Related issues',
-	)}
+	{
+		const openIssuesLabel = $derived(pluralize(
+			count,
+			'1 mention',
+			'$$ mentions',
+			'Related issues',
+		))
+	}
 	{#if mini}
 		{#if count > 0}
 			{@render linked(String(count), openIssuesLabel)}

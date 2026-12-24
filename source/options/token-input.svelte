@@ -105,7 +105,7 @@
 </script>
 
 {#snippet validationIcon(state?: ScopeState, title?: string)}
-	{@const {Icon, color} = state ? SCOPE_ICON[state] : defaultIcon}
+	{const {Icon, color} = $derived(state ? SCOPE_ICON[state] : defaultIcon)}
 	<span {title}>
 		<DomChef as={Icon} style={{color}} />
 	</span>

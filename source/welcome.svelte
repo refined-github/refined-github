@@ -82,15 +82,17 @@
 	});
 </script>
 
-<main class:dimmed={stepValid === 3}>
+<main class={{dimmed: stepValid === 3}}>
 	<Header title="Welcome to Refined GitHub"></Header>
 
 	<div class="content">
 		<ul>
 			<li
-				class:valid={stepValid >= 1}
-				class:visible={stepVisible >= 1}
-				class="will-show"
+				class={{
+					'will-show': true,
+					valid: stepValid >= 1,
+					visible: stepVisible >= 1,
+				}}
 			>
 				{#if stepValid === 0}
 					<button onclick={grantPermissions}> Grant </button>
@@ -103,9 +105,11 @@
 			<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 			<!-- svelte-ignore a11y_click_events_have_key_events -->
 			<li
-				class:valid={stepValid >= 2}
-				class:visible={stepVisible >= 2}
-				class="will-show"
+				class={{
+					'will-show': true,
+					valid: stepValid >= 2,
+					visible: stepVisible >= 2,
+				}}
 				onclick={showThirdStep}
 			>
 				<!-- Keep this URL in sync with options.html -->
@@ -124,9 +128,11 @@
 			</li>
 
 			<li
-				class:valid={stepValid >= 3}
-				class:visible={stepVisible >= 3}
-				class="will-show"
+				class={{
+					'will-show': true,
+					valid: stepValid >= 3,
+					visible: stepVisible >= 3,
+				}}
 			>
 				<label for="token-input">Paste token:</label>
 				<input
@@ -145,7 +151,7 @@
 	</div>
 
 	<footer>
-		<h2 class:visible={stepValid === 3} class="will-show">
+		<h2 class={['will-show', {visible: stepValid === 3}]}>
 			Setup complete, redirecting to
 			<a
 				class="hidden-link"

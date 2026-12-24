@@ -30,6 +30,10 @@
 			'[data-turbo-body]', // User profile
 		]) ?? document.body; // Some layouts have none of these, https://github.com/refined-github/refined-github/issues/10383
 	}
+
+	function attachPortal(node: HTMLElement): () => void {
+		return portal(node, getTarget);
+	}
 </script>
 <tool-tip
 	{id}
@@ -40,7 +44,7 @@
 	data-type={type}
 	aria-hidden="true"
 	role="tooltip"
-	use:portal={getTarget}
+	{@attach attachPortal}
 >
 	{label}
 	{#if shortcut}

@@ -64,8 +64,16 @@
 {#await hotfixesPromise then fixes}
 	<div class="js-features" bind:this={list}>
 		{#each activeFeatures as feature (feature.id)}
-			{@const searchText = `${feature.id} ${feature.description}`.toLowerCase()}
-			{@const hotfixIssue = fixes.find(([hotfixId]) => hotfixId === feature.id)?.[1]}
+			{
+				const searchText = $derived(
+					`${feature.id} ${feature.description}`.toLowerCase(),
+				)
+			}
+			{
+				const hotfixIssue = $derived(
+					fixes.find(([hotfixId]) => hotfixId === feature.id)?.[1],
+				)
+			}
 
 			<div
 				id={feature.id}

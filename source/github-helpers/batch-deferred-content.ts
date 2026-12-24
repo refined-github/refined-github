@@ -1,6 +1,5 @@
 import domify from 'doma';
 import {$$, $optional} from 'select-dom';
-import type {Action} from 'svelte/action';
 
 import fetchDom from '../helpers/fetch-dom.js';
 
@@ -90,8 +89,6 @@ export async function loadBatchDeferredContent(element: HTMLElement): Promise<vo
 	}
 }
 
-const loadBatchDeferredContentAction: Action = (element) => {
+export default function attachBatchDeferredContent(element: HTMLElement): void {
 	void loadBatchDeferredContent(element);
-};
-
-export default loadBatchDeferredContentAction;
+}
