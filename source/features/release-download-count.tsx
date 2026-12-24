@@ -77,7 +77,7 @@ async function addCounts(assetsList: HTMLElement): Promise<void> {
 			</span>
 		);
 
-		const nativeCount = $optional('span[aria-label*="download"]', assetSize.parentElement!);
+		const nativeCount = $optional('span:has(> [aria-label="Downloads"])', assetSize.parentElement!);
 		// The native counter doesn't have heat colors, so we replace it anyway.
 		// https://github.com/refined-github/refined-github/issues/9769#issuecomment-4857658434
 		if (nativeCount) {

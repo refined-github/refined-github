@@ -34,7 +34,7 @@ jobs:
         with:
           script: core.setOutput('matches', /\(2\d(,\d{1,2}){1,2}\)/.test(context.payload.issue.body) && !(/ghes?/i.test(context.payload.issue.body)) && !(/enterprise/i.test(context.payload.issue.body)))
       - if: steps.liars.outputs.matches == 'true'
-        uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         with:
           message: |
             Token required to open bug reports.

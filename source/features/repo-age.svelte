@@ -58,7 +58,7 @@
 	<a
 		href={lastCommitsPageUrl}
 		class="Link--muted d-inline-flex flex-items-center"
-		title="Created on {dateFormatter.format(birthday)}"
+		title="Created on {dateFormatter.format(birthday)}{firstCommitIsOlder ? `\nFirst commit dated ${dateFormatter.format(firstCommit)}` : ''}"
 	>
 		<DomChef as={RepoIcon} class="mr-2 tmp-mr-2" />
 		<span>
@@ -76,16 +76,9 @@
 			{:else}
 				Since <strong>{year}</strong>
 			{/if}
+			{#if firstCommitIsOlder}
+				• <strong>{firstCommit.getFullYear()}</strong> commit
+			{/if}
 		</span>
 	</a>
-	{#if firstCommitIsOlder}
-		•
-		<a
-			href={lastCommitsPageUrl}
-			class="Link--muted"
-			title="First commit dated {dateFormatter.format(firstCommit)}"
-		>
-			<strong>{firstCommit.getFullYear()}</strong> commit
-		</a>
-	{/if}
 </div>

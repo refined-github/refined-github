@@ -48,7 +48,7 @@
 		}
 
 		// The component stays mounted across React navigations, even outside the `features` folder
-		return /\/source\/features\/(?<id>[^/]+)\.(?:tsx|css)$/.exec(
+		return /\/source\/features\/(?<id>[^/]+)\.(?:tsx|css|svelte)$/.exec(
 			$urlStore.pathname,
 		)
 			?.groups?.id ?? undefined;
@@ -157,7 +157,7 @@
 							{@render featureLink(pathname.replace('.css', '.tsx'), 'See .tsx file')}
 						{:else if !isCss && meta.css}
 							{separator}
-							{@render featureLink(pathname.replace('.tsx', '.css'), 'See .css file')}
+							{@render featureLink(pathname.replace(/\.(?:tsx|svelte)$/, '.css'), 'See .css file')}
 						{/if}
 					{/if}
 					{#if wasFeatureRemoved}

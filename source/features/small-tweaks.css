@@ -205,3 +205,10 @@ div[data-testid='top-nav-right']
 		}
 	}
 }
+
+/* Make the saved replies popup taller */
+/* Info: https://github.com/refined-github/refined-github/issues/10109 */
+/* Test: https://github.com/refined-github/sandbox/issues/3 */
+div[role='dialog']:has(li[class*='SavedReplies']) {
+	max-height: 80vh;
+}

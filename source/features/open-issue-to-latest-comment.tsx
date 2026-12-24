@@ -1,10 +1,11 @@
+import './open-issue-to-latest-comment.css';
+
 import React from 'dom-chef';
 import * as pageDetect from 'github-url-detection';
-import {$, closestElement} from 'select-dom';
+import {$, closestElement, elementExists} from 'select-dom';
 
 import features from '../feature-manager.js';
 import {commentBoxHashIssue, commentBoxHashPr, commentsCountInLists} from '../github-helpers/selectors.js';
-import {wrapAll} from '../helpers/dom-utils.js';
 import observe from '../helpers/selector-observer.js';
 
 function getHash(type: 'issue' | 'pr'): string {
@@ -24,7 +25,15 @@ function linkify(item: HTMLElement): void {
 		const url = new URL(conversationLink.href);
 		const type = pageDetect.isIssue(url) ? 'issue' : 'pr';
 		url.hash = getHash(type);
-		wrapAll(<a href={url.href} className="Link--muted d-flex gap-1" />, ...item.childNodes);
+		// Don't move React's nodes: it reuses them when the display density changes and wouldn't be able to remove them
+		item.classList.add('rgh-latest-comment-container'); // Keeps `:has()` off unrelated elements
+		if (!elementExists(':scope > .rgh-latest-comment-link', item)) {
+			item.append(
+				<a href={url.href} className="rgh-latest-comment-link">
+					<span className="sr-only">Latest comment</span>
+				</a>,
+			);
+		}
 	}
 }
 
