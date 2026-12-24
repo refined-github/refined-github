@@ -88,7 +88,11 @@
 	<div class="content">
 		<ul>
 			<li
-				class={['will-show', {valid: stepValid >= 1, visible: stepVisible >= 1}]}
+				class={{
+					'will-show': true,
+					valid: stepValid >= 1,
+					visible: stepVisible >= 1,
+				}}
 			>
 				{#if stepValid === 0}
 					<button onclick={grantPermissions}> Grant </button>
@@ -101,7 +105,11 @@
 			<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 			<!-- svelte-ignore a11y_click_events_have_key_events -->
 			<li
-				class={['will-show', {valid: stepValid >= 2, visible: stepVisible >= 2}]}
+				class={{
+					'will-show': true,
+					valid: stepValid >= 2,
+					visible: stepVisible >= 2,
+				}}
 				onclick={showThirdStep}
 			>
 				<!-- Keep this URL in sync with options.html -->
@@ -120,7 +128,11 @@
 			</li>
 
 			<li
-				class={['will-show', {valid: stepValid >= 3, visible: stepVisible >= 3}]}
+				class={{
+					'will-show': true,
+					valid: stepValid >= 3,
+					visible: stepVisible >= 3,
+				}}
 			>
 				<label for="token-input">Paste token:</label>
 				<input
