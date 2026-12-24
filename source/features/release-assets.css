@@ -37,5 +37,5 @@
 
 /* Assets for the current system */
 .rgh-release-asset-match {
-	background-color: var(--bgColor-accent-muted, #ddf4ff);
+	background-color: var(--bgColor-accent-muted, fuchsia);
 }
