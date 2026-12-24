@@ -810,8 +810,8 @@
 		"screenshot": "https://cloud.githubusercontent.com/assets/170270/14170088/d3be931e-f755-11e5-8edf-c5f864336382.png"
 	},
 	{
-		"id": "release-download-count",
-		"description": "Adds a download count next to release assets.",
+		"id": "release-assets",
+		"description": "Adds a download count next to release assets and highlights the ones for your system.",
 		"css": true,
 		"screenshot": "https://user-images.githubusercontent.com/1402241/197958719-1577bc1b-1f4d-44a8-98c2-2645b7b14d31.png"
 	},

@@ -1,6 +1,6 @@
 /* This feature is documented at https://github.com/refined-github/refined-github/wiki/Customization */
 
-import './release-download-count.css';
+import './release-assets.css';
 
 import cx from 'clsx';
 import React from 'dom-chef';
@@ -8,13 +8,15 @@ import * as pageDetect from 'github-url-detection';
 import {abbreviateNumber} from 'js-abbreviation-number';
 import DownloadIcon from 'octicons-plain-react/Download';
 import {$, $$, $optional, closestElement, closestElementOptional} from 'select-dom';
+import {messageRuntime} from 'webext-msg';
 
 import features from '../feature-manager.js';
 import api from '../github-helpers/api.js';
 import {assertNodeContent, getClasses} from '../helpers/dom-utils.js';
+import isAssetForSystem from '../helpers/is-asset-for-system.js';
 import {createHeatIndexFunction} from '../helpers/math.js';
 import observe from '../helpers/selector-observer.js';
-import GetReleaseDownloadCount from './release-download-count.gql';
+import GetReleaseDownloadCount from './release-assets.gql';
 
 async function getAssetsForTag(tag: string): Promise<Record<string, number>> {
 	type Asset = {
@@ -63,7 +65,7 @@ async function addCounts(assetsList: HTMLElement): Promise<void> {
 		}
 
 		// Add class to parent in order to define "columns"
-		assetSize.parentElement!.classList.add('rgh-release-download-count', 'gap-4');
+		assetSize.parentElement!.classList.add('rgh-release-assets', 'gap-4');
 
 		const widget = (
 			<span className={cx(getClasses(assetSize))}>
@@ -95,17 +97,38 @@ async function addCounts(assetsList: HTMLElement): Promise<void> {
 	}
 }
 
-async function init(signal: AbortSignal): Promise<void> {
-	observe('.Box-footer .Box--condensed:has(.octicon-package)', addCounts, {signal});
+async function highlightAssets(assetsList: HTMLElement): Promise<void> {
+	const platform = await messageRuntime<chrome.runtime.PlatformInfo>({getPlatformInfo: true});
+	for (const assetLink of $$('.octicon-package ~ a', assetsList)) {
+		closestElement('.Box-row', assetLink).classList.toggle(
+			'rgh-release-asset-match',
+			isAssetForSystem(assetLink.pathname.split('/').pop()!, platform),
+		);
+	}
 }
 
+const assetsListSelector = '.Box-footer .Box--condensed:has(.octicon-package)';
+
+function initHighlight(signal: AbortSignal): void {
+	observe(assetsListSelector, highlightAssets, {signal});
+}
+
+function initCounts(signal: AbortSignal): void {
+	observe(assetsListSelector, addCounts, {signal});
+}
+
+const include = [
+	pageDetect.isReleasesOrTags,
+	pageDetect.isSingleReleaseOrTag,
+];
+
 void features.add(import.meta.url, {
-	include: [
-		pageDetect.isReleasesOrTags,
-		pageDetect.isSingleReleaseOrTag,
-	],
+	include,
+	init: initHighlight,
+}, {
+	include,
 	requiresToken: true,
-	init,
+	init: initCounts,
 });
 
 /*
@@ -115,6 +138,7 @@ Test URLs
 - One release: https://github.com/refined-github/sandbox/releases/tag/v1.0.0
 - List of releases: https://github.com/cli/cli/releases
 - Lots of assets: https://github.com/notepad-plus-plus/notepad-plus-plus/releases
+- Assets for many systems: https://github.com/PowerShell/PowerShell/releases/tag/v7.6.3
 - Assets without hashes: https://github.com/NateShoffner/Disable-Nvidia-Telemetry/releases/tag/1.1
 
 */
