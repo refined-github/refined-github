@@ -27,7 +27,7 @@ function initIssueForm(signal: AbortSignal): void {
 	delegate('.rgh-feature-description a', 'click', openInNewTab);
 }
 
-const featureUrlRegex = /^(?:[/]refined-github){2}[/]blob[/][^/]+[/]source[/]features[/][^.]+[.](?:tsx|css)$/;
+const featureUrlRegex = /^(?:[/]refined-github){2}[/]blob[/][^/]+[/]source[/]features[/][^.]+[.](?:tsx|css|svelte)$/;
 
 void features.add(import.meta.url, {
 	include: [
@@ -50,6 +50,7 @@ void features.add(import.meta.url, {
 - Regular feature: https://github.com/refined-github/refined-github/blob/main/source/features/align-issue-labels.tsx
 - CSS counterpart: https://github.com/refined-github/refined-github/blob/main/source/features/align-issue-labels.css
 - CSS-only feature: https://github.com/refined-github/refined-github/blob/main/source/features/reactions-popup.css
+- Svelte file: https://github.com/refined-github/refined-github/blob/main/source/features/rgh-feature-descriptions.svelte
 - RGH feature: https://github.com/refined-github/refined-github/blob/main/source/features/rgh-feature-descriptions.css
 - Removed feature: https://github.com/refined-github/refined-github/blob/55dfdfd903bd7d36e0c2f3dc46847bddc73544f5/source/features/latest-tag-button.tsx
 - Bug report: https://github.com/refined-github/refined-github/issues/new?template=1_bug_report.yml&title=%60open-all-conversations%60%3A+Expected+elements

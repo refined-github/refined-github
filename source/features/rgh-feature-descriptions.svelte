@@ -47,7 +47,7 @@
 			return /^`(?<id>[^`]+)`/.exec(title)?.groups?.id ?? undefined;
 		}
 
-		return /\/(?<id>[^/]+)\.(?:tsx|css)$/.exec($urlStore.pathname)
+		return /\/(?<id>[^/]+)\.(?:tsx|css|svelte)$/.exec($urlStore.pathname)
 			?.groups?.id ?? undefined;
 		// eslint-disable-next-line no-undef -- Global type
 	}) as FeatureId | undefined;
@@ -154,7 +154,7 @@
 							{@render featureLink(pathname.replace('.css', '.tsx'), 'See .tsx file')}
 						{:else if !isCss && meta.css}
 							{separator}
-							{@render featureLink(pathname.replace('.tsx', '.css'), 'See .css file')}
+							{@render featureLink(pathname.replace(/\.(?:tsx|svelte)$/, '.css'), 'See .css file')}
 						{/if}
 					{/if}
 					{#if wasFeatureRemoved}
