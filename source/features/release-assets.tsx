@@ -28,7 +28,7 @@ async function getAssetsForTag(tag: string): Promise<Record<string, number>> {
 	return Object.fromEntries(assets.map(({name, downloadCount}) => [name, downloadCount]));
 }
 
-async function addCounts(assetsList: HTMLElement): Promise<void> {
+async function enhanceAssets(assetsList: HTMLElement): Promise<void> {
 	// Both pages have .Box but in the list .Box doesn't include the tag
 	const container = closestElementOptional('section', assetsList) // Single-release page
 		?? closestElement('.Box:not(.Box--condensed)', assetsList); // Releases list, excludes the assets list’s own .Box
@@ -38,16 +38,21 @@ async function addCounts(assetsList: HTMLElement): Promise<void> {
 		.textContent
 		.trim();
 
-	const assets = await getAssetsForTag(releaseName);
+	const [assets, platform] = await Promise.all([
+		getAssetsForTag(releaseName),
+		messageRuntime<chrome.runtime.PlatformInfo>({getPlatformInfo: true}),
+	]);
 
 	const calculateHeatIndex = createHeatIndexFunction(Object.values(assets));
 	for (const assetLink of $$('.octicon-package ~ a', assetsList)) {
 		// Match the asset in the DOM to the asset in the API response
-		const downloadCount = assets[assetLink.pathname.split('/').pop()!] ?? 0;
+		const fileName = assetLink.pathname.split('/').pop()!;
+		const downloadCount = assets[fileName] ?? 0;
 
 		// Avoid overflow/overlap
 		const row = closestElement('.Box-row', assetLink);
 		row.classList.add('flex-wrap');
+		row.classList.toggle('rgh-release-asset-match', isAssetForSystem(fileName, platform));
 
 		// Re-align the asset size
 		const assetSize = $(
@@ -97,38 +102,17 @@ async function addCounts(assetsList: HTMLElement): Promise<void> {
 	}
 }
 
-async function highlightAssets(assetsList: HTMLElement): Promise<void> {
-	const platform = await messageRuntime<chrome.runtime.PlatformInfo>({getPlatformInfo: true});
-	for (const assetLink of $$('.octicon-package ~ a', assetsList)) {
-		closestElement('.Box-row', assetLink).classList.toggle(
-			'rgh-release-asset-match',
-			isAssetForSystem(assetLink.pathname.split('/').pop()!, platform),
-		);
-	}
+async function init(signal: AbortSignal): Promise<void> {
+	observe('.Box-footer .Box--condensed:has(.octicon-package)', enhanceAssets, {signal});
 }
-
-const assetsListSelector = '.Box-footer .Box--condensed:has(.octicon-package)';
-
-function initHighlight(signal: AbortSignal): void {
-	observe(assetsListSelector, highlightAssets, {signal});
-}
-
-function initCounts(signal: AbortSignal): void {
-	observe(assetsListSelector, addCounts, {signal});
-}
-
-const include = [
-	pageDetect.isReleasesOrTags,
-	pageDetect.isSingleReleaseOrTag,
-];
 
 void features.add(import.meta.url, {
-	include,
-	init: initHighlight,
-}, {
-	include,
+	include: [
+		pageDetect.isReleasesOrTags,
+		pageDetect.isSingleReleaseOrTag,
+	],
 	requiresToken: true,
-	init: initCounts,
+	init,
 });
 
 /*
