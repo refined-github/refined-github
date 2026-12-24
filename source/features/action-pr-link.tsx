@@ -22,8 +22,16 @@ async function addForPr(actionLink: HTMLAnchorElement): Promise<void> {
 	setSearchParameter(actionLink, String(getConversationNumber()));
 }
 
+async function addForUsagePage(jobLink: HTMLAnchorElement): Promise<void> {
+	setSearchParameter(jobLink, new URLSearchParams(location.search).get('pr')!);
+}
+
 async function initForRepositoryActionsPage(signal: AbortSignal): Promise<void> {
 	observe('div.Box-row[id^=check_suite_] a[data-hovercard-type="pull_request"]', addForRepositoryActions, {signal});
+}
+
+async function initForUsagePage(signal: AbortSignal): Promise<void> {
+	observe('.actions-workflow-table a.Link--primary', addForUsagePage, {signal});
 }
 
 async function initForPrPage(signal: AbortSignal): Promise<void> {
@@ -48,6 +56,15 @@ void features.add(import.meta.url, {
 		pageDetect.isPR,
 	],
 	init: initForPrPage,
+}, {
+	asLongAs: [
+		() => new URLSearchParams(location.search).has('pr'),
+		() => location.pathname.endsWith('/usage'),
+	],
+	include: [
+		pageDetect.isActionRun,
+	],
+	init: initForUsagePage,
 });
 
 /*
@@ -60,6 +77,6 @@ https://github.com/refined-github/refined-github/pull/6794
 
 https://github.com/refined-github/refined-github/pull/6794/commits
 
-https://github.com/refined-github/refined-github/actions/runs/19100812913/usage
+https://github.com/refined-github/refined-github/actions/runs/51529207222/usage?pr=10493
 
 */
