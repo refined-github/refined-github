@@ -1,6 +1,4 @@
 <script lang="ts">
-	import {lastElementOptional} from 'select-dom';
-
 	import {upperCaseFirst} from '../github-helpers/index.js';
 	import portal from '../helpers/portal.js';
 	import type {TooltipOptions} from './tooltip.js';
@@ -18,22 +16,6 @@
 		direction = 's',
 		type = 'label',
 	}: Props = $props();
-
-	function getTarget(): Element {
-		// Align tooltip behavior with native
-		// https://github.com/refined-github/refined-github/pull/9668
-		return lastElementOptional([
-			'#js-repo-pjax-container',
-			'#js-pjax-container',
-			'#repo-content-turbo-frame',
-			'#repo-content-pjax-container',
-			'[data-turbo-body]', // User profile
-		]) ?? document.body; // Some layouts have none of these, https://github.com/refined-github/refined-github/issues/10383
-	}
-
-	function attachPortal(node: HTMLElement): () => void {
-		return portal(node, getTarget);
-	}
 </script>
 <tool-tip
 	{id}
@@ -44,7 +26,7 @@
 	data-type={type}
 	aria-hidden="true"
 	role="tooltip"
-	{@attach attachPortal}
+	{@attach portal}
 >
 	{label}
 	{#if shortcut}
