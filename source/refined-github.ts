@@ -140,7 +140,6 @@ import './features/keyboard-navigation.js';
 import './features/pr-first-commit-title.js';
 import './features/clean-repo-filelist-actions.js';
 import './features/prevent-duplicate-pr-submission.js';
-import './features/quick-label-removal.js';
 import './features/clean-conversation-headers.js';
 import './features/new-or-deleted-file.js';
 import './features/convert-release-to-draft.js';
