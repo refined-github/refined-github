@@ -111,7 +111,7 @@
 		"svelte-eslint-parser": "^1.13.0",
 		"tsdown": "^0.23.12",
 		"type-fest": "^6.0.3",
-		"typed-query-selector": "^2.12.4",
+		"typed-query-selector": "^2.12.3",
 		"typescript": "npm:@typescript/typescript6@^6.0.2",
 		"vite": "^8.4.6",
 		"vitest": "^5.1.2"
