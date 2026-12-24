@@ -47,7 +47,10 @@
 			return /^`(?<id>[^`]+)`/.exec(title)?.groups?.id ?? undefined;
 		}
 
-		return /\/(?<id>[^/]+)\.(?:tsx|css|svelte)$/.exec($urlStore.pathname)
+		// The component stays mounted across React navigations, even outside the `features` folder
+		return /\/source\/features\/(?<id>[^/]+)\.(?:tsx|css|svelte)$/.exec(
+			$urlStore.pathname,
+		)
 			?.groups?.id ?? undefined;
 		// eslint-disable-next-line no-undef -- Global type
 	}) as FeatureId | undefined;
