@@ -19,7 +19,10 @@ export default function isAssetForSystem(name: string, {os, arch}: {os: string; 
 		return false;
 	}
 
+	// Safari reports `arm` on Apple Silicon, Firefox < 160 reports `aarch64`
+	const systemArch = arch === 'aarch64' || (os === 'mac' && arch === 'arm') ? 'arm64' : arch;
+
 	// Assets that don't mention any architecture are considered universal
 	const mentioned = Object.keys(archPatterns).filter(key => archPatterns[key].test(name));
-	return mentioned.length === 0 || mentioned.includes(arch);
+	return mentioned.length === 0 || mentioned.includes(systemArch);
 }
