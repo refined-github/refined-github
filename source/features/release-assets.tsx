@@ -52,7 +52,11 @@ async function enhanceAssets(assetsList: HTMLElement): Promise<void> {
 		// Avoid overflow/overlap
 		const row = closestElement('.Box-row', assetLink);
 		row.classList.add('flex-wrap');
-		row.classList.toggle('rgh-release-asset-match', isAssetForSystem(fileName, platform));
+		const matchesSystem = isAssetForSystem(fileName, platform);
+		row.classList.toggle('Box-row--unread', matchesSystem);
+		if (matchesSystem) {
+			assetLink.title = 'Matches your system';
+		}
 
 		// Re-align the asset size
 		const assetSize = $(
