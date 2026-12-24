@@ -1,5 +1,4 @@
 <script lang="ts">
-	import cx from 'clsx';
 	import * as pageDetect from 'github-url-detection';
 	import FlameIcon from 'octicons-plain-react/Flame';
 	import GitPullRequestDraftIcon from 'octicons-plain-react/GitPullRequestDraft';
@@ -22,12 +21,10 @@
 
 	const {legacy}: {legacy?: boolean} = $props();
 
-	const flashClass = $derived(
-		cx(
-			'd-flex flex-items-center gap-2 fgColor-muted bgColor-accent-muted',
-			legacy ? 'tmp-p-2 p-2 m-2 rounded-2' : 'tmp-p-3 p-4 border-bottom',
-		),
-	);
+	const flashClass = $derived([
+		'd-flex flex-items-center gap-2 fgColor-muted bgColor-accent-muted',
+		legacy ? 'tmp-p-2 p-2 m-2 rounded-2' : 'tmp-p-3 p-4 border-bottom',
+	]);
 
 	function isPopular(): boolean {
 		return (
