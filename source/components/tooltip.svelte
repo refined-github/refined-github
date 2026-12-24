@@ -1,6 +1,5 @@
 <script lang="ts">
 	import {lastElementOptional} from 'select-dom';
-	import {fromAction} from 'svelte/attachments';
 
 	import {upperCaseFirst} from '../github-helpers/index.js';
 	import portal from '../helpers/portal.js';
@@ -31,6 +30,10 @@
 			'[data-turbo-body]', // User profile
 		]) ?? document.body; // Some layouts have none of these, https://github.com/refined-github/refined-github/issues/10383
 	}
+
+	function attachPortal(node: HTMLElement): () => void {
+		return portal(node, getTarget);
+	}
 </script>
 <tool-tip
 	{id}
@@ -41,7 +44,7 @@
 	data-type={type}
 	aria-hidden="true"
 	role="tooltip"
-	{@attach fromAction(portal, () => getTarget)}
+	{@attach attachPortal}
 >
 	{label}
 	{#if shortcut}

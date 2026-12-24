@@ -1,6 +1,4 @@
-import type {Action} from 'svelte/action';
-
-const portal: Action<HTMLElement, () => Element> = (node, getTarget) => {
+export default function portal(node: HTMLElement, getTarget: () => Element): () => void {
 	function move(): void {
 		if (!node.isConnected) {
 			// This is a requirement for `tool-tip`
@@ -17,11 +15,7 @@ const portal: Action<HTMLElement, () => Element> = (node, getTarget) => {
 		queueMicrotask(move);
 	}
 
-	return {
-		destroy() {
-			node.remove();
-		},
+	return () => {
+		node.remove();
 	};
-};
-
-export default portal;
+}
