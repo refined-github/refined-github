@@ -2,6 +2,7 @@
 	import RepoForkedIcon from 'octicons-plain-react/RepoForked';
 	import StarIcon from 'octicons-plain-react/Star';
 	import StarFillIcon from 'octicons-plain-react/StarFill';
+	import {fromAction} from 'svelte/attachments';
 
 	import DomChef from '../components/dom-chef.svelte';
 	import loadBatchDeferredContent from '../github-helpers/batch-deferred-content.js';
@@ -49,7 +50,7 @@
 				hidden
 				data-url={buildRepoUrl('commits/checks-statuses-rollups')}
 				// Load `<batch-deferred-content>` polyfill
-				use:loadBatchDeferredContent
+				{@attach fromAction(loadBatchDeferredContent, () => undefined)}
 			>
 				<input
 					name="oid"

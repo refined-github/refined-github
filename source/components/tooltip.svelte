@@ -1,5 +1,6 @@
 <script lang="ts">
 	import {lastElementOptional} from 'select-dom';
+	import {fromAction} from 'svelte/attachments';
 
 	import {upperCaseFirst} from '../github-helpers/index.js';
 	import portal from '../helpers/portal.js';
@@ -40,7 +41,7 @@
 	data-type={type}
 	aria-hidden="true"
 	role="tooltip"
-	use:portal={getTarget}
+	{@attach fromAction(portal, () => getTarget)}
 >
 	{label}
 	{#if shortcut}
