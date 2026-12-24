@@ -121,6 +121,11 @@ export default defineConfig([
 				parser: '@typescript-eslint/parser',
 			},
 		},
+		rules: {
+			'no-restricted-imports': ['error', {
+				paths: [{name: 'clsx', message: 'Use Svelte’s `class={[…]}` instead'}],
+			}],
+		},
 	},
 	{
 		files: ['**/*.test.ts'],
