@@ -43,6 +43,7 @@ void features.add(import.meta.url, {
 	include: [
 		pageDetect.isUserProfile,
 	],
+	awaitDomReady: true, // DOM-based exclusion, the whole list must be loaded
 	init,
 });
 
