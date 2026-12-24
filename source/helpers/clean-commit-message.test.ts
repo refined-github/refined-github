@@ -142,6 +142,21 @@ test('cleanCommitMessage', () => {
 		'Should drop co-author with legacy privacy email without numeric prefix prior to July 18, 2017',
 	);
 
+	for (const agent of [
+		'Claude <noreply@anthropic.com>',
+		'Codex <noreply@openai.com>',
+		'Cursor <cursoragent@cursor.com>',
+		'Copilot <copilot@github.com>',
+		'Copilot <175728472+Copilot@users.noreply.github.com>',
+		'Devin <158243242+devin-ai-integration[bot]@users.noreply.github.com>',
+	]) {
+		assert.equal(
+			cleanCommitMessage(`Co-authored-by: ${agent}\n${coauthors[0]}`),
+			coauthors[0],
+			'Should drop AI agent co-authors',
+		);
+	}
+
 	assert.isEmpty(
 		cleanCommitMessage(`
 		Fixes #1345

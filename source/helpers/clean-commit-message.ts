@@ -2,6 +2,10 @@ function parseUserFromEmail(author: string): string | undefined {
 	return /<(?:\d+\+)?(?<username>[^<>@]+)@users\.noreply\.github\.com>/i.exec(author)?.groups?.username;
 }
 
+// https://github.com/refined-github/refined-github/issues/10444
+const agentEmail =
+	/<(?:noreply@(?:anthropic|openai)\.com|cursoragent@cursor\.com|copilot@github\.com|(?:\d+\+)?(?:copilot|devin-ai-integration\[bot\])@users\.noreply\.github\.com)>/i;
+
 export default function cleanCommitMessage(
 	message: string,
 	closingKeywords = false,
@@ -14,7 +18,7 @@ export default function cleanCommitMessage(
 	for (const match of message.matchAll(/co-authored-by: (?<author>[^\n]+)/gi)) {
 		const {author} = match.groups!;
 		const username = parseUserFromEmail(author);
-		if (username && excludeUsers.includes(username)) {
+		if (agentEmail.test(author) || (username && excludeUsers.includes(username))) {
 			continue;
 		}
 
