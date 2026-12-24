@@ -56,6 +56,7 @@ details {
 	margin-bottom: 1em;
 
 	--border-radius: 6px;
+	--section-padding-inline: 10px;
 
 	border: 1px solid transparent;
 	border-radius: var(--border-radius);
@@ -63,13 +64,14 @@ details {
 	/* Sync with --content-width */
 	@media (width <= 750px) {
 		border-width: 0;
+		--section-padding-inline: var(--viewport-margin);
 	}
 
 	&[open] {
 		border-color: light-dark(#d2d9e0, #3d444d);
 
 		&::details-content {
-			padding: 10px;
+			padding: 10px var(--section-padding-inline);
 		}
 	}
 }
@@ -85,7 +87,7 @@ summary {
 	z-index: 1;
 	background: light-dark(#f6f8fa, #141415);
 	list-style: none;
-	padding: var(--summary-padding);
+	padding: var(--summary-padding) var(--section-padding-inline);
 	font-weight: bold;
 
 	[open] & {
