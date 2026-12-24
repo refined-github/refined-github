@@ -9,7 +9,7 @@ import {defineConfig} from 'tsdown';
 import svelteConfig from './svelte.config.js';
 
 // Clean once on startup. `clean: true` would also delete the CSS files in watch mode on every rebuild, but they're only rebuilt when their own imports change
-// TODO: Update after https://github.com/rolldown/tsdown/issues/1177
+// TODO: Update after https://github.com/rolldown/tsdown/issues/1079
 rmSync('distribution/assets', {recursive: true, force: true});
 
 const noise = new Set([
@@ -89,6 +89,8 @@ export default defineConfig([
 	{
 		...shared,
 		entry: Object.fromEntries(js),
+		// Excludes the CSS files, which are written by the other configs
+		clean: ['distribution/**/*.{js,json,html,png}'],
 		unbundle: true,
 		root: 'source',
 		copy: [
@@ -104,6 +106,7 @@ export default defineConfig([
 	...css.map(([name, entry]) => ({
 		...shared,
 		entry,
+		clean: [`distribution/assets/${name}.css`],
 		css: {
 			splitting: false,
 			fileName: name + '.css',
