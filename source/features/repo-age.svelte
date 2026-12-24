@@ -54,16 +54,11 @@
 </script>
 
 <h3 class="sr-only">Repository age</h3>
-<div class="mt-2 tmp-mt-2 color-fg-muted d-flex gap-1">
-	<!-- Only linkify when there's one link https://github.com/refined-github/refined-github/issues/10424 -->
-	<svelte:element
-		this={firstCommitIsOlder ? 'span' : 'a'}
-		href={firstCommitIsOlder ? undefined : lastCommitsPageUrl}
-		class={[
-			firstCommitIsOlder || 'Link--muted',
-			'd-inline-flex flex-items-center',
-		]}
-		title="Created on {dateFormatter.format(birthday)}"
+<div class="mt-2 tmp-mt-2">
+	<a
+		href={lastCommitsPageUrl}
+		class="Link--muted d-inline-flex flex-items-center"
+		title="Created on {dateFormatter.format(birthday)}{firstCommitIsOlder ? `\nFirst commit dated ${dateFormatter.format(firstCommit)}` : ''}"
 	>
 		<DomChef as={RepoIcon} class="mr-2 tmp-mr-2" />
 		<span>
@@ -81,16 +76,9 @@
 			{:else}
 				Since <strong>{year}</strong>
 			{/if}
+			{#if firstCommitIsOlder}
+				• <strong>{firstCommit.getFullYear()}</strong> commit
+			{/if}
 		</span>
-	</svelte:element>
-	{#if firstCommitIsOlder}
-		•
-		<a
-			href={lastCommitsPageUrl}
-			class="Link--muted"
-			title="First commit dated {dateFormatter.format(firstCommit)}"
-		>
-			<strong>{firstCommit.getFullYear()}</strong> commit
-		</a>
-	{/if}
+	</a>
 </div>
