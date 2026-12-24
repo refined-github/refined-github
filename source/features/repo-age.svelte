@@ -55,9 +55,13 @@
 
 <h3 class="sr-only">Repository age</h3>
 <div class="mt-2 tmp-mt-2">
-	<a
-		href={lastCommitsPageUrl}
-		class="Link--muted d-inline-flex flex-items-center"
+	<svelte:element
+		this={firstCommitIsOlder ? 'span' : 'a'}
+		href={firstCommitIsOlder ? undefined : lastCommitsPageUrl}
+		class={[
+			firstCommitIsOlder ? 'color-fg-muted' : 'Link--muted',
+			'd-inline-flex flex-items-center',
+		]}
 		title="Created on {dateFormatter.format(birthday)}"
 	>
 		<DomChef as={RepoIcon} class="mr-2 tmp-mr-2" />
@@ -77,7 +81,7 @@
 				Since <strong>{year}</strong>
 			{/if}
 		</span>
-	</a>
+	</svelte:element>
 	{#if firstCommitIsOlder}
 		•
 		<a
