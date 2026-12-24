@@ -55,6 +55,7 @@
 
 <h3 class="sr-only">Repository age</h3>
 <div class="mt-2 tmp-mt-2">
+	<!-- Only linkify when there's one link https://github.com/refined-github/refined-github/issues/10424 -->
 	<svelte:element
 		this={firstCommitIsOlder ? 'span' : 'a'}
 		href={firstCommitIsOlder ? undefined : lastCommitsPageUrl}
