@@ -759,6 +759,11 @@
 		"screenshot": "https://github-production-user-asset-6210df.s3.amazonaws.com/83146190/261158402-5a79cc3e-4331-475f-8063-5ed81fefcf10.gif"
 	},
 	{
+		"id": "quick-merge",
+		"description": "Adds a button to fast-forward a branch from the compare page, without opening a PR.",
+		"screenshot": null
+	},
+	{
 		"id": "quick-repo-deletion",
 		"description": "Simplifies the deletion of repositories. Adds \"Delete fork\" button on 0-star repos. Enables <kbd>shift</kbd> <kbd>alt</kbd> clicks to delete repos in 2 clicks.",
 		"screenshot": "https://github.com/user-attachments/assets/9e05ec18-680d-4fbd-acbd-2b5b3505c5b5"
