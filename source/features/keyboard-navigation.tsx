@@ -12,6 +12,7 @@ const commentSelectors = [
 
 const isCommentGroupMinimized = (comment: HTMLElement): boolean => {
 	const reactComment = closestElementOptional('.react-issue-comment', comment);
+
 	return elementExists('.minimized-comment:not(.d-none)', comment)
 		|| Boolean(reactComment && elementExists('.octicon-unfold', reactComment))
 		|| Boolean(closestElementOptional([
