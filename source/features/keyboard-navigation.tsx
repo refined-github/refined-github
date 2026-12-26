@@ -10,13 +10,15 @@ const commentSelectors = [
 	'.react-issue-comment [data-testid="comment-header"][id^="issuecomment-"]',
 ];
 
-const isCommentGroupMinimized = (comment: HTMLElement): boolean =>
-	elementExists('.minimized-comment:not(.d-none)', comment)
-	|| Boolean(comment.closest('.react-issue-comment')?.querySelector('.octicon-unfold'))
-	|| Boolean(closestElementOptional([
-		'.js-resolvable-thread-contents.d-none', // Regular comments
-		'details.js-resolvable-timeline-thread-container:not([open])', // Review comments
-	], comment));
+const isCommentGroupMinimized = (comment: HTMLElement): boolean => {
+	const reactComment = closestElementOptional('.react-issue-comment', comment);
+	return elementExists('.minimized-comment:not(.d-none)', comment)
+		|| Boolean(reactComment && elementExists('.octicon-unfold', reactComment))
+		|| Boolean(closestElementOptional([
+			'.js-resolvable-thread-contents.d-none', // Regular comments
+			'details.js-resolvable-timeline-thread-container:not([open])', // Review comments
+		], comment));
+};
 
 function runShortcuts(event: KeyboardEvent): void {
 	if (!'jkx'.includes(event.key) || isEditable(event.target)) {
@@ -37,7 +39,7 @@ function runShortcuts(event: KeyboardEvent): void {
 		...commentSelectors, // Comments (to be `.filter()`ed)
 	])
 		.filter(element =>
-			!commentSelectors.some(selector => element.matches(selector))
+			commentSelectors.every(selector => !element.matches(selector))
 			|| !isCommentGroupMinimized(element)
 		);
 
