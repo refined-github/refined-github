@@ -5,8 +5,14 @@ import features from '../feature-manager.js';
 import {isEditable} from '../helpers/dom-utils.js';
 import {viewedToggleSelector} from './batch-mark-files-as-viewed.js';
 
+const commentSelectors = [
+	'.js-minimizable-comment-group',
+	'.react-issue-comment [data-testid="comment-header"][id^="issuecomment-"]',
+];
+
 const isCommentGroupMinimized = (comment: HTMLElement): boolean =>
 	elementExists('.minimized-comment:not(.d-none)', comment)
+	|| Boolean(comment.closest('.react-issue-comment')?.querySelector('.octicon-unfold'))
 	|| Boolean(closestElementOptional([
 		'.js-resolvable-thread-contents.d-none', // Regular comments
 		'details.js-resolvable-timeline-thread-container:not([open])', // Review comments
@@ -28,10 +34,10 @@ function runShortcuts(event: KeyboardEvent): void {
 
 	const items = $$([
 		'div[class*="targetable" i][id^="diff-"]', // Files in diffs
-		'.js-minimizable-comment-group', // Comments (to be `.filter()`ed)
+		...commentSelectors, // Comments (to be `.filter()`ed)
 	])
 		.filter(element =>
-			!element.classList.contains('js-minimizable-comment-group')
+			!commentSelectors.some(selector => element.matches(selector))
 			|| !isCommentGroupMinimized(element)
 		);
 
