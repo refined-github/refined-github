@@ -1,13 +1,37 @@
 /* eslint-disable unicorn/no-abusive-eslint-disable -- Uses globals */
 /* eslint-disable -- Uses globals */
-export async function blockAi({github, context, core}) {
-	const marker = 'All PRs must include screenshots';
+export const marker = 'All PRs must include screenshots';
+const templateMarker = '**Please follow the PR template.** ';
+const closingNotice = `**${marker} showing the changes or fixes.** This PR will be automatically closed if none are added.`;
 
+export function getViolation({user, title, body}) {
+	if (user?.login === 'fregante') {
+		return;
+	}
+
+	body = body?.trim() ?? '';
+
+	if (/## Test URLs\s+## Screenshots?$/i.test(body)) {
+		return 'template';
+	}
+
+	const isAi = title.startsWith('AI:')
+		|| /npx|build:bundle|build:typescript|Verification|Validation|Summary|Changes|Testing|—/.test(body);
+	const hasImage = /!\[|<img\b|<video\b|github\.com\/user-attachments\/assets\//i.test(body);
+
+	if (isAi && !hasImage) {
+		return 'screenshots';
+	}
+}
+
+export async function blockAi({github, context, core}) {
 	const pr = context.payload.pull_request;
 	const {owner, repo} = context.repo;
 
-	if (pr.user?.login === 'fregante') {
-		core.info(`PR #${pr.number} was opened by a maintainer; skipping.`);
+	const violation = getViolation(pr);
+
+	if (!violation) {
+		core.info(`PR #${pr.number} does not need a reminder.`);
 		return;
 	}
 
@@ -21,7 +45,7 @@ export async function blockAi({github, context, core}) {
 	const alreadyProcessed = comments.some(
 		comment =>
 			comment.user?.type === 'Bot'
-			&& comment.body?.includes(marker),
+			&& (comment.body?.includes(marker) || comment.body?.includes(templateMarker)),
 	);
 
 	if (alreadyProcessed) {
@@ -29,21 +53,30 @@ export async function blockAi({github, context, core}) {
 		return;
 	}
 
-	const hasImage = /!\[|<img\b|<video\b|github\.com\/user-attachments\/assets\//i.test(pr.body ?? '');
-	const isEmptyTemplate = /## Test URLs\s+## Screenshots?$/i.test(pr.body?.trim() ?? '');
-	const isAi = pr.title.startsWith('AI:')
-		|| /npx|build:bundle|build:typescript|Verification|Validation|Summary|Changes|Testing|—/.test(pr.body ?? '');
-
-	if (hasImage || (!isAi && !isEmptyTemplate)) {
-		core.info(`PR #${pr.number} does not need a screenshot reminder.`);
-		return;
-	}
+	const body = violation === 'template'
+		? [
+			`${templateMarker}The description of this PR is the unmodified template, with no test URLs or screenshots.`,
+			'',
+			closingNotice,
+			'',
+			'Next steps:',
+			'1. Read the template and the Contributing page linked in it.',
+			'2. Update the PR body with real URLs where you tested the change, and a screenshot/video/gif of it working.',
+			'3. If the PR gets closed, wait for a human to review it and reopen it.',
+		]
+		: [
+			closingNotice,
+			'',
+			'Next steps:',
+			'1. Update the PR body with a screenshot/video/gif of the working PR.',
+			'2. If the PR gets closed, wait for a human to review it and reopen it.',
+		];
 
 	await github.rest.issues.createComment({
 		owner,
 		repo,
 		issue_number: pr.number,
-		body: `**${marker} showing the changes or fixes.** This PR will be automatically closed if none are added.`,
+		body: body.join('\n'),
 	});
 }
 
