@@ -111,6 +111,30 @@ export default defineConfig([
 			splitting: false,
 			fileName: name + '.css',
 		},
-		plugins: [svelte(svelteConfig), keep(file => file.fileName.endsWith('.css'))],
+		plugins: [
+			svelte(svelteConfig),
+			{
+				name: 'standalone-content-module',
+				transform(code, id) {
+					// Each feature normally derives its ID from its own module URL.
+					if (path.basename(path.dirname(id)) === 'features' && code.includes('import.meta.url')) {
+						return code.replaceAll('import.meta.url', JSON.stringify(path.parse(id).name));
+					}
+				},
+				generateBundle(_, bundle) {
+					if (name !== 'refined-github') {
+						return;
+					}
+
+					// Relative imports can lose the dynamic extension URL in Chromium.
+					const module = bundle['refined-github-bundled.js'];
+					if (!module || module.imports.length > 0 || module.dynamicImports.length > 0) {
+						this.error('Expected a standalone Refined GitHub module for Chrome');
+					}
+				},
+			},
+			keep(file => file.fileName.endsWith('.css') || file.fileName === 'refined-github-bundled.js'),
+		],
+		outputOptions: {entryFileNames: '[name]-bundled.js'},
 	})),
 ]);
