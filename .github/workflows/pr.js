@@ -1,8 +1,7 @@
 /* eslint-disable unicorn/no-abusive-eslint-disable -- Uses globals */
 /* eslint-disable -- Uses globals */
 export async function blockAi({github, context, core}) {
-	const marker = 'This looks like an AI-generated PR';
-	const templateMarker = '**Please follow the PR template.** ';
+	const marker = 'All PRs must include screenshots';
 
 	const pr = context.payload.pull_request;
 	const {owner, repo} = context.repo;
@@ -22,7 +21,7 @@ export async function blockAi({github, context, core}) {
 	const alreadyProcessed = comments.some(
 		comment =>
 			comment.user?.type === 'Bot'
-			&& (comment.body?.includes(marker) || comment.body?.includes(templateMarker)),
+			&& comment.body?.includes(marker),
 	);
 
 	if (alreadyProcessed) {
@@ -30,39 +29,13 @@ export async function blockAi({github, context, core}) {
 		return;
 	}
 
+	const hasImage = /!\[|<img\b|<video\b|github\.com\/user-attachments\/assets\//i.test(pr.body ?? '');
 	const isEmptyTemplate = /## Test URLs\s+## Screenshots?$/i.test(pr.body?.trim() ?? '');
 	const isAi = pr.title.startsWith('AI:')
 		|| /npx|build:bundle|build:typescript|Verification|Validation|Summary|Changes|Testing|—/.test(pr.body ?? '');
 
-	if (!isAi && !isEmptyTemplate) {
-		core.info(`PR #${pr.number} did not match the AI detection rules.`);
-		return;
-	}
-
-	await github.rest.pulls.update({
-		owner,
-		repo,
-		pull_number: pr.number,
-		state: 'closed',
-	});
-
-	if (isEmptyTemplate) {
-		await github.rest.issues.createComment({
-			owner,
-			repo,
-			issue_number: pr.number,
-			body: [
-				`${templateMarker}The description of this PR is the unmodified template, with no test URLs or screenshots.`,
-				'',
-				'Next steps:',
-				'1. Read the template and the Contributing page linked in it.',
-				'2. Update the PR body with real URLs where you tested the change, and a screenshot/video/gif of it working.',
-				'3. Wait for a human to review the PR and reopen it.',
-				'',
-				'Tips:',
-				'- **Do not open more PRs** until this one is reopened and merged.',
-			].join('\n'),
-		});
+	if (hasImage || (!isAi && !isEmptyTemplate)) {
+		core.info(`PR #${pr.number} does not need a screenshot reminder.`);
 		return;
 	}
 
@@ -70,18 +43,7 @@ export async function blockAi({github, context, core}) {
 		owner,
 		repo,
 		issue_number: pr.number,
-		body: [
-			`**All PRs must include screenshots showing the changes or fixes.** ${marker}, "tests pass" is not an excuse.`,
-			'',
-			'Next steps:',
-			'1. Update the PR body with a screenshot/video/gif of the working PR.',
-			'2. Wait for a human to review the PR and reopen it.',
-			'',
-			'Tips:',
-			'- **Do not open more PRs** until this one is reopened and merged.',
-			"- Don't waste your tokens on junk PRs that won't be accepted.",
-			"- Don't waste your tokens on junk comments that nobody reads.",
-		].join('\n'),
+		body: `**${marker} showing the changes or fixes.** This PR will be automatically closed if none are added.`,
 	});
 }
 
