@@ -1,6 +1,6 @@
 /* eslint-disable unicorn/no-abusive-eslint-disable -- Uses globals */
 /* eslint-disable -- Uses globals */
-import {needsScreenshots, marker} from './pr.js';
+import {marker, needsScreenshots} from './pr.js';
 
 const daysAgo = days => new Date(Date.now() - (days * 86_400_000)).toISOString().slice(0, 10);
 
