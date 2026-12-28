@@ -5,16 +5,12 @@ import features from '../feature-manager.js';
 import isConversationLocked from '../github-helpers/is-conversation-locked.js';
 import observe from '../helpers/selector-observer.js';
 import singleton from '../helpers/singleton.js';
-import {featureClass as jumpToCloseEventClass} from './jump-to-conversation-close-event.js';
 import LockedIndicator from './locked-issue.svelte';
 
 function addLock(stateLabel: HTMLElement): () => void {
-	const isWrapped = stateLabel.parentElement!.classList.contains(jumpToCloseEventClass);
-	const container = isWrapped ? stateLabel.parentElement! : stateLabel;
-
-	container.parentElement!.style.height = 'auto';
-	container.parentElement!.classList.add('d-flex', 'gap-2');
-	const app = mount(LockedIndicator, {target: container.parentElement!});
+	stateLabel.parentElement!.style.height = 'auto';
+	stateLabel.parentElement!.classList.add('d-flex', 'gap-2');
+	const app = mount(LockedIndicator, {target: stateLabel.parentElement!});
 	return () => {
 		void unmount(app);
 	};
