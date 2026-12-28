@@ -25,6 +25,8 @@ html:not([rgh-OFF-repo-header-info]) {
 		/* Restore styles when "Command Palette" Feature Preview is disabled */
 		.status-checks-dropdown {
 			font-size: 13px;
+			/* Stay above GitHub's sticky PR subheader (.sticky-header-wrapper.is-stuck: 110) #10477 */
+			z-index: 112;
 
 			.branch-action-item {
 				padding: var(--base-size-16);
