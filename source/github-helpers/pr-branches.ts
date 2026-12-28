@@ -75,7 +75,7 @@ export function getBranches(): {base: PrReference; head: PrReference} {
 				$$optional([
 					'[class*="summaryContainer"] a[data-component="BranchName"]',
 					'[class*="PullRequestHeaderSummary"] a[class^="PullRequestBranchName"]', // TODO [2027-03-01]: Drop
-				])?.[1]
+				])[1]
 					// TODO [2027-01-01]: Drop after legacy PR files view is removed
 					?? $('.head-ref'),
 			);

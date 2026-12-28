@@ -47,6 +47,7 @@ export default defineConfig([
 		files: [tsFilesGlob, jsFilesGlob, '**/*.svelte'],
 		rules: {
 			...restrictedSyntax,
+			...selectDom.configs.recommended.rules,
 			'select-dom/prefer': ['error', {
 				allowReadabilityExceptions: true,
 			}],

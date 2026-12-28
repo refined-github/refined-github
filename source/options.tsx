@@ -9,7 +9,7 @@ import 'webext-bugs/target-blank';
 
 import elementReady from 'element-ready';
 import {enableTabToIndent} from 'indent-textarea';
-import {$, $$, $optional} from 'select-dom';
+import {$, $$, elementExists} from 'select-dom';
 import {assertDefined} from 'ts-extras';
 
 import clearCacheHandler from './helpers/clear-cache-handler.js';
@@ -43,7 +43,7 @@ function updateListDom(): void {
 // The list is rendered and sorted after the page loads, so the browser can't deep-link to a feature on its own
 function openLinkedFeature(): void {
 	const id = decodeURIComponent(location.hash.slice(1));
-	if (!id || !$optional('.feature-item#' + CSS.escape(id))) {
+	if (!id || !elementExists('.feature-item#' + CSS.escape(id))) {
 		return;
 	}
 
