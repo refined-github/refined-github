@@ -13,7 +13,7 @@
 		}
 
 		if (details.open) {
-			querySelector('input:read-write, textarea:read-write', details)?.focus({
+			querySelector(['input:read-write', 'textarea:read-write'], details)?.focus({
 				preventScroll: true,
 			});
 		}
