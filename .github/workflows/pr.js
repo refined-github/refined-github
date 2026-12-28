@@ -2,7 +2,8 @@
 /* eslint-disable -- Uses globals */
 export const marker = 'All PRs must include screenshots';
 const templateMarker = '**Please follow the PR template.** ';
-const closingNotice = `**${marker} showing the changes or fixes.** This PR will be automatically closed if none are added.`;
+const closingNotice =
+	`**${marker} showing the changes or fixes.** This PR will be automatically closed if none are added.`;
 
 export function getViolation({user, title, body}) {
 	if (user?.login === 'fregante') {
