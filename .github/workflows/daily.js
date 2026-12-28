@@ -1,6 +1,6 @@
 /* eslint-disable unicorn/no-abusive-eslint-disable -- Uses globals */
 /* eslint-disable -- Uses globals */
-import {getViolation, marker} from './pr.js';
+import {needsScreenshots, marker} from './pr.js';
 
 const daysAgo = days => new Date(Date.now() - (days * 86_400_000)).toISOString().slice(0, 10);
 
@@ -13,7 +13,7 @@ export async function closeWithoutScreenshots({github, context, core}) {
 	});
 
 	for (const pr of data.items) {
-		if (pr.author_association === 'COLLABORATOR' || !getViolation(pr)) {
+		if (pr.author_association === 'COLLABORATOR' || !needsScreenshots(pr)) {
 			continue;
 		}
 
@@ -52,7 +52,7 @@ export async function lockAiSpam({github, context, core}) {
 			return;
 		}
 
-		if (!getViolation(issue)) {
+		if (!needsScreenshots(issue)) {
 			core.info('- skipped, no longer matches');
 			return;
 		}
