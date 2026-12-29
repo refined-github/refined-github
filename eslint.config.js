@@ -115,6 +115,14 @@ export default defineConfig([
 		},
 	},
 	{
+		files: [tsFilesGlob],
+		languageOptions: {
+			parserOptions: {
+				projectService: {EXPERIMENTAL_backend: 'tsgo'},
+			},
+		},
+	},
+	{
 		files: ['**/*.svelte', '**/*.svelte.ts'],
 		extends: [sveltePlugin.configs['flat/recommended']],
 		languageOptions: {
