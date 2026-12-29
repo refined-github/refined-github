@@ -94,6 +94,11 @@ async function init(): Promise<void> {
 	const allTags = $$(tagsSelector, pages).map(tag => parseTags(tag));
 
 	for (const [index, container] of allTags.entries()) {
+		// The next page is only used to find previous tags; adding tooltips to its detached elements throws
+		if (!container.element.isConnected) {
+			continue;
+		}
+
 		const previousTag = getPreviousTag(index, allTags);
 		if (!previousTag) {
 			continue;
