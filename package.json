@@ -8,7 +8,7 @@
 	"scripts": {
 		"vitest": "vitest --run",
 		"build": "run-p build:* --continue-on-error",
-		"build:svelte": "svelte-check --tsgo",
+		"build:svelte": "svelte-check --tsgo --diagnostic-sources svelte,css",
 		"build:typescript": "tsc --noEmit --runExternalCode",
 		"build:bundle": "tsdown && node build/verify-bundle.ts",
 		"fix": "run-p format \"lint -- --fix\" \"vitest -- --update\" --continue-on-error",
@@ -21,7 +21,7 @@
 		"start": "npm run watch",
 		"test": "run-p vitest lint:* build:* --continue-on-error",
 		"watch": "run-p watch:* --continue-on-error",
-		"watch:svelte": "svelte-check --tsgo --watch --preserveWatchOutput",
+		"watch:svelte": "svelte-check --tsgo --diagnostic-sources svelte,css --watch --preserveWatchOutput",
 		"watch:typescript": "tsc --noEmit --runExternalCode --watch --preserveWatchOutput",
 		"watch:bundle": "tsdown --watch"
 	},
