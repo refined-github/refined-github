@@ -14,7 +14,7 @@ function getPrUrl(extension: 'patch' | 'diff'): string {
 
 function getCommitUrl(extension: 'patch' | 'diff'): string {
 	// The replacement avoids a redirection isPRCommit
-	const pathname = getCleanPathname().replace(/\/pull\/\d+\/commits/, '/commit');
+	const pathname = getCleanPathname().replace(/\/pull\/\d+\/(?:commits|changes)/, '/commit');
 	return `/${pathname}.${extension}`;
 }
 
@@ -68,6 +68,7 @@ async function init(signal: AbortSignal): Promise<void> {
 		[
 			'.commit-meta > :is(span, div):last-child', // `isPRCommit` + old `isSingleCommit`
 			'[class*="commit-header-actions"] + div pre',
+			'[class*="CommitAttributionContainer"] + div.text-mono', // PR commit
 		],
 		addPatchDiffLinks,
 		{signal},
@@ -75,7 +76,7 @@ async function init(signal: AbortSignal): Promise<void> {
 
 	observe(
 		[
-			'.react-overview-code-button-action-list > ul',
+			'[role="tabpanel"][id$="-panel-local"] > ul', // PR "Code" menu
 			'#local-panel > ul', // TODO [2027-01-01]: Drop after legacy PR files view is removed
 		],
 		addPrPatchDiffLinks,
