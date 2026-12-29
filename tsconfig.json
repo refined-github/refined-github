@@ -15,6 +15,7 @@
 			"vite/client"
 		]
 	},
+	"contentMappers": [{"package": "@sveltejs/ts-content-mapper"}],
 	"include": [
 		"source",
 		"test",

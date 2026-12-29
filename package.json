@@ -8,8 +8,8 @@
 	"scripts": {
 		"vitest": "vitest --run",
 		"build": "run-p build:* --continue-on-error",
-		"build:svelte": "svelte-check",
-		"build:typescript": "tsc --noEmit",
+		"build:svelte": "svelte-check --tsgo",
+		"build:typescript": "tsc --noEmit --runExternalCode",
 		"build:bundle": "tsdown && node build/verify-bundle.ts",
 		"fix": "run-p format \"lint -- --fix\" \"vitest -- --update\" --continue-on-error",
 		"format": "dprint fmt",
@@ -21,8 +21,8 @@
 		"start": "npm run watch",
 		"test": "run-p vitest lint:* build:* --continue-on-error",
 		"watch": "run-p watch:* --continue-on-error",
-		"watch:svelte": "svelte-check --watch --preserveWatchOutput",
-		"watch:typescript": "tsc --noEmit --watch --preserveWatchOutput",
+		"watch:svelte": "svelte-check --tsgo --watch --preserveWatchOutput",
+		"watch:typescript": "tsc --noEmit --runExternalCode --watch --preserveWatchOutput",
 		"watch:bundle": "tsdown --watch"
 	},
 	"dependencies": {
@@ -78,6 +78,7 @@
 		"@dprint/typescript": "^0.104.2",
 		"@eslint/css": "^2.0.1",
 		"@sindresorhus/tsconfig": "^9.0.0",
+		"@sveltejs/ts-content-mapper": "^0.2.2",
 		"@tsdown/css": "^0.23.13",
 		"@types/chrome": "^0.3.10",
 		"@types/node": "^26.6.12",
