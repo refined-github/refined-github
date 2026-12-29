@@ -118,6 +118,7 @@ export default defineConfig([
 		files: [tsFilesGlob],
 		languageOptions: {
 			parserOptions: {
+				// eslint-disable-next-line camelcase -- Upstream name
 				projectService: {EXPERIMENTAL_backend: 'tsgo'},
 			},
 		},
