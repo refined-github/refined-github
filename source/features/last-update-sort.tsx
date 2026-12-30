@@ -12,6 +12,11 @@ export function saveOriginalHref(link: HTMLAnchorElement): void {
 	link.dataset.originalHref ??= link.href;
 }
 
+// Makes the browser follow the `href` instead of GitHub's router
+function bypassRouter(event: Event): void {
+	event.stopPropagation();
+}
+
 async function updateLink(link: HTMLAnchorElement): Promise<void> {
 	if (link.host !== location.host) {
 		return;
@@ -40,6 +45,11 @@ async function updateLink(link: HTMLAnchorElement): Promise<void> {
 		// Preserve relative attributes as such #5435
 		const isRelativeAttribute = link.getAttribute('href')!.startsWith('/');
 		link.href = isRelativeAttribute ? newUrl.replace(location.origin, '') : newUrl;
+
+		// The sidebar's router ignores the altered `href` #9927
+		if (link.dataset.component === 'NavList.Item') {
+			link.addEventListener('click', bypassRouter);
+		}
 	}
 
 	// Also sort projects #4957
@@ -77,5 +87,6 @@ Live links, these should be altered to include the `sort:updated-desc` query par
 
 - https://github.com/refined-github/refined-github/pulls
 - https://github.com/refined-github/refined-github/labels/bug
+- Sidebar links: https://github.com/refined-github/refined-github/issues
 
 */
