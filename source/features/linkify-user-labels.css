@@ -1,6 +1,23 @@
-.rgh-linkify-user-labels:hover {
-	/* Override label color on issue pages */
-	span {
-		color: inherit !important;
+/*
+Stretch the link over the label. It's an overlay because React owns the label's nodes.
+React might rewrite the label's classes, so the link must only be active while our class is still there.
+*/
+.rgh-linkify-user-labels {
+	display: none;
+}
+
+.rgh-linkify-user-labels-container {
+	position: relative;
+
+	> .rgh-linkify-user-labels {
+		display: block;
+		position: absolute;
+		inset: 0;
+	}
+
+	/* Same hover style as `Link--onHover`. The link covers the whole label */
+	&:hover {
+		color: var(--fgColor-accent, fuchsia) !important;
+		text-decoration: underline;
 	}
 }

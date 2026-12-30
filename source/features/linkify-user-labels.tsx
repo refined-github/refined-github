@@ -8,7 +8,6 @@ import features from '../feature-manager.js';
 import getCommentAuthor from '../github-helpers/get-comment-author.js';
 import {buildRepoUrl} from '../github-helpers/index.js';
 import {is} from '../helpers/css-selectors.js';
-import {wrap} from '../helpers/dom-utils.js';
 import observe from '../helpers/selector-observer.js';
 
 function getAuthor(label: HTMLElement): string {
@@ -34,13 +33,15 @@ function linkify(label: HTMLElement): void {
 		throw new Error('Already linkified, feature needs to be updated');
 	}
 
-	// React might create a new label without removing the old one
-	// https://github.com/refined-github/refined-github/issues/8478
-	$optional('.rgh-linkify-user-labels', label.parentElement!)?.remove();
-
 	const url = new URL(buildRepoUrl('commits'));
-	url.searchParams.set('author', getAuthor(label));
-	wrap(label, <a className="Link--onHover no-underline color-fg-inherit rgh-linkify-user-labels" href={url.href} />);
+	const username = getAuthor(label);
+	url.searchParams.set('author', username);
+
+	// Don't move React's nodes: it wouldn't be able to update or remove them
+	label.classList.add('rgh-linkify-user-labels-container'); // Keeps the overlay off unrelated elements
+	// Already there if `observe` runs again after React rewrote the label's classes
+	$optional(':scope > .rgh-linkify-user-labels', label)?.remove();
+	label.append(<a className="rgh-linkify-user-labels" href={url.href} aria-label={'Commits by ' + username} />);
 }
 
 const ariaLabelSelector = is(
