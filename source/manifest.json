@@ -43,10 +43,10 @@
 	},
 	"options_page": "assets/options.html",
 	"background": {
-		"service_worker": "assets/background-loader.js",
+		"service_worker": "assets/background.js",
 		"type": "module",
 		"scripts": [
-			"assets/background-loader.js"
+			"assets/background.js"
 		]
 	},
 	"content_scripts": [
