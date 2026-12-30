@@ -8,6 +8,13 @@
 		messageRuntime({ping: true}).catch(() => undefined),
 		delay(500),
 	]);
+
+	async function getError(): Promise<string | undefined> {
+		const {backgroundError} = await chrome.storage.session.get<
+			{backgroundError?: string}
+		>('backgroundError');
+		return backgroundError;
+	}
 </script>
 
 {#await ping then response}
@@ -17,6 +24,9 @@
 			features. Please <a
 				href="https://github.com/refined-github/refined-github/issues/new?template=1_bug_report.yml"
 			>report it</a>.
+			{#await getError() then error}
+				{#if error}<br><code>{error}</code>{/if}
+			{/await}
 		</p>
 	{/if}
 {/await}
