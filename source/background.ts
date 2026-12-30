@@ -126,8 +126,6 @@ chrome.runtime.onInstalled.addListener(async () => {
 	await showWelcomePage();
 });
 
-throw new Error('bad soup');
-
 // Keep last: the background page loaded successfully
 globalThis.removeEventListener('error', saveError);
 void chrome.storage.session.remove('backgroundError');
