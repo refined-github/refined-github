@@ -58,6 +58,11 @@ const cssDocumentation = {
 					let hasDescription = false;
 					for (const comment of leadingComments) {
 						const commentValue = comment.value.trim().toLowerCase();
+						// ESLint configuration comments don't describe the rule
+						if (commentValue.startsWith('eslint')) {
+							continue;
+						}
+
 						hasInfo ||= commentValue.startsWith('info:');
 						hasTest ||= commentValue.startsWith('test:');
 						hasDescription ||= commentValue.length > 0 && !isNonDescriptionMetadataLine(commentValue);

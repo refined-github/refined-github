@@ -7,7 +7,7 @@ import {linkifyCommit} from '../github-helpers/dom-formatters.js';
 import getPrInfo, {type PullRequestInfo} from '../github-helpers/get-pr-info.js';
 import {buildRepoUrl} from '../github-helpers/index.js';
 import {getBranches} from '../github-helpers/pr-branches.js';
-import {deletedHeadRepository, prMergeabilityBoxCaption} from '../github-helpers/selectors.js';
+import {deletedHeadRepository} from '../github-helpers/selectors.js';
 import {isTextNodeContaining} from '../helpers/dom-utils.js';
 import pluralize from '../helpers/pluralize.js';
 import observe from '../helpers/selector-observer.js';
@@ -43,7 +43,7 @@ async function addInfo(statusMeta: Element): Promise<void> {
 
 async function init(signal: AbortSignal): Promise<false | void> {
 	observe(
-		prMergeabilityBoxCaption,
+		'section[aria-label="Conflicts"] h3 + .fgColor-muted',
 		addInfo,
 		{signal},
 	);

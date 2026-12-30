@@ -30,14 +30,7 @@ jobs:
           cache: npm
       - run: sudo apt-get install ripgrep
       - run: npm ci
-      - run: npm run vitest -- --exclude 'build/features*' --exclude '**/selectors*'
-
-      # TODO: Restore
-      # For some reason it fails on CI, but not locally
-      # Mentioned in https://github.com/refined-github/refined-github/issues/7747
-      # - run: npm run vitest -- selectors
-      #   if: false
-      #   continue-on-error: true
+      - run: npm run vitest -- --exclude 'build/features*'
 
   Verify:
     runs-on: ubuntu-latest

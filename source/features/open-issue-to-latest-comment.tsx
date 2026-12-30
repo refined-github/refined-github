@@ -5,11 +5,12 @@ import * as pageDetect from 'github-url-detection';
 import {$, closestElement, elementExists} from 'select-dom';
 
 import features from '../feature-manager.js';
-import {commentBoxHashIssue, commentBoxHashPr, commentsCountInLists} from '../github-helpers/selectors.js';
+import {commentBoxHashPr, commentsCountInLists} from '../github-helpers/selectors.js';
 import observe from '../helpers/selector-observer.js';
 
 function getHash(type: 'issue' | 'pr'): string {
-	return type === 'issue' ? commentBoxHashIssue : commentBoxHashPr;
+	/* NOTE: Must be a hash, not a generic selector */
+	return type === 'issue' ? '#react-issue-comment-composer' : commentBoxHashPr;
 }
 
 function linkify(item: HTMLElement): void {

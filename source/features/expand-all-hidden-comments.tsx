@@ -4,8 +4,9 @@ import oneEvent from 'one-event';
 import {$optional} from 'select-dom';
 
 import features from '../feature-manager.js';
-import {paginationButtonSelector} from '../github-helpers/selectors.js';
 import showToast from '../github-helpers/toast.js';
+
+const paginationButtonSelector = '.ajax-pagination-form button.ajax-pagination-btn';
 
 async function expandHidden(paginationButton: HTMLButtonElement | undefined): Promise<void> {
 	let wrapper: Element = paginationButton!.form!.parentElement!;

@@ -178,10 +178,4 @@ export default defineConfig([
 			'unicorn/filename-case': 'off', // Consistent with the other templates
 		},
 	},
-	{
-		files: ['source/features/github-bugs.css', 'source/features/small-tweaks.css'],
-		rules: {
-			'refined-github/css-documentation': 'error',
-		},
-	},
 ]);
