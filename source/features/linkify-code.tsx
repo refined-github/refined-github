@@ -1,3 +1,4 @@
+import delegate, {type DelegateEvent} from 'delegate-it';
 import * as pageDetect from 'github-url-detection';
 import {$, $$optional} from 'select-dom';
 
@@ -28,8 +29,41 @@ function linkifyContent(wrapper: HTMLElement): void {
 	}
 }
 
+// The new file viewer covers the code with a textarea, so the links can only be found by position #6336
+function getLinkAt({clientX: x, clientY: y}: MouseEvent): HTMLAnchorElement | undefined {
+	return $$optional<HTMLAnchorElement>('.react-code-lines a.' + linkifiedUrlClass)
+		.find(link =>
+			[...link.getClientRects()].some(({left, right, top, bottom}) => x >= left && x <= right && y >= top && y <= bottom)
+		);
+}
+
+function openCoveredLink(event: DelegateEvent<MouseEvent, HTMLTextAreaElement>): void {
+	const {selectionStart, selectionEnd} = event.delegateTarget;
+	// Ignore right clicks and text selections
+	const link = event.button < 2 && selectionStart === selectionEnd && getLinkAt(event);
+	if (!link) {
+		return;
+	}
+
+	if (event.button === 1 || event.metaKey || event.ctrlKey || event.shiftKey) {
+		window.open(link.href, '_blank', 'noopener');
+	} else {
+		// eslint-disable-next-line byo/prefer-visit-ajaxed-page -- Arbitrary URL, not necessarily a GitHub page
+		location.assign(link.href);
+	}
+}
+
+function setCursor(event: DelegateEvent<MouseEvent, HTMLTextAreaElement>): void {
+	event.delegateTarget.style.cursor = getLinkAt(event) ? 'pointer' : '';
+}
+
 function init(signal: AbortSignal): void {
 	observe(codeElementsSelector, linkifyContent, {signal});
+
+	const textarea = '#read-only-cursor-text-area';
+	delegate(textarea, 'click', openCoveredLink, {signal});
+	delegate(textarea, 'auxclick', openCoveredLink, {signal});
+	delegate(textarea, 'mousemove', setCursor, {signal});
 }
 
 void features.add(import.meta.url, {
