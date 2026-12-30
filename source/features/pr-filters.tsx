@@ -109,8 +109,8 @@ function cloneItem(template: HTMLElement, title: string, {href, isSelected}: Fil
 			className={cx(template.className, 'd-block p-0 border-0 text-left')}
 			data-component="ActionList.Item"
 			style={{width: 'stretch'}}
-			onClick={(event: React.MouseEvent) => {
-				visitPage(href, event);
+			onClick={() => {
+				visitPage(href);
 			}}
 		>
 			{content}
