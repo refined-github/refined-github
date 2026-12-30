@@ -42,7 +42,7 @@
 
 	{#if info.ciCommit}
 		<span
-			class="rgh-ci-link d-flex flex-items-center flex-justify-center p-1 tmp-p-1 Button Button--invisible"
+			class="rgh-ci-link d-flex flex-items-center flex-justify-center Button Button--invisible"
 			title="CI status of latest commit"
 		>
 			<batch-deferred-content
