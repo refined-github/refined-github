@@ -29,6 +29,7 @@ function runShortcuts(event: KeyboardEvent): void {
 	const items = $$([
 		'div[class*="targetable" i][id^="diff-"]', // Files in diffs
 		'.js-minimizable-comment-group', // Comments (to be `.filter()`ed)
+		'.react-issue-comment [data-testid="comment-header"][id]', // Issue comments
 	])
 		.filter(element =>
 			!element.classList.contains('js-minimizable-comment-group')
@@ -74,5 +75,6 @@ Test URLs:
 
 https://github.com/refined-github/refined-github/pull/4030#discussion_r584184640
 https://github.com/refined-github/refined-github/pull/8517/changes
+https://github.com/refined-github/refined-github/issues/7856
 
 */
