@@ -2,3 +2,7 @@
 .rgh-preview-hidden-comments h3 {
 	max-width: 100%;
 }
+
+[data-testid='comment-header']:has(.octicon-fold) .rgh-hidden-comment-preview {
+	display: none;
+}
