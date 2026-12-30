@@ -6,6 +6,7 @@ import memoize from 'memoize';
 import {messageRuntime} from 'webext-msg';
 
 import features from '../feature-manager.js';
+import {standaloneGistLinkInMarkdown} from '../github-helpers/selectors.js';
 import observe from '../helpers/selector-observer.js';
 
 type GistData = {
@@ -66,16 +67,7 @@ function embedStandaloneGist(link: HTMLAnchorElement): void {
 }
 
 function init(signal: AbortSignal): void {
-	observe(
-		`
-			:is(.js-comment-body, .react-issue-comment, .react-issue-body) p a:only-child:is(
-				[href^="https://gist.github.com/"],
-				[href^="${location.origin}/gist/"]
-			)
-	`,
-		embedStandaloneGist,
-		{signal},
-	);
+	observe(standaloneGistLinkInMarkdown, embedStandaloneGist, {signal});
 }
 
 void features.add(import.meta.url, {

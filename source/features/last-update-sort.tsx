@@ -4,6 +4,7 @@ import oneEvent from 'one-event';
 import features from '../feature-manager.js';
 import {visitPage} from '../github-helpers/index.js';
 import SearchQuery from '../github-helpers/search-query.js';
+import {linksToConversationLists} from '../github-helpers/selectors.js';
 import observe from '../helpers/selector-observer.js';
 import {newIssueModalDeadLinks} from './new-tab-links.js';
 
@@ -69,27 +70,8 @@ async function updateLink(link: HTMLAnchorElement): Promise<void> {
 
 function init(signal: AbortSignal): void {
 	// Get links that don't already have a specific sorting or pagination applied
-	// Excludes /pulls/* and /issues/* global pages since they're already sorted by update time #9604
 	observe(
-		`
-			a:is(
-				[href*="/issues"],
-				[href*="/pulls"],
-				[href*="/projects"],
-				[href*="/labels/"]
-			):not(
-				[href^="/pulls"],
-				[href^="/issues"],
-
-				[href*="/issues/labels"],
-				[href*="/issues/views"],
-				[href*="sort%3A"],
-				[href*="page="],
-				.issues-reset-query,
-				.pagination *,
-				.table-list-header-toggle *
-			)
-		`,
+		linksToConversationLists,
 		updateLink,
 		{signal},
 	);

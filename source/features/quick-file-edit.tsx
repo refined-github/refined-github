@@ -8,7 +8,7 @@ import {$, closestElement} from 'select-dom';
 import features from '../feature-manager.js';
 import GitHubFileUrl from '../github-helpers/github-file-url.js';
 import {isArchivedRepoAsync, isPermalink} from '../github-helpers/index.js';
-import {is} from '../helpers/css-selectors.js';
+import {directoryListingFileIcon} from '../github-helpers/selectors.js';
 import {wrap} from '../helpers/dom-utils.js';
 import observe from '../helpers/selector-observer.js';
 
@@ -43,17 +43,7 @@ function linkifySidebarIcon(fileIcon: Element): void {
 }
 
 async function init(signal: AbortSignal): Promise<void | false> {
-	observe(
-		'.react-directory-filename-column > ' + is(
-			'svg',
-			'img', // Some icon extensions use `img` tags
-		) + is(
-			'.color-fg-muted', // Selects only files
-			'.octicon-file-symlink-file',
-		),
-		linkifyIcon,
-		{signal},
-	);
+	observe(directoryListingFileIcon, linkifyIcon, {signal});
 	observe(sidebarFileIcon, linkifySidebarIcon, {signal});
 }
 
