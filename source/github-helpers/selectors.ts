@@ -1,3 +1,4 @@
+/* eslint refined-github/selector-documentation: error */
 import {css} from 'code-tag';
 
 import {is, not} from '../helpers/css-selectors.js';
