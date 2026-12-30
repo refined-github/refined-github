@@ -1,4 +1,5 @@
 import elementReady from 'element-ready';
+import {isAlteredClick} from 'filter-altered-clicks';
 import * as pageDetect from 'github-url-detection';
 import memoize from 'memoize';
 import {$, $optional, closestElementOptional, elementExists} from 'select-dom';
@@ -226,11 +227,25 @@ export function assertUsername(username: string | undefined): asserts username i
 	}
 }
 
-/** Use instead of location.assign() */
-export function visitAjaxedPage(url: string): void {
+/** Use instead of location.assign(). Pass the click event to respect modifier keys and middle clicks */
+export function visitPage(url: string, event?: MouseEvent): void {
+	event?.preventDefault();
+	const {href, origin} = new URL(url, location.href);
+	if (event && isAlteredClick(event)) {
+		window.open(href, '_blank');
+		return;
+	}
+
+	// The Ajax frame only works within the current repository
+	const repo = getRepo(href);
+	if (!repo || origin !== location.origin || repo.nameWithOwner !== getRepo()?.nameWithOwner) {
+		location.assign(href); // eslint-disable-line byo/prefer-visit-page -- This is the helper
+		return;
+	}
+
 	const anchor = document.createElement('a');
 	anchor.setAttribute('data-turbo-frame', 'repo-content-turbo-frame');
-	anchor.href = url;
+	anchor.href = href;
 	document.body.append(anchor);
 	anchor.click();
 	anchor.remove();

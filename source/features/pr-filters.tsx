@@ -7,7 +7,7 @@ import {CachedFunction} from 'webext-storage-cache';
 
 import features from '../feature-manager.js';
 import api from '../github-helpers/api.js';
-import {cacheByRepo, visitAjaxedPage} from '../github-helpers/index.js';
+import {cacheByRepo, visitPage} from '../github-helpers/index.js';
 import SearchQuery from '../github-helpers/search-query.js';
 import observe from '../helpers/selector-observer.js';
 import HasChecks from './pr-filters.gql';
@@ -109,8 +109,8 @@ function cloneItem(template: HTMLElement, title: string, {href, isSelected}: Fil
 			className={cx(template.className, 'd-block p-0 border-0 text-left')}
 			data-component="ActionList.Item"
 			style={{width: 'stretch'}}
-			onClick={() => {
-				visitAjaxedPage(href);
+			onClick={(event: React.MouseEvent) => {
+				visitPage(href, event as unknown as MouseEvent); // `dom-chef` passes native events
 			}}
 		>
 			{content}

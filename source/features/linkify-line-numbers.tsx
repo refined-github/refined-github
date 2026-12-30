@@ -1,14 +1,13 @@
 import './linkify-line-numbers.css';
 
-import delegate, {type DelegateEvent} from 'delegate-it';
-import {isAlteredClick} from 'filter-altered-clicks';
+import type {DelegateEvent} from 'delegate-it';
 import * as pageDetect from 'github-url-detection';
 import {closestElement} from 'select-dom';
 
 import features from '../feature-manager.js';
-import {visitAjaxedPage} from '../github-helpers/index.js';
+import {visitPage} from '../github-helpers/index.js';
 import {not} from '../helpers/css-selectors.js';
-import onAlteredClick from '../helpers/on-altered-click.js';
+import {onAnyClick} from '../helpers/on-altered-click.js';
 
 function getLinkToLine(lineNumberCell: HTMLElement): string {
 	const {lineNumber} = lineNumberCell.dataset;
@@ -25,21 +24,14 @@ function getLinkToLine(lineNumberCell: HTMLElement): string {
 }
 
 function openLinkToLine(event: DelegateEvent<PointerEvent, HTMLElement>): void {
-	if (!isAlteredClick(event)) {
-		visitAjaxedPage(getLinkToLine(event.delegateTarget));
-	}
-}
-
-function openLinkToLineInNewTab(event: DelegateEvent<PointerEvent, HTMLElement>): void {
-	window.open(getLinkToLine(event.delegateTarget), '_blank');
+	visitPage(getLinkToLine(event.delegateTarget), event);
 }
 
 // eslint-disable-next-line refined-github/no-template-concatenation -- Template literal type
 const lineNumberCellSelector = `td.blob-num${not('.blob-num-hunk', '.empty-cell')}` as const;
 
 function init(signal: AbortSignal): void {
-	delegate(lineNumberCellSelector, 'click', openLinkToLine, {signal});
-	onAlteredClick(lineNumberCellSelector, openLinkToLineInNewTab, {signal});
+	onAnyClick(lineNumberCellSelector, openLinkToLine, {signal});
 }
 
 void features.addCssFeature(import.meta.url);
