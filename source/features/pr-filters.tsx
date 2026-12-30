@@ -110,7 +110,7 @@ function cloneItem(template: HTMLElement, title: string, {href, isSelected}: Fil
 			data-component="ActionList.Item"
 			style={{width: 'stretch'}}
 			onClick={(event: React.MouseEvent) => {
-				visitPage(href, event as unknown as MouseEvent); // `dom-chef` passes native events
+				visitPage(href, event);
 			}}
 		>
 			{content}

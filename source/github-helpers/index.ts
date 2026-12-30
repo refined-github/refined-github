@@ -228,10 +228,10 @@ export function assertUsername(username: string | undefined): asserts username i
 }
 
 /** Use instead of location.assign(). Pass the click event to respect modifier keys and middle clicks */
-export function visitPage(url: string, event?: MouseEvent): void {
+export function visitPage(url: string, event?: MouseEvent | React.MouseEvent): void {
 	event?.preventDefault();
 	const {href, origin} = new URL(url, location.href);
-	if (event && isAlteredClick(event)) {
+	if (event && isAlteredClick(event as MouseEvent)) {
 		window.open(href, '_blank');
 		return;
 	}
