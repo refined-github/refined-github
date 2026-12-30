@@ -5,24 +5,16 @@ import * as pageDetect from 'github-url-detection';
 import {$optional, elementExists} from 'select-dom';
 
 import features from '../feature-manager.js';
-import api from '../github-helpers/api.js';
-import {getRepo} from '../github-helpers/index.js';
 import observe from '../helpers/selector-observer.js';
 
 const isSingleHtmlFile = (): boolean => pageDetect.isSingleFile() && /\.html?$/.test(location.pathname);
 
-async function isPublic(): Promise<boolean> {
-	// The repo must be part of the query because API calls are cached
-	const repo = await api.v3('/repos/' + getRepo()!.nameWithOwner, {
-		// Private repos return 404 without a token. Other errors should be logged
-		ignoreHttpStatus: 404,
-	});
-	return repo.ok && !repo.private;
-}
+// `isPublicRepo` doesn't work here because its meta tag is missing on the React file view
+const isPrivateRepo = (): boolean => elementExists('header [data-component="Breadcrumbs.Item"] .octicon-lock');
 
-async function add(rawButton: HTMLAnchorElement, {signal}: SignalAsOptions): Promise<void> {
+function add(rawButton: HTMLAnchorElement, {signal}: SignalAsOptions): void {
 	// The preview service can't access private repos
-	if (!await isPublic() || signal!.aborted) {
+	if (isPrivateRepo()) {
 		return;
 	}
 
@@ -49,20 +41,20 @@ async function add(rawButton: HTMLAnchorElement, {signal}: SignalAsOptions): Pro
 	);
 	group.prepend(item);
 
-	// The next file might not be an HTML file, or even be in a private repo
+	// The next file might not be an HTML file
 	onAbort(signal, () => {
 		item.remove();
 	});
 }
 
-async function init(signal: AbortSignal): Promise<void> {
+function init(signal: AbortSignal): void {
 	const selector = 'a#raw-url, a[data-testid="raw-button"]';
 	observe(selector, add, {signal});
 
 	// React reuses the button when navigating between files, so `observe` might not see it again
 	const reusedButton = $optional(selector);
 	if (reusedButton) {
-		await add(reusedButton, {signal});
+		add(reusedButton, {signal});
 	}
 }
 
