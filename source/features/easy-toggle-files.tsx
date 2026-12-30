@@ -1,9 +1,9 @@
+import {css} from 'code-tag';
 import delegate, {type DelegateEvent} from 'delegate-it';
 import * as pageDetect from 'github-url-detection';
 import {$} from 'select-dom';
 
 import features from '../feature-manager.js';
-import {codeSearchHeader} from '../github-helpers/selectors.js';
 import {has} from '../helpers/css-selectors.js';
 import {wasInteractiveElementClicked} from './easy-toggle-commit-messages.js';
 
@@ -48,7 +48,17 @@ function init(signal: AbortSignal): void {
 }
 
 function initSearchPage(signal: AbortSignal): void {
-	delegate(codeSearchHeader, 'click', toggleCodeSearchFile, {signal});
+	delegate(
+		css`
+			div:has(
+				> [aria-label^="Collapse "],
+				> [aria-label^="Expand "]
+			)
+	`,
+		'click',
+		toggleCodeSearchFile,
+		{signal},
+	);
 }
 
 void features.add(import.meta.url, {

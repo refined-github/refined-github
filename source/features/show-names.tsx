@@ -6,8 +6,8 @@ import {closestElementOptional} from 'select-dom';
 import features from '../feature-manager.js';
 import api from '../github-helpers/api.js';
 import {getLoggedInUser, isUsernameAlreadyFullName} from '../github-helpers/index.js';
-import {usernameLinksSelector} from '../github-helpers/selectors.js';
 import attachElement from '../helpers/attach-element.js';
+import {is, not} from '../helpers/css-selectors.js';
 import {removeTextNodeContaining} from '../helpers/dom-utils.js';
 import observe from '../helpers/selector-observer.js';
 
@@ -120,8 +120,41 @@ function updateDom(link: HTMLAnchorElement): void {
 	updateLink(link);
 }
 
+// `a` selector needed to skip commits by non-GitHub users
+const authorLinks = [
+	// Old views
+	'.js-discussion a.author',
+	'.inline-comments a.author',
+	// React-based views
+	'[data-testid="comment-header"] a[data-testid="avatar-link"]',
+	'a[data-testid="issue-body-header-author"]',
+	'a[class*="eventActorLink"]',
+] as const;
+
+const authorLinksException = [
+	// # targets mannequins #6504
+	'[href="#"]',
+	'[href*="/apps/"]',
+	'[href*="/marketplace/"]',
+	'[data-hovercard-type="organization"]',
+	// For GHE: https://github.com/refined-github/refined-github/issues/7232#issuecomment-1910803157
+	'[show_full_name="true"]',
+] as const;
+
 async function init(signal: AbortSignal): Promise<void> {
-	observe(usernameLinksSelector, updateDom, {signal});
+	observe(
+		[
+			is(authorLinks) + not(authorLinksException),
+
+			// On dashboard
+			// `.Link--primary` excludes avatars
+			// [aria-label="card content"] excludes links in cards #6530 #6915
+			'#dashboard a.Link--primary[data-hovercard-type="user"]:not([aria-label="card content"] *)',
+			'.feed-item-content header a.Link--primary',
+		],
+		updateDom,
+		{signal},
+	);
 }
 
 void features.add(import.meta.url, {

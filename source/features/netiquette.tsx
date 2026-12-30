@@ -3,7 +3,6 @@ import {closestElementOptional} from 'select-dom';
 import {mount} from 'svelte';
 
 import features from '../feature-manager.js';
-import {newCommentField} from '../github-helpers/selectors.js';
 import observe from '../helpers/selector-observer.js';
 import NetiquetteBanner from './netiquette.svelte';
 
@@ -50,7 +49,23 @@ function initKindness(signal: AbortSignal): void {
 }
 
 function initBanner(signal: AbortSignal): void {
-	observe(newCommentField, mountBanner, {signal});
+	observe(
+		[
+			// PR comment
+			'file-attachment[input="fc-new_comment_field"]',
+
+			// PR review comment, conversation tab
+			'file-attachment[input^="fc-new_inline_comment_discussion"]',
+
+			// PR Review comment, files tab
+			'div[class*="AddCommentEditor"] textarea',
+
+			// Issue comment
+			'textarea[aria-labelledby="comment-composer-heading"]',
+		],
+		mountBanner,
+		{signal},
+	);
 }
 
 void features.add(import.meta.url, {

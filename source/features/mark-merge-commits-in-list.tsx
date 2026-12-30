@@ -10,7 +10,7 @@ import {objectEntries} from 'ts-extras';
 import features from '../feature-manager.js';
 import api from '../github-helpers/api.js';
 import {assertCommitHash} from '../github-helpers/index.js';
-import {commitHashLinkInLists, commitTitleInLists} from '../github-helpers/selectors.js';
+import {commitTitleInLists} from '../github-helpers/selectors.js';
 import observe from '../helpers/selector-observer.js';
 
 const filterMergeCommits = async (commits: string[]): Promise<string[]> => {
@@ -41,7 +41,11 @@ const filterMergeCommits = async (commits: string[]): Promise<string[]> => {
 };
 
 export function getCommitHash(commit: HTMLElement): string {
-	const hash = $(commitHashLinkInLists, commit).pathname.split('/').pop()!;
+	const hash = $<HTMLAnchorElement>([
+		'[data-testid="commit-row-browse-repo"]', // `isCommitList`
+		'a[id^="commit-details-"]', // `isPRCommitList`
+		'.js-details-container .text-right code a.Link--secondary', // `isPRConversation`
+	], commit).pathname.split('/').pop()!;
 	assertCommitHash(hash);
 	return hash;
 }

@@ -3,7 +3,7 @@ import {$, $$, closestElement, elementExists} from 'select-dom';
 import {mount} from 'svelte';
 
 import features from '../feature-manager.js';
-import {botLinksNotificationSelectors} from '../github-helpers/selectors.js';
+import {botAttributes} from '../github-helpers/selectors.js';
 import {is, not} from '../helpers/css-selectors.js';
 import observe from '../helpers/selector-observer.js';
 import SelectNotifications from './select-notifications.svelte';
@@ -24,7 +24,8 @@ const filters = {
 	Issues: is(issueIcons),
 	// This selector is a bit too loose, so it needs to be scoped to the smallest possible element and exclude the bookmark icon
 	Others: '.notification-list-item-link .octicon' + not(...prIcons, ...issueIcons, '.octicon-bookmark'),
-	Bots: is(botLinksNotificationSelectors),
+	// Only select if the bot is the primary author (last in DOM, first in avatar list)
+	Bots: '.AvatarStack-body a.avatar:last-child' + is(botAttributes),
 	Open: is(
 		'.octicon-issue-opened',
 		'.octicon-git-pull-request',

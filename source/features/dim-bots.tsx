@@ -5,12 +5,22 @@ import * as pageDetect from 'github-url-detection';
 import {$$, closestElement, closestElementOptional} from 'select-dom';
 
 import features from '../feature-manager.js';
-import {botLinksCommitSelectors, botLinksPrSelectors} from '../github-helpers/selectors.js';
+import {botAttributes, botNames} from '../github-helpers/selectors.js';
+import {is} from '../helpers/css-selectors.js';
 import {getIdentifiers} from '../helpers/feature-helpers.js';
 import preserveScroll from '../helpers/preserve-scroll.js';
 import observe from '../helpers/selector-observer.js';
 
-const botLinksCommitSelectorsExceptCopilot = botLinksCommitSelectors.map(
+// All co-authored commits are excluded because it's unlikely that any bot co-authors with another bot, but instead they're co-authored with a human. In that case we don't want to dim the commit.
+// ^= is needed to match /apps/* URLs
+const botLinksCommitSelectorsExceptCopilot = [
+	// Co-authored commits are excluded because their avatars are not linked
+	'a[data-testid="avatar-icon-link"]' + is(botAttributes),
+
+	// Legacy view, still used by PR commits
+	// :only-child excludes co-authored commits
+	'a[data-test-selector="commits-avatar-stack-avatar-link"]' + is(botAttributes) + ':only-child',
+].map(
 	selector => selector + ':not([href*="copilot"])',
 );
 
@@ -45,7 +55,25 @@ function dim(commit: HTMLElement): void {
 }
 
 async function init(signal: AbortSignal): Promise<void> {
-	observe([...botLinksCommitSelectorsExceptCopilot, ...botLinksPrSelectors], dim, {signal});
+	observe(
+		[
+			...botLinksCommitSelectorsExceptCopilot,
+			...botNames.flatMap(bot => [
+				`.opened-by [title$="pull requests created by ${bot}"]`,
+				`.opened-by [title$="pull requests opened by ${bot}"]`,
+			]),
+			'.opened-by [href*="author%3Aapp%2F"]', // Search query `is:pr+author:app/*`
+			'.labels [href$="label%3Abot"]', // PR tagged with `bot` label
+
+			// React PR lists
+			'a[data-testid="author-filter-link"][aria-label$="[bot]"]',
+			'a[data-testid="author-filter-link"][href*="author%3Aapp%2F"]',
+			...botNames.map(bot => `a[data-testid="author-filter-link"][aria-label$=" ${bot}"]`),
+			'button[aria-label="Filter by label bot"]', // PR tagged with `bot` label
+		],
+		dim,
+		{signal},
+	);
 
 	// Undim on mouse focus
 	delegate(dimBots.selector, 'click', undimBots, {signal});

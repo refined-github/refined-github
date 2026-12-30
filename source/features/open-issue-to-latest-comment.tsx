@@ -1,15 +1,17 @@
 import './open-issue-to-latest-comment.css';
 
+import {css} from 'code-tag';
 import React from 'dom-chef';
 import * as pageDetect from 'github-url-detection';
 import {$, closestElement, elementExists} from 'select-dom';
 
 import features from '../feature-manager.js';
-import {commentBoxHashIssue, commentBoxHashPr, commentsCountInLists} from '../github-helpers/selectors.js';
+import {commentBoxHashPr} from '../github-helpers/selectors.js';
 import observe from '../helpers/selector-observer.js';
 
 function getHash(type: 'issue' | 'pr'): string {
-	return type === 'issue' ? commentBoxHashIssue : commentBoxHashPr;
+	/* NOTE: Must be a hash, not a generic selector */
+	return type === 'issue' ? '#react-issue-comment-composer' : commentBoxHashPr;
 }
 
 function linkify(item: HTMLElement): void {
@@ -38,7 +40,23 @@ function linkify(item: HTMLElement): void {
 }
 
 function init(signal: AbortSignal): void {
-	observe(commentsCountInLists, linkify, {signal});
+	observe(
+		[
+			// Issue list:
+			'div[data-testid="list-row-comments"]:not(:empty)',
+			'ul[aria-label="Drag and drop pinned issues list."] div[class*="commentCountContainer"]',
+
+			// React PR list
+			css`li[class*="listItem"] div[class*="metadata"]:has(> svg.octicon-comment)`,
+
+			// Legacy PR list
+			// aria-label="1 comment"
+			// aria-label="2 comments"
+			'.js-issue-row a.Link--muted[aria-label*=" comment"]',
+		],
+		linkify,
+		{signal},
+	);
 }
 
 void features.add(import.meta.url, {
