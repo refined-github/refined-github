@@ -1,4 +1,4 @@
-/* eslint refined-github/selector-documentation: error */
+/* eslint refined-github/selector-documentation: error -- Selectors can only be verified manually */
 import {css} from 'code-tag';
 
 import {is, not} from '../helpers/css-selectors.js';
