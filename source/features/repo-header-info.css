@@ -19,63 +19,79 @@ html:not([rgh-OFF-repo-header-info]) {
 	}
 
 	/* Improve alignment */
-	.rgh-ci-link .commit-build-statuses {
-		font-size: 0;
+	.rgh-ci-link {
+		border: 0;
+		padding: 0;
 
-		/* Restore styles when "Command Palette" Feature Preview is disabled */
-		.status-checks-dropdown {
-			font-size: 13px;
-			/* Stay above GitHub's sticky PR subheader (.sticky-header-wrapper.is-stuck: 110) #10477 */
-			z-index: 112;
+		> .commit-build-statuses {
+			display: flex;
+			height: 100%;
+			font-size: 0;
 
-			.branch-action-item {
-				padding: var(--base-size-16);
+			/* Restore styles when "Command Palette" Feature Preview is disabled */
+			.status-checks-dropdown {
 				font-size: 13px;
-				line-height: 1.4;
-			}
+				/* Stay above GitHub's sticky PR subheader (.sticky-header-wrapper.is-stuck: 110) #10477 */
+				z-index: 112;
 
-			.status-heading {
-				margin-bottom: 1px;
-			}
+				.branch-action-item {
+					padding: var(--base-size-16);
+					font-size: 13px;
+					line-height: 1.4;
+				}
 
-			.status-meta {
-				color: var(--fgColor-muted, var(--color-fg-muted, fuchsia));
-			}
+				.status-heading {
+					margin-bottom: 1px;
+				}
 
-			.merge-status-list {
-				max-height: 170px;
-				margin: var(--base-size-16) calc(var(--base-size-16) * -1)
-					calc(var(--base-size-16) * -1);
-				overflow-y: auto;
-				border-top: 1px solid
-					var(--borderColor-default, var(--color-border-default, fuchsia));
-			}
+				.status-meta {
+					color: var(--fgColor-muted, var(--color-fg-muted, fuchsia));
+				}
 
-			.merge-status-item {
-				padding: var(--base-size-8) var(--base-size-16) var(--base-size-8)
-					var(--base-size-12);
-				background-color: var(
-					--bgColor-muted,
-					var(--color-canvas-subtle, fuchsia)
-				);
-				border-bottom: 1px solid
-					var(--borderColor-default, var(--color-border-default, fuchsia));
-				&:last-child {
-					border-bottom: 0;
+				.merge-status-list {
+					max-height: 170px;
+					margin: var(--base-size-16) calc(var(--base-size-16) * -1)
+						calc(var(--base-size-16) * -1);
+					overflow-y: auto;
+					border-top: 1px solid
+						var(--borderColor-default, var(--color-border-default, fuchsia));
+				}
+
+				.merge-status-item {
+					padding: var(--base-size-8) var(--base-size-16) var(--base-size-8)
+						var(--base-size-12);
+					background-color: var(
+						--bgColor-muted,
+						var(--color-canvas-subtle, fuchsia)
+					);
+					border-bottom: 1px solid
+						var(--borderColor-default, var(--color-border-default, fuchsia));
+					&:last-child {
+						border-bottom: 0;
+					}
+				}
+
+				.merge-status-icon {
+					min-width: 30px;
+				}
+
+				.merge-status-item .css-truncate-target {
+					max-width: 100%;
+				}
+
+				.status-actions {
+					margin-left: auto;
 				}
 			}
+		}
 
-			.merge-status-icon {
-				min-width: 30px;
-			}
-
-			.merge-status-item .css-truncate-target {
-				max-width: 100%;
-			}
-
-			.status-actions {
-				margin-left: auto;
-			}
+		/* Make the whole button clickable, including the padding */
+		> .commit-build-statuses > summary {
+			display: flex;
+			flex: 1;
+			align-items: center;
+			justify-content: center;
+			padding: var(--base-size-4) 5px;
 		}
 	}
 }
