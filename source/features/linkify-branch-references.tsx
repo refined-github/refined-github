@@ -18,7 +18,8 @@ function linkifyQuickPr(element: HTMLElement): void {
 	);
 }
 
-function linkifyHovercard(hovercard: HTMLElement): void {
+function linkifyHovercard(hydroView: HTMLElement): void {
+	const hovercard = hydroView.parentElement!;
 	const {href} = $('a.Link--primary', hovercard);
 
 	for (const reference of $$('.commit-ref', hovercard)) {
@@ -46,7 +47,7 @@ async function quickPrInit(signal: AbortSignal): Promise<void> {
 }
 
 function hovercardInit(signal: AbortSignal): void {
-	observe(':has(> [data-hydro-view*="pull-request-hovercard-hover"])', linkifyHovercard, {signal});
+	observe('div[data-hydro-view*="pull-request-hovercard-hover"]', linkifyHovercard, {signal});
 }
 
 void features.add(import.meta.url, {
