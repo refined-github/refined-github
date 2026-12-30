@@ -2,6 +2,7 @@ import * as pageDetect from 'github-url-detection';
 import oneEvent from 'one-event';
 
 import features from '../feature-manager.js';
+import {visitPage} from '../github-helpers/index.js';
 import SearchQuery from '../github-helpers/search-query.js';
 import {linksToConversationLists} from '../github-helpers/selectors.js';
 import observe from '../helpers/selector-observer.js';
@@ -12,9 +13,10 @@ export function saveOriginalHref(link: HTMLAnchorElement): void {
 	link.dataset.originalHref ??= link.href;
 }
 
-// Makes the browser follow the `href` instead of GitHub's router
-function bypassRouter(event: Event): void {
+// Stops GitHub's router, which uses its own URL instead of the altered `href`
+function visitSortedList(event: MouseEvent): void {
 	event.stopPropagation();
+	visitPage((event.currentTarget as HTMLAnchorElement).href, event);
 }
 
 async function updateLink(link: HTMLAnchorElement): Promise<void> {
@@ -48,7 +50,7 @@ async function updateLink(link: HTMLAnchorElement): Promise<void> {
 
 		// The sidebar's router ignores the altered `href` #9927
 		if (link.dataset.component === 'NavList.Item') {
-			link.addEventListener('click', bypassRouter);
+			link.addEventListener('click', visitSortedList);
 		}
 	}
 
