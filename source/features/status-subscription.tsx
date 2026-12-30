@@ -117,6 +117,11 @@ async function updateSubscription(targetStatus: SubscriptionStatus, id: string):
 
 async function renderWidget(nativeButton: HTMLButtonElement): Promise<void> {
 	const issue = await fetchIssueData();
+	// The sidebar might have been re-rendered in the meantime; `observe` will find the new button #10071
+	if (!nativeButton.isConnected) {
+		return;
+	}
+
 	const {id, viewerThreadSubscriptionFormAction, viewerCustomSubscriptionEvents} = issue.repository.issue;
 
 	const initialStatus: SubscriptionStatus =
