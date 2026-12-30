@@ -41,7 +41,10 @@ async function modifyUiAfterSuccessfulDeletion(): Promise<void> {
 	const restoreUrl = pageDetect.isOrganizationRepo()
 		? `/organizations/${owner}/settings/deleted_repositories`
 		: '/settings/deleted_repositories';
-	const otherForksUrl = `/${owner}?tab=repositories&type=fork`;
+	// Organization repo lists ignore `type=fork`, so use the query of their native "Forks" filter
+	const otherForksUrl = pageDetect.isOrganizationRepo()
+		? `/orgs/${owner}/repositories?q=mirror%3Afalse+fork%3Atrue+archived%3Afalse`
+		: `/${owner}?tab=repositories&type=fork`;
 
 	await addNotice(
 		<>
