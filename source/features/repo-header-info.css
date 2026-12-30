@@ -26,15 +26,15 @@ html:not([rgh-OFF-repo-header-info]) {
 		> .commit-build-statuses {
 			display: flex;
 			height: 100%;
-		}
 
-		/* Make the whole button clickable, including the padding */
-		> .commit-build-statuses > summary {
-			display: flex;
-			flex: 1;
-			align-items: center;
-			justify-content: center;
-			padding: var(--base-size-4) 5px;
+			/* Make the whole button clickable, including the padding */
+			> summary {
+				display: flex;
+				flex: 1;
+				align-items: center;
+				justify-content: center;
+				padding: var(--base-size-4) 5px;
+			}
 		}
 	}
 }
