@@ -24,7 +24,8 @@ function linkifyHovercard(hovercard: HTMLElement): void {
 	for (const reference of $$('.commit-ref', hovercard)) {
 		const url = new GitHubFileUrl(href).assign({
 			route: 'tree',
-			branch: reference.title,
+			// The text is `branch` or `user:branch`; branch names can't contain colons
+			branch: reference.textContent.trim().split(':').at(-1)!,
 		});
 
 		const user = $optional('.user', reference);
@@ -45,7 +46,7 @@ async function quickPrInit(signal: AbortSignal): Promise<void> {
 }
 
 function hovercardInit(signal: AbortSignal): void {
-	observe('[data-hydro-view*="pull-request-hovercard-hover"] ~ .d-flex.mt-2', linkifyHovercard, {signal});
+	observe(':has(> [data-hydro-view*="pull-request-hovercard-hover"])', linkifyHovercard, {signal});
 }
 
 void features.add(import.meta.url, {
