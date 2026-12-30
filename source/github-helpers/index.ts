@@ -231,7 +231,7 @@ export function assertUsername(username: string | undefined): asserts username i
 export function visitPage(url: string, event?: MouseEvent | React.MouseEvent): void {
 	event?.preventDefault();
 	const {href, origin} = new URL(url, location.href);
-	if (event && isAlteredClick(event as MouseEvent)) {
+	if (event && isAlteredClick(event)) {
 		window.open(href, '_blank');
 		return;
 	}
