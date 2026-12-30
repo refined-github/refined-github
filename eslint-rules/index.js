@@ -8,6 +8,7 @@ import noInlineObserveCallback from './no-inline-observe-callback.js';
 import noOptionalChaining from './no-optional-chaining.js';
 import noTemplateConcatenation from './no-template-concatenation.js';
 import preferSelectorHelper from './prefer-selector-helper.js';
+import selectorDocumentation from './selector-documentation.js';
 
 const refinedGithubPlugin = {
 	rules: {
@@ -21,6 +22,7 @@ const refinedGithubPlugin = {
 		'css-no-useless-function': noUselessFunction,
 		'avoid-backlinks': avoidBacklinks,
 		'prefer-selector-helper': preferSelectorHelper,
+		'selector-documentation': selectorDocumentation,
 	},
 };
 

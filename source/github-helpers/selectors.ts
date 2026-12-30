@@ -41,13 +41,6 @@ export const directoryListingFileIcon = '.react-directory-filename-column > ' + 
 	'.octicon-file-symlink-file',
 );
 
-// Test: https://github.com/refined-github/sandbox/pull/10
-export const prCommit = '.TimelineItem--condensed:has(.octicon-git-commit)';
-
-// `summary` is needed because the details dropdown contains the list of check runs, each with its status icon
-// Test: https://github.com/refined-github/sandbox/pull/10
-export const prCommitStatusIcon = `:is(${prCommit}) details.commit-build-statuses summary .octicon`;
-
 // Test: https://github.com/refined-github/sandbox/issues?q=conflict
 export const openPrsListLink = [
 	// `.color-fg-open` is needed because of the icon added by `highlight-non-default-base-branch`
@@ -115,6 +108,7 @@ export const linksToConversationLists = `
 	)
 `;
 
+// Test: https://togithub.com/facebook/react/issues/227
 export const newCommentField = [
 	// PR comment
 	'file-attachment[input="fc-new_comment_field"]',
@@ -148,6 +142,7 @@ export const commentMenuButton = commentSelector
 export const prCommentMenu = '.timeline-comment-actions > details:last-child';
 
 // Used on: PR conversations, gists and discussions
+// Test: https://github.com/refined-github/sandbox/pull/10
 export const legacyCommentField = 'textarea#new_comment_field';
 
 // Test: https://github.com/typed-ember/ember-cli-typescript/commits/master?after=5ff0c078a4274aeccaf83382c0d6b46323f57397+174
@@ -247,21 +242,26 @@ export const usernameLinksSelector = [
 	'.feed-item-content header a.Link--primary',
 ] as unknown as Array<'a'>;
 
+// Test: https://github.com/refined-github/sandbox/issues/3
 export const actionBar = [
 	'fieldset [data-component="ActionBar"]', // React component; `fieldset` avoids #10093
 	'action-bar', // Still used in gists, PRs, etc
 ];
 
+// Test: https://github.com/refined-github/sandbox/pull/60
 export const prMergeabilityBoxCaption = 'section[aria-label="Conflicts"] h3 + .fgColor-muted';
 
 // Test: https://github.com/refined-github/refined-github/pull/271
 // Test: https://github.com/refined-github/refined-github/pull/271/files
 export const deletedHeadRepository = 'span[title="This repository has been deleted"]';
 
+// Test: https://github.com/refined-github/sandbox/pull/53
 export const confirmMergeButton = '[data-testid="mergebox-partial"] [class*="ConfirmMerge"] ~ div button:first-child';
 
 /* NOTE: Must be a hash, not a generic selector */
+// Test: https://github.com/refined-github/sandbox/pulls?q=is%3Apr%20%22open-issue-to-latest-comment%22
 export const commentBoxHashPr = '#issue-comment-box';
 
 /* NOTE: Must be a hash, not a generic selector */
+// Test: https://github.com/refined-github/sandbox/issues?q=is%3Aissue%20%22open-issue-to-latest-comment%22
 export const commentBoxHashIssue = '#react-issue-comment-composer';

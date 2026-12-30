@@ -184,4 +184,10 @@ export default defineConfig([
 			'refined-github/css-documentation': 'error',
 		},
 	},
+	{
+		files: ['source/github-helpers/selectors.ts'],
+		rules: {
+			'refined-github/selector-documentation': 'error',
+		},
+	},
 ]);
