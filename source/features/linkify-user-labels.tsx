@@ -12,15 +12,21 @@ import {wrap} from '../helpers/dom-utils.js';
 import observe from '../helpers/selector-observer.js';
 
 function getAuthor(label: HTMLElement): string {
-	const prMetadataRow = closestElementOptional('.opened-by', label);
+	const prMetadataRow = closestElementOptional([
+		'.opened-by',
+		'li[class*="listItem"]', // React PR list
+	], label);
 	if (!prMetadataRow) {
 		return getCommentAuthor(label);
 	}
 
-	const userPrsLink = $('a[data-hovercard-type="user"]', prMetadataRow);
-	// The link always ends with author
-	const username = userPrsLink.href.split('author%3A', 2)[1];
-	return username;
+	const userPrsLink = $([
+		'a[data-hovercard-type="user"]',
+		'a[data-testid="author-filter-link"]', // React PR list
+	], prMetadataRow);
+	// The search query includes `author:username` or `author:app/bot-name`
+	const {username} = /author:(?<username>\S+)/.exec(new URL(userPrsLink.href).searchParams.get('q')!)!.groups!;
+	return username.replace(/^app\/(?<name>.+)/, '$<name>[bot]');
 }
 
 function linkify(label: HTMLElement): void {
