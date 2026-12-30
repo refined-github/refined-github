@@ -8,7 +8,7 @@ import {$, closestElement} from 'select-dom';
 import {importedFeatures} from '../feature-data.js';
 import features from '../feature-manager.js';
 import {baseApiFetch, getToken} from '../github-helpers/github-token.js';
-import {buildRepoUrl, isRefinedGitHubRepo, pressEscapeKey, visitAjaxedPage} from '../github-helpers/index.js';
+import {buildRepoUrl, isRefinedGitHubRepo, pressEscapeKey, visitPage} from '../github-helpers/index.js';
 import clearCacheHandler from '../helpers/clear-cache-handler.js';
 import delay from '../helpers/delay.js';
 import {getElementByAriaLabelledBy} from '../helpers/dom-utils.js';
@@ -173,7 +173,7 @@ function init(signal: AbortSignal): void {
 
 const openNewIssuePage = filterAlteredClicks((event: DelegateEvent<MouseEvent, HTMLElement>): void => {
 	event.stopImmediatePropagation();
-	visitAjaxedPage(buildRepoUrl('issues/new/choose'));
+	visitPage(buildRepoUrl('issues/new/choose'));
 
 	// Close popover
 	pressEscapeKey();

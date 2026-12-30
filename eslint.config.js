@@ -140,7 +140,7 @@ export default defineConfig([
 	{
 		files: ['**/*.test.ts'],
 		rules: {
-			'byo/prefer-visit-ajaxed-page': 'off', // Tests use it to set the URL
+			'byo/prefer-visit-page': 'off', // Tests use it to set the URL
 		},
 	},
 	{

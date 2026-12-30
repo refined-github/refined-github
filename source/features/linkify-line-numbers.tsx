@@ -6,7 +6,7 @@ import * as pageDetect from 'github-url-detection';
 import {closestElement} from 'select-dom';
 
 import features from '../feature-manager.js';
-import {visitAjaxedPage} from '../github-helpers/index.js';
+import {visitPage} from '../github-helpers/index.js';
 import {not} from '../helpers/css-selectors.js';
 import onAlteredClick from '../helpers/on-altered-click.js';
 
@@ -26,7 +26,7 @@ function getLinkToLine(lineNumberCell: HTMLElement): string {
 
 function openLinkToLine(event: DelegateEvent<PointerEvent, HTMLElement>): void {
 	if (!isAlteredClick(event)) {
-		visitAjaxedPage(getLinkToLine(event.delegateTarget));
+		visitPage(getLinkToLine(event.delegateTarget));
 	}
 }
 
