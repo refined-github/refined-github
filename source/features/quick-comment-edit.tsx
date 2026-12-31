@@ -102,7 +102,6 @@ async function addQuickEditButtonLegacy(commentDropdown: HTMLDetailsElement, {si
 }
 
 async function init(signal: AbortSignal): Promise<void> {
-	console.log('quick-comment-edit init');
 	if (await isArchivedRepoAsync()) {
 		return;
 	}
