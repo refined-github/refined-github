@@ -39,3 +39,7 @@ Follow [`.agents/skills/verify-in-browser/SKILL.md`](.agents/skills/verify-in-br
 ## Definition of Done
 
 The requested behavior has been demonstrated on the actual GitHub website with your modified Refined GitHub installed, and the PR contains the before/after screenshots.
+
+## Store screenshots
+
+When asked to regenerate the store screenshots, follow [`.agents/skills/store-screenshots/SKILL.md`](.agents/skills/store-screenshots/SKILL.md). The browser verification above doesn't apply to it.
