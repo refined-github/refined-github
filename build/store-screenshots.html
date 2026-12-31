@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+	<meta charset="utf-8">
+	<title>Store screenshots</title>
+	<link href="../source/features/show-whitespace.css" rel="stylesheet">
+	<link href="../source/features/reactions-avatars.css" rel="stylesheet">
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+		}
+
+		body {
+			display: grid;
+			grid-template-columns: 1fr 720px;
+			gap: 56px;
+			align-items: center;
+			width: 1280px;
+			height: 800px;
+			padding: 56px;
+			overflow: hidden;
+			background: #0d1117;
+			color: #fff;
+			font-family: -apple-system, BlinkMacSystemFont, Inter, sans-serif;
+			--scale: 2;
+			--title: 60px;
+
+			&.iphone {
+				grid-template: auto 1fr / 1fr;
+				gap: 24px;
+				width: 402px;
+				height: 874px;
+				padding: 48px 21px;
+				--scale: 1.125;
+				--title: 46px;
+
+				main {
+					width: 320px;
+				}
+			}
+
+			&.iphone-duo-outer {
+				grid-template: auto 1fr / 1fr;
+				gap: 16px;
+				width: 466px;
+				height: 678px;
+				padding: 32px 26px;
+				--scale: 1.15;
+				--title: 40px;
+			}
+
+			&.iphone-duo-inner {
+				grid-template: auto 1fr / 1fr;
+				gap: 32px;
+				width: 669px;
+				height: 951px;
+				padding: 56px 46px;
+				--scale: 1.6;
+				--title: 56px;
+			}
+
+			&.ipad {
+				grid-template: auto 1fr / 1fr;
+				gap: 48px;
+				width: 1032px;
+				height: 1376px;
+				padding: 80px 66px;
+				--scale: 2.5;
+				--title: 80px;
+			}
+		}
+
+		header {
+			font-size: var(--title);
+		}
+
+		h1 {
+			font-size: 1em;
+			line-height: 1.05;
+			letter-spacing: -0.03em;
+			text-wrap: balance;
+		}
+
+		.brand {
+			display: flex;
+			align-items: center;
+			gap: 0.4em;
+			margin-bottom: 1em;
+			color: #9198a1;
+			font-size: 0.4em;
+			font-weight: 600;
+
+			img {
+				width: 1.8em;
+				height: 1.8em;
+			}
+		}
+
+		main {
+			display: grid;
+			gap: 16px;
+			width: 360px;
+			zoom: var(--scale);
+		}
+
+		section {
+			overflow: hidden;
+			border-radius: 8px;
+			background: #fff;
+			color: #1f2328;
+			font-size: 13px;
+			line-height: 20px;
+
+			&::before {
+				display: block;
+				padding: 4px 12px;
+				font-weight: 600;
+			}
+
+			&.before::before {
+				content: '− GitHub';
+				background: #ffebe9;
+				color: #a40e26;
+			}
+
+			&.after::before {
+				content: '+ Refined GitHub';
+				background: #dafbe1;
+				color: #116329;
+			}
+		}
+
+		.content {
+			display: grid;
+			gap: 8px;
+			padding: 12px;
+		}
+
+		pre {
+			font: 13px/20px ui-monospace, SFMono-Regular, Menlo, monospace;
+			tab-size: var(--tab-size, 8);
+		}
+
+		.file {
+			margin: -12px -12px 0;
+			padding: 4px 12px;
+			border-bottom: 1px solid #d1d9e0;
+			background: #f6f8fa;
+			color: #59636e;
+		}
+
+		.box {
+			padding: 4px 10px;
+			border: 1px solid #d1d9e0;
+			border-radius: 6px;
+		}
+
+		.row {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.muted {
+			color: #59636e;
+		}
+
+		a {
+			color: #0969da;
+			text-decoration: underline;
+		}
+
+		button {
+			height: 26px;
+			padding: 0 8px;
+			border: 1px solid #d1d9e0;
+			border-radius: 13px;
+			background: #fff;
+			font: inherit;
+		}
+
+		/* Slightly stronger than on GitHub, to survive store thumbnails */
+		[data-rgh-whitespace] {
+			filter: brightness(0.6);
+		}
+
+		.avatar {
+			display: inline-block;
+			width: 16px;
+			border-radius: 50%;
+			box-shadow: 0 0 0 1px #fff;
+			color: #fff;
+			font: 600 9px/16px sans-serif;
+			text-align: center;
+		}
+
+		.merged {
+			padding: 2px 8px;
+			border-radius: 12px;
+			background: #8250df;
+			color: #fff;
+		}
+
+		.release {
+			padding: 8px 10px;
+			border-color: #4ac26b;
+			background: #dafbe1;
+		}
+
+		.menu {
+			justify-self: end;
+			width: 180px;
+			padding: 4px;
+			border: 1px solid #d1d9e0;
+			border-radius: 8px;
+			box-shadow: 0 4px 12px #1f232826;
+
+			div {
+				gap: 8px;
+				padding: 1px 8px;
+				border-radius: 4px;
+			}
+		}
+
+		.new {
+			background: #dafbe1;
+			color: #116329;
+			font-weight: 600;
+		}
+
+		.bar {
+			justify-content: space-between;
+		}
+
+		.buttons {
+			display: flex;
+		}
+
+		.button {
+			position: relative;
+			display: grid;
+			place-items: center;
+			width: 32px;
+			height: 32px;
+			border: 1px solid #d1d9e0;
+			border-radius: 6px;
+
+			&:has(+ .button) {
+				border-radius: 6px 0 0 6px;
+			}
+
+			& + .button {
+				width: 20px;
+				border-left: 0;
+				border-radius: 0 6px 6px 0;
+			}
+		}
+
+		.dot {
+			position: absolute;
+			top: -3px;
+			right: -3px;
+			width: 10px;
+			height: 10px;
+			border: 2px solid #fff;
+			border-radius: 50%;
+			background: #0969da;
+		}
+
+		.tooltip {
+			justify-self: end;
+			padding: 3px 8px;
+			border-radius: 6px;
+			background: #25292e;
+			color: #fff;
+		}
+
+		.center {
+			text-align: center;
+		}
+
+		.commit {
+			padding: 0 5px;
+			border-radius: 4px;
+			background: #ddf4ff;
+			color: #0969da;
+			font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+		}
+
+		/* The first slide: every feature, fading out where the space ends */
+		body.features {
+			h1 {
+				font-size: 1.35em;
+			}
+
+			main {
+				grid-template-rows: minmax(0, 1fr);
+				align-self: stretch;
+				width: auto;
+				min-height: 0;
+				zoom: 1;
+			}
+
+			section {
+				display: flex;
+				flex-direction: column;
+				min-height: 0;
+			}
+
+			.content {
+				display: flex;
+				flex-wrap: wrap;
+				align-content: flex-start;
+				gap: 4px;
+				min-height: 0;
+				overflow: hidden;
+				font: 10px/16px ui-monospace, SFMono-Regular, Menlo, monospace;
+				mask-image: linear-gradient(#000 85%, transparent);
+
+				span {
+					padding: 0 4px;
+					border-radius: 4px;
+					background: #dafbe1;
+					color: #116329;
+				}
+			}
+
+			&.ipad .content {
+				font-size: 14px;
+				line-height: 22px;
+			}
+
+			&.iphone-duo-inner .content {
+				font-size: 11px;
+				line-height: 18px;
+			}
+		}
+	</style>
+	<body>
+		<header>
+			<p class="brand"><img
+					alt=""
+					height="32"
+					src="../media/icon.png"
+					width="32"
+				>Refined GitHub</p>
+			<h1>200+ features</h1>
+		</header>
+		<main>
+			<section class="before"><div class="content"></div></section>
+			<section class="after"><div class="content"></div></section>
+		</main>
+		<script>
+			const icons = {
+				tag:
+					'M1 7.775V2.75C1 1.784 1.784 1 2.75 1h5.025c.464 0 .91.184 1.238.513l6.25 6.25a1.75 1.75 0 0 1 0 2.474l-5.026 5.026a1.75 1.75 0 0 1-2.474 0l-6.25-6.25A1.752 1.752 0 0 1 1 7.775Zm1.5 0c0 .066.026.13.073.177l6.25 6.25a.25.25 0 0 0 .354 0l5.025-5.025a.25.25 0 0 0 0-.354l-6.25-6.25a.25.25 0 0 0-.177-.073H2.75a.25.25 0 0 0-.25.25ZM6 5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z',
+				eye:
+					'M8 2c1.981 0 3.671.992 4.933 2.078 1.27 1.091 2.187 2.345 2.637 3.023a1.62 1.62 0 0 1 0 1.798c-.45.678-1.367 1.932-2.637 3.023C11.67 13.008 9.981 14 8 14c-1.981 0-3.671-.992-4.933-2.078C1.797 10.83.88 9.576.43 8.898a1.62 1.62 0 0 1 0-1.798c.45-.677 1.367-1.931 2.637-3.022C4.33 2.992 6.019 2 8 2ZM1.679 7.932a.12.12 0 0 0 0 .136c.411.622 1.241 1.75 2.366 2.717C5.176 11.758 6.527 12.5 8 12.5c1.473 0 2.825-.742 3.955-1.715 1.124-.967 1.954-2.096 2.366-2.717a.12.12 0 0 0 0-.136c-.412-.621-1.242-1.75-2.366-2.717C10.824 4.242 9.473 3.5 8 3.5c-1.473 0-2.825.742-3.955 1.715-1.124.967-1.954 2.096-2.366 2.717ZM8 10a2 2 0 1 1-.001-3.999A2 2 0 0 1 8 10Z',
+				pencil:
+					'M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z',
+				trash:
+					'M11 1.75V3h2.25a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1 0-1.5H5V1.75C5 .784 5.784 0 6.75 0h2.5C10.216 0 11 .784 11 1.75ZM4.496 6.675l.66 6.6a.25.25 0 0 0 .249.225h5.19a.25.25 0 0 0 .249-.225l.66-6.6a.75.75 0 0 1 1.492.149l-.66 6.6A1.748 1.748 0 0 1 10.595 15h-5.19a1.75 1.75 0 0 1-1.741-1.575l-.66-6.6a.75.75 0 1 1 1.492-.15ZM6.5 1.75V3h3V1.75a.25.25 0 0 0-.25-.25h-2.5a.25.25 0 0 0-.25.25Z',
+				undo:
+					'M1.22 6.28a.749.749 0 0 1 0-1.06l3.5-3.5a.749.749 0 1 1 1.06 1.06L3.561 5h7.188l.001.007L10.749 5c.058 0 .116.007.171.019A4.501 4.501 0 0 1 10.5 14H8.796a.75.75 0 0 1 0-1.5H10.5a3 3 0 1 0 0-6H3.561L5.78 8.72a.749.749 0 1 1-1.06 1.06l-3.5-3.5Z',
+				kebab:
+					'M8 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM1.5 9a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm13 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z',
+				inbox:
+					'M2.8 2.06A1.75 1.75 0 0 1 4.41 1h7.18c.7 0 1.333.417 1.61 1.06l2.74 6.395c.04.093.06.194.06.295v4.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25v-4.5c0-.101.02-.202.06-.295Zm1.61.44a.25.25 0 0 0-.23.152L1.887 8H4.75a.75.75 0 0 1 .6.3L6.625 10h2.75l1.275-1.7a.75.75 0 0 1 .6-.3h2.863L11.82 2.652a.25.25 0 0 0-.23-.152Zm10.09 7h-2.875l-1.275 1.7a.75.75 0 0 1-.6.3h-3.5a.75.75 0 0 1-.6-.3L4.375 9.5H1.5v3.75c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25Z',
+				open:
+					'M4.53 4.75A.75.75 0 0 1 5.28 4h6.01a.75.75 0 0 1 .75.75v6.01a.75.75 0 0 1-1.5 0v-4.2l-5.26 5.261a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L9.48 5.5h-4.2a.75.75 0 0 1-.75-.75Z',
+			};
+			const icon = name =>
+				`<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="${
+					icons[name]
+				}"/></svg>`;
+			const file = name => `<div class="file">${name}</div>`;
+
+			// Same rule as the feature: tabs, indentation, trailing spaces and runs of spaces
+			const whitespace = code =>
+				code.replaceAll(
+					/^[ \t]+|[ \t]+$| {2,}|\t+/gm,
+					run =>
+						run.replaceAll(
+							/ +|\t+/g,
+							group =>
+								`<span data-rgh-whitespace="${
+									group[0] === ' ' ? 'space' : 'tab'
+								}">${group}</span>`,
+						),
+				);
+			const options =
+				'const options = {\n\ttabSize: 4,\n    darkMode: true,   \n};';
+
+			const people = [
+				['K', '#bf3989'],
+				['S', '#0969da'],
+				['J', '#1a7f37'],
+				['M', '#bc4c00'],
+			];
+			const reactions = avatars => `
+			<div><b>alex</b> <span class="muted">commented</span></div>
+			<div>This fixes it for me. Ship it!</div>
+			<div class="row">${
+				[['👍', 4], ['🎉', 2], ['🚀', 1]].map(([emoji, count]) => `
+				<button class="row" role="switch">${emoji} ${count}${
+					avatars
+						? people.slice(0, count).map(([initial, color]) =>
+							`<span class="avatar rgh-reactions-avatar" style="background:${color}">${initial}</span>`
+						).join('')
+						: ''
+				}</button>
+			`).join('')
+			}</div>`;
+
+			const menu = items =>
+				`${
+					file(`<div class="row bar">package-lock.json ${icon('kebab')}</div>`)
+				}<div class="menu">${
+					items.map(([name, label, className]) =>
+						`<div class="row ${className ?? ''}">${icon(name)} ${label}</div>`
+					).join('')
+				}</div>`;
+			const fileActions = [
+				['eye', 'View file'],
+				['pencil', 'Edit file'],
+				['trash', 'Delete file'],
+			];
+
+			const notifications = button =>
+				`<div class="row bar"><b>acme / app</b><div class="buttons"><span class="button">${
+					icon('inbox')
+				}<span class="dot"></span></span>${button}</div></div>`;
+
+			const missing = `
+				<div class="center"><b>404 - page not found</b></div>
+				<div class="center muted">The main branch of acme/app does not contain the path src/options.ts.</div>`;
+
+			const merged =
+				'<div class="row"><span class="merged">Merged</span> sam merged 1 commit into main</div>';
+
+			const scenes = {
+				whitespace: [
+					'See every tab and space',
+					`${file('options.ts')}<pre>${options}</pre>`,
+					`${file('options.ts')}<pre data-tab-size="4">${whitespace(options)}</pre>`,
+				],
+				reactions: ['See who reacted', reactions(false), reactions(true)],
+				'restore-file': [
+					'Undo one file in a pull request',
+					menu(fileActions),
+					menu([
+						...fileActions.slice(0, 2),
+						['undo', 'Discard changes', 'new'],
+						fileActions[2],
+					]),
+				],
+				'useful-not-found': [
+					'Find where a missing file went',
+					missing,
+					`${missing}<div class="box center"><span class="commit">1a2b3c4d</span> renamed <a>src/options.ts</a> to <a>src/settings.ts</a> 2 months ago.</div>`,
+				],
+				'unread-anywhere': [
+					'Open unread notifications in one click',
+					notifications(''),
+					`${
+						notifications(`<span class="button new">${icon('open')}</span>`)
+					}<div class="tooltip">Open unread notifications (g u)</div>`,
+				],
+				'closing-remarks': [
+					'Know which release shipped it',
+					merged,
+					`${merged}<div class="box row release">${
+						icon('tag')
+					}<span>This pull request first <a>appeared</a> in <b>26.12.1</b></span></div>`,
+				],
+			};
+
+			const query = new URLSearchParams(location.search);
+			const target = query.get('target') ?? 'chrome-firefox';
+			const scene = query.get('scene') ?? 'features';
+			const allFeatures = (query.get('features') ?? '').split(',').map(id =>
+				`<span>+${id}</span>`
+			).join('');
+			const [title, before, after] = scenes[scene]
+				?? ['200+ features', '', allFeatures];
+			document.body.className = `${target} ${scene}`;
+			document.documentElement.style.zoom =
+				{'chrome-firefox': 1, mac: 2, ipad: 2}[target] ?? 3;
+			document.querySelector('h1').textContent = title;
+			document.querySelector('.after .content').innerHTML = after;
+			if (before) {
+				document.querySelector('.before .content').innerHTML = before;
+			} else {
+				document.querySelector('.before').remove();
+			}
+		</script>
+	</body>
+</html>
