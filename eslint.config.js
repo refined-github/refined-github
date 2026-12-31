@@ -70,7 +70,19 @@ export default defineConfig([
 			'unicorn/prefer-ternary': 'off', // Not always better
 			'unicorn/single-line-block-comment-style': ['error', 'single-line'],
 
+			'unicorn/custom-error-definition': 'error',
+			'unicorn/no-barrel-files': 'error',
+			'unicorn/no-manually-wrapped-comments': 'error',
+			'unicorn/no-two-element-array-literal-loop': 'error',
+			'unicorn/no-unnecessary-default-arguments': 'error',
+			'unicorn/no-unnecessary-global-this': 'error',
+			'unicorn/prefer-uint8array-base64': 'error',
+			'unicorn/template-indent': 'error',
+
 			// Customized
+			'@eslint-community/eslint-comments/require-description': ['error', {ignore: ['eslint-enable']}],
+			'@stylistic/max-len': ['error', {code: 1000}],
+			'unicorn/switch-case-braces': ['error', 'avoid'],
 			'unicorn/prefer-query-selector': ['error', {allowWithVariables: true}],
 			'unicorn/prefer-short-arrow-method': ['error', 'consistent-as-needed'],
 			'unicorn/name-replacements': ['error', nameReplacements],
@@ -91,6 +103,8 @@ export default defineConfig([
 		files: ['**/*.ts', '**/*.tsx'],
 		rules: {
 			'@stylistic/jsx-self-closing-comp': 'error',
+			'@typescript-eslint/no-invalid-void-type': 'error',
+			'@typescript-eslint/no-redundant-type-constituents': 'error',
 			'@typescript-eslint/no-use-before-define': 'error',
 			'refined-github/avoid-backlinks': 'error',
 			'refined-github/prefer-selector-helper': 'error',
@@ -159,6 +173,8 @@ export default defineConfig([
 		rules: {
 			'css/no-important': 'off', // Intentionally used to override GitHub styles
 			'css/use-baseline': 'off', // We support the latest browsers only
+			'css/prefer-logical-properties': 'error',
+			'cssicorn/consistent-property-order': 'error',
 			'unicorn/single-line-block-comment-style': ['error', 'single-line'],
 			'unicorn/no-adjacent-block-comments': 'off', // Less readable for our CSS style
 			'unicorn/name-replacements': ['error', {...nameReplacements, checkVariables: false}], // Class names come from GitHub, only check filenames
