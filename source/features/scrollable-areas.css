@@ -13,15 +13,14 @@ html:not([rgh-OFF-scrollable-areas]) {
 				pre *
 			) {
 				position: relative; /* OctoLinker compat: attach the purple balls to the scroll */
-				max-block-size: 30.5em;
-				/* eslint-disable-next-line css/prefer-logical-properties -- Safari 18 lacks `overflow-block` */
+				max-height: 30.5em;
 				overflow-y: auto;
 			}
 		}
 
 		/* A tiny scroll bar appears when the last paragraph contains a `code` or `g-emoji` tag #3012 #4597 */
 		blockquote {
-			padding-block-end: 0.2em; /* Do not add to `pre` #5540 */
+			padding-bottom: 0.2em; /* Do not add to `pre` #5540 */
 		}
 	}
 }

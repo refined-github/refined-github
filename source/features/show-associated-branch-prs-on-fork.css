@@ -12,7 +12,7 @@
 
 	> [class*='Box'] {
 		/* Drop forced height on pre-existing cell */
-		block-size: auto;
+		height: auto;
 	}
 }
 
@@ -23,7 +23,7 @@
 		var(--borderColor-default, var(--color-border-default, fuchsia));
 	border-radius: 999px;
 	padding: 0 7px;
-	block-size: 20px;
+	height: 20px;
 	color: var(--fgColor-muted, var(--color-fg-muted, fuchsia));
 	text-decoration: none !important;
 	white-space: nowrap;

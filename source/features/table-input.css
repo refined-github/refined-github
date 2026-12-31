@@ -6,8 +6,8 @@
 		z-index: 99;
 		margin: auto;
 		padding: 3px;
-		inline-size: fit-content;
-		block-size: fit-content;
+		width: fit-content;
+		height: fit-content;
 		font-size: var(--rgh-table-input-size);
 	}
 }

@@ -22,8 +22,8 @@
 		position: absolute;
 		clip-path: inset(50%);
 		margin: 0;
-		inline-size: 1px;
-		block-size: 1px;
+		width: 1px;
+		height: 1px;
 		overflow: hidden;
 	}
 }

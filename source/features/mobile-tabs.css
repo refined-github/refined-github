@@ -23,7 +23,7 @@
 					var(--color-action-list-item-default-hover-bg, fuchsia)
 				);
 				padding: 6px 10px;
-				min-inline-size: 50px;
+				min-width: 50px;
 
 				&:hover {
 					background: var(
@@ -33,7 +33,7 @@
 				}
 
 				&[aria-current]::after {
-					inset-block-end: -9px !important;
+					bottom: -9px !important;
 				}
 
 				&:not(:has(.rgh-extensible-nav-counter)) {
@@ -49,14 +49,14 @@
 				[data-content] {
 					display: block !important; /* Override `[hidden]` if present */
 					grid-area: title;
-					margin-block-start: 5px;
+					margin-top: 5px;
 					color: transparent !important;
 					font-size: 0.6px;
 					line-height: 1;
 
 					&::before {
 						visibility: inherit;
-						block-size: auto;
+						height: auto;
 						content: attr(data-content);
 						color: var(--fgColor-default, var(--color-fg-default, fuchsia));
 						font-weight: inherit;
@@ -77,7 +77,7 @@
 					border: none;
 					background: none;
 					padding: 0;
-					min-inline-size: min-content;
+					min-width: min-content;
 				}
 			}
 		}

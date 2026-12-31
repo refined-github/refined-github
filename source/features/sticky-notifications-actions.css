@@ -13,8 +13,8 @@
 		.Box:has(.js-notifications-mark-all-prompt) {
 			.Box-header {
 				position: sticky;
+				top: var(--sticky-padding);
 				z-index: 10;
-				inset-block-start: var(--sticky-padding);
 
 				/* Cover up the content seen through the rounded corners above */
 				box-shadow: 0
@@ -34,7 +34,7 @@
 		}
 
 		.js-notifications-banners-target {
-			margin-block-end: calc(
+			margin-bottom: calc(
 				max(var(--shadow-blur-radius) * 0.6, 0px) + var(--shadow-spread-radius)
 			);
 		}

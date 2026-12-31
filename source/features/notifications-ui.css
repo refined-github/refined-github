@@ -41,11 +41,11 @@ html:not([rgh-OFF-notifications-ui]) {
 
 			> .Button--fullWidth {
 				flex-grow: 1;
-				inline-size: auto !important;
+				width: auto !important;
 			}
 
 			> .notification-configure-filters {
-				inline-size: auto !important;
+				width: auto !important;
 			}
 		}
 
@@ -66,7 +66,7 @@ html:not([rgh-OFF-notifications-ui]) {
 			order: 3;
 
 			/* Align sort/group to the right */
-			margin-inline-start: auto;
+			margin-left: auto;
 		}
 		.notification-group-by {
 			order: 6;
@@ -80,7 +80,7 @@ html:not([rgh-OFF-notifications-ui]) {
 		/* Move search box inline when it's missing "All|Unread" (any ?query= URL) */
 		.notifications-query-builder-wrapper:first-child {
 			flex-grow: 1;
-			inline-size: auto !important;
+			width: auto !important;
 		}
 	}
 

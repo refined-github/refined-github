@@ -5,7 +5,7 @@ html:not([rgh-OFF-repo-header-info]) {
 		li:last-child {
 		/* Matches the `isSmallDevice` JS check */
 		@media (width >= 500px) {
-			padding-inline-end: 6em;
+			padding-right: 6em;
 		}
 	}
 
@@ -25,7 +25,7 @@ html:not([rgh-OFF-repo-header-info]) {
 
 		> .commit-build-statuses {
 			display: flex;
-			block-size: 100%;
+			height: 100%;
 
 			/* Make the whole button clickable, including the padding */
 			> summary {

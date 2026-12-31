@@ -21,7 +21,7 @@
 
 		/* Reset commit title spacing */
 		.min-width-0 .mb-1 {
-			margin-block-end: 0 !important;
+			margin-bottom: 0 !important;
 		}
 
 		.mb-1 ~ * /* Commit metadata */,
@@ -57,5 +57,5 @@ html:not([rgh-OFF-align-issue-labels])
 	)
 	[data-listview-item-title-container]
 	> [class*='heading'] {
-	padding-block-end: 5px !important;
+	padding-bottom: 5px !important;
 }

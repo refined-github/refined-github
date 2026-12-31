@@ -1,7 +1,7 @@
 .rgh-quick-file-edit {
 	/* Widen column to avoid bumps in directory-less listings */
 	display: inline-block;
-	inline-size: 16px;
+	width: 16px;
 	font-size: 0;
 	line-height: 0;
 

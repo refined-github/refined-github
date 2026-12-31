@@ -4,7 +4,7 @@
 	--content-width: 750px; /* Sync with media query below */
 	--viewport-margin: 30px;
 
-	max-inline-size: none;
+	max-width: none;
 }
 
 body {
@@ -14,7 +14,7 @@ body {
 form {
 	margin: auto;
 	padding-block: 1em;
-	max-inline-size: var(--content-width);
+	max-width: var(--content-width);
 }
 
 html::after {
@@ -22,7 +22,7 @@ html::after {
 	display: block;
 	filter: opacity(0.1) saturate(0) brightness(1.2);
 	background: url('icon.png') center no-repeat;
-	block-size: 50vb;
+	height: 50vh;
 	content: '';
 }
 
@@ -34,17 +34,17 @@ html::after {
 
 p,
 ul {
-	margin-block-start: 0;
+	margin-top: 0;
 }
 
 /* :not() due to https://github.com/refined-github/refined-github/issues/8062 */
 p:last-child:where(:not(.info p, background-status p)),
 ul:last-child {
-	margin-block-end: 0;
+	margin-bottom: 0;
 }
 
 ul {
-	padding-inline-start: 0;
+	padding-left: 0;
 	list-style: none;
 }
 
@@ -53,7 +53,7 @@ storage-usage {
 }
 
 details {
-	margin-block-end: 1em;
+	margin-bottom: 1em;
 
 	--border-radius: 6px;
 
@@ -79,18 +79,18 @@ summary {
 
 	display: flex;
 	position: sticky;
+	top: 0;
 	align-items: center;
 	gap: 0.5em;
 	z-index: 1;
-	inset-block-start: 0;
 	background: light-dark(#f6f8fa, #141415);
 	padding: var(--summary-padding);
 	font-weight: bold;
 	list-style: none;
 
 	[open] & {
-		border-start-start-radius: var(--border-radius);
-		border-start-end-radius: var(--border-radius);
+		border-top-right-radius: var(--border-radius);
+		border-top-left-radius: var(--border-radius);
 	}
 }
 
@@ -123,7 +123,7 @@ svg {
 	animation: show 0s 1s both;
 	box-sizing: border-box;
 	margin: var(--viewport-margin) auto;
-	max-inline-size: var(--content-width);
+	max-width: var(--content-width);
 	div {
 		white-space: pre-line;
 	}

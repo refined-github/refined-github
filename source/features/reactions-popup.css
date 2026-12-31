@@ -33,13 +33,13 @@ div[data-visibility-visible]:has(
 	> ul > li[class*='ReactionsMenuItem-module']
 ) {
 	/* Reset the width */
-	min-inline-size: 0 !important;
+	min-width: 0 !important;
 
 	/* Center */
 	/* https://github.com/refined-github/refined-github/issues/8605 */
 	position-area: center;
-	inset-block-start: auto;
-	inset-inline-start: auto;
+	top: auto;
+	left: auto;
 
 	/* Keep in view on mobile too */
 	translate: 6px;

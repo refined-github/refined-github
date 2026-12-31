@@ -24,12 +24,12 @@ ul[aria-label='Drag and drop pinned issues list.'] a[class*='Link__'] code {
 /* Test: https://github.com/refined-github/refined-github/releases */
 :root {
 	[action$='/releases'] .subnav-search-icon {
-		margin-block-start: -1px;
+		margin-top: -1px;
 	}
 
 	/* Chrome only, on focus */
 	#release-filter::-webkit-calendar-picker-indicator {
-		margin-block-start: -4px;
+		margin-top: -4px;
 	}
 }
 
@@ -68,14 +68,14 @@ ul[aria-label='Drag and drop pinned issues list.'] a[class*='Link__'] code {
 /* Info: https://github.com/refined-github/refined-github/issues/7187 */
 /* Test: https://github.com/refined-github/sandbox/compare/default-a...fregante-patch-2?expand=1 */
 div.markdown-body {
-	min-block-size: 2em !important;
+	min-height: 2em !important;
 }
 
 /* Fix issue picker overflowing the viewport in PRs when it contains long unbreakable issue titles */
 /* Info: https://github.com/refined-github/refined-github/pull/8454 */
 /* Test: type "#113" in https://github.com/refined-github/sandbox/pull/4 */
 .suggester-container li {
-	max-inline-size: 500px;
+	max-width: 500px;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
@@ -125,10 +125,10 @@ div[class*='activityHeader'] {
 		flex-basis: max-content;
 
 		/* "Enough space" must always allow to *not* wrap below the avatar */
-		max-inline-size: calc(100% - 32px);
+		max-width: calc(100% - 32px);
 
 		a[class*='AuthorName'] {
-			max-inline-size: 100%;
+			max-width: 100%;
 			overflow-wrap: break-word;
 		}
 	}
@@ -148,14 +148,14 @@ div[class*='activityHeader'] {
 		flex-grow: 0;
 		flex-basis: max-content;
 		flex-wrap: wrap;
-		margin-inline-start: auto;
+		margin-left: auto;
 	}
 
 	/* Limit length of "Edited by" username to avoid overflow */
 	[class*='editorLogin'] {
 		display: inline-block;
 		vertical-align: bottom;
-		max-inline-size: 100px;
+		max-width: 100px;
 		overflow: hidden;
 		text-overflow: ellipsis;
 	}
@@ -169,20 +169,20 @@ review-thread-collapsible > .js-toggle-outdated-comments {
 	flex-wrap: wrap !important;
 	/* Keep original height after making chevron's position absolute */
 	padding: 8px !important;
-	min-block-size: 38px;
+	min-height: 38px;
 	/* Keep chevron inside */
 	position: relative;
 
 	.review-thread-chevron {
 		position: absolute;
-		inset-block-start: 5px;
+		top: 5px;
 	}
 
 	/* File name + badge */
 	> .flex-auto {
 		flex-wrap: wrap !important;
 		/* button width (28px) + margin (8px) */
-		margin-inline-start: 36px;
+		margin-left: 36px;
 
 		> .Link--primary {
 			word-break: normal !important;
@@ -225,10 +225,10 @@ review-thread-collapsible > .js-toggle-outdated-comments {
 /* Test: https://github.com/refined-github/refined-github/issues/9319 */
 .markdown-body {
 	p ~ a > img {
-		margin-block-end: var(--base-size-16);
+		margin-bottom: var(--base-size-16);
 	}
 	p ~ animated-image > a > img {
-		margin-block-end: var(--base-size-8);
+		margin-bottom: var(--base-size-8);
 	}
 	p > a > img[style*='display: block'] {
 		margin-block: var(--base-size-16);
@@ -268,5 +268,5 @@ review-thread-collapsible > .js-toggle-outdated-comments {
 /* Test: https://github.com/refined-github/refined-github */
 [data-testid='responsive-social-buttons'] {
 	flex-wrap: wrap;
-	max-inline-size: 100%;
+	max-width: 100%;
 }

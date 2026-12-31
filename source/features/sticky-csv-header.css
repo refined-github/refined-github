@@ -3,27 +3,27 @@
 		/* Make first column sticky */
 		&:first-child {
 			position: sticky;
+			left: 0;
 			z-index: 1;
-			inset-inline-start: 0;
 			background-clip: padding-box;
 		}
 
 		/* Prevent double borders */
 		&:last-child {
-			border-inline-end: none;
+			border-right: none;
 		}
 	}
 }
 
 .blob-wrapper.type-csv,
 .Box:has(.csv-data) {
-	border-block-end: none;
-	border-end-start-radius: 0;
-	border-end-end-radius: 0;
+	border-bottom: none;
+	border-bottom-right-radius: 0;
+	border-bottom-left-radius: 0;
 }
 
 .markdown-body .csv-data tbody tr:last-child td:first-child {
-	border-block-end: 1px solid
+	border-bottom: 1px solid
 		var(--borderColor-default, var(--color-border-default, fuchsia));
 }
 

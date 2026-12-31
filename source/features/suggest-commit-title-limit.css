@@ -8,13 +8,13 @@
 	/* `isPR` */
 	[data-testid='mergebox-partial'] input[type='text'] {
 		box-sizing: content-box; /* Exclude padding/border from `width`; No need to mess with `calc` */
-		inline-size: 72ch;
+		width: 72ch;
 	}
 
 	/* `isPR`: Tighten input wrapper around input because it has the border style */
 	[data-testid='mergebox-partial']
 		span[class*='TextInputBaseWrapper'][aria-busy] {
-		max-inline-size: min-content;
+		max-width: min-content;
 	}
 }
 

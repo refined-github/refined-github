@@ -80,7 +80,7 @@ html:not([rgh-OFF-no-unnecessary-split-diff-view]) {
 	/* Align line number cells with the header first cell */
 	.diff-line-number,
 	[class*='DiffLineNumber'] {
-		min-inline-size: 40px;
+		min-width: 40px;
 	}
 
 	.diff-line-row,
@@ -91,7 +91,7 @@ html:not([rgh-OFF-no-unnecessary-split-diff-view]) {
 			/* Only additions: hide the left side */
 			display: var(--rgh-left-side-d, table-cell) !important;
 			/* Only deletions: expand the left side */
-			inline-size: var(--rgh-left-side-w, auto) !important;
+			width: var(--rgh-left-side-w, auto) !important;
 		}
 
 		/* The right side (additions) */
@@ -100,7 +100,7 @@ html:not([rgh-OFF-no-unnecessary-split-diff-view]) {
 			/* Only deletions: hide the right side */
 			display: var(--rgh-right-side-d, table-cell) !important;
 			/* Only additions: expand the right side */
-			inline-size: var(--rgh-right-side-w, auto) !important;
+			width: var(--rgh-right-side-w, auto) !important;
 		}
 	}
 }

@@ -1,15 +1,15 @@
 .rgh-mention-avatar::before {
 	display: inline-block;
 	vertical-align: middle;
-	margin-inline-end: 0.2em;
+	margin-right: 0.2em;
 	border-radius: 50%;
 	background-image: var(--avatar-url);
 	background-position: center;
 	background-size: cover;
-	inline-size: 1em !important;
-	min-inline-size: 16px;
-	block-size: 1em;
-	min-block-size: 16px;
+	width: 1em !important;
+	min-width: 16px;
+	height: 1em;
+	min-height: 16px;
 	content: '';
 }
 

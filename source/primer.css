@@ -21,20 +21,20 @@ To verify a rule: compare it with the original, then check the feature on a page
 	color: var(--fgColor-default, fuchsia);
 }
 :where(.flash:not(.Banner) .octicon) {
-	margin-inline-end: var(--base-size-12);
+	margin-right: var(--base-size-12);
 	color: var(--fgColor-accent, fuchsia);
 }
 :where(.flash-close:not(.Banner-close)) {
-	float: inline-end;
+	float: right;
 	appearance: none;
 	cursor: pointer;
-	margin-block-start: calc(var(--base-size-4) * -1);
+	margin-top: calc(var(--base-size-4) * -1);
 	border: 0;
 	background: none;
 	text-align: center;
 }
 :where(.flash-close:not(.Banner-close) .octicon) {
-	margin-inline-end: 0;
+	margin-right: 0;
 }
 :where(.flash-warn:not(.Banner)) {
 	border-color: var(--borderColor-attention-muted, fuchsia);
@@ -70,7 +70,7 @@ To verify a rule: compare it with the original, then check the feature on a page
 	color: var(--fgColor-success, fuchsia);
 }
 :where(.flash-full:not(.Banner)) {
-	margin-block-start: calc(var(--borderWidth-thin) * -1);
+	margin-top: calc(var(--borderWidth-thin) * -1);
 	border-width: var(--borderWidth-thin) 0;
 	border-radius: 0;
 }
@@ -96,19 +96,18 @@ To verify a rule: compare it with the original, then check the feature on a page
 	background-color: var(--bgColor-default, fuchsia);
 }
 :where(.Box-row) {
-	margin-block-start: calc(var(--borderWidth-thin) * -1);
-	border-block-start: var(--borderWidth-thin) solid
-		var(--borderColor-muted, fuchsia);
+	margin-top: calc(var(--borderWidth-thin) * -1);
+	border-top: var(--borderWidth-thin) solid var(--borderColor-muted, fuchsia);
 	padding: var(--stack-padding-normal);
 	list-style-type: none;
 }
 :where(.Box-row:first-of-type) {
-	border-start-start-radius: var(--borderRadius-medium);
-	border-start-end-radius: var(--borderRadius-medium);
+	border-top-right-radius: var(--borderRadius-medium);
+	border-top-left-radius: var(--borderRadius-medium);
 }
 :where(.Box-row:last-of-type) {
-	border-end-start-radius: var(--borderRadius-medium);
-	border-end-end-radius: var(--borderRadius-medium);
+	border-bottom-right-radius: var(--borderRadius-medium);
+	border-bottom-left-radius: var(--borderRadius-medium);
 }
 
 /* buttons.css */
@@ -157,29 +156,29 @@ To verify a rule: compare it with the original, then check the feature on a page
 	content: '';
 }
 .BtnGroup + .BtnGroup, .BtnGroup + .btn {
-	margin-inline-start: var(--base-size-4);
+	margin-left: var(--base-size-4);
 }
 .BtnGroup-item {
 	position: relative;
-	float: inline-start;
+	float: left;
+	border-right-width: 0;
 	border-radius: 0;
-	border-inline-end-width: 0;
 }
 .BtnGroup-item:first-child {
-	border-start-start-radius: 6px;
-	border-end-start-radius: 6px;
+	border-top-left-radius: 6px;
+	border-bottom-left-radius: 6px;
 }
 .BtnGroup-item:last-child {
-	border-inline-end-width: 1px;
-	border-start-end-radius: 6px;
-	border-end-end-radius: 6px;
+	border-right-width: 1px;
+	border-top-right-radius: 6px;
+	border-bottom-right-radius: 6px;
 }
 .BtnGroup-item.selected,
 .BtnGroup-item[aria-selected='true'],
 .BtnGroup-item:focus,
 .BtnGroup-item:active,
 .BtnGroup-item:hover {
-	border-inline-end-width: 1px;
+	border-right-width: 1px;
 }
 .BtnGroup-item.selected + .BtnGroup-item,
 .BtnGroup-item.selected + .BtnGroup-parent .BtnGroup-item,
@@ -191,30 +190,30 @@ To verify a rule: compare it with the original, then check the feature on a page
 .BtnGroup-item:active + .BtnGroup-parent .BtnGroup-item,
 .BtnGroup-item:hover + .BtnGroup-item,
 .BtnGroup-item:hover + .BtnGroup-parent .BtnGroup-item {
-	border-inline-start-width: 0;
+	border-left-width: 0;
 }
 .BtnGroup-parent {
-	float: inline-start;
+	float: left;
 }
 .BtnGroup-parent:first-child .BtnGroup-item {
-	border-start-start-radius: 6px;
-	border-end-start-radius: 6px;
+	border-top-left-radius: 6px;
+	border-bottom-left-radius: 6px;
 }
 .BtnGroup-parent:last-child .BtnGroup-item {
-	border-inline-end-width: 1px;
-	border-start-end-radius: 6px;
-	border-end-end-radius: 6px;
+	border-right-width: 1px;
+	border-top-right-radius: 6px;
+	border-bottom-right-radius: 6px;
 }
 .BtnGroup-parent .BtnGroup-item {
+	border-right-width: 0;
 	border-radius: 0;
-	border-inline-end-width: 0;
 }
 .BtnGroup-parent.selected .BtnGroup-item,
 .BtnGroup-parent[aria-selected='true'] .BtnGroup-item,
 .BtnGroup-parent:focus .BtnGroup-item,
 .BtnGroup-parent:active .BtnGroup-item,
 .BtnGroup-parent:hover .BtnGroup-item {
-	border-inline-end-width: 1px;
+	border-right-width: 1px;
 }
 .BtnGroup-parent.selected + .BtnGroup-item,
 .BtnGroup-parent.selected + .BtnGroup-parent .BtnGroup-item,
@@ -226,7 +225,7 @@ To verify a rule: compare it with the original, then check the feature on a page
 .BtnGroup-parent:active + .BtnGroup-parent .BtnGroup-item,
 .BtnGroup-parent:hover + .BtnGroup-item,
 .BtnGroup-parent:hover + .BtnGroup-parent .BtnGroup-item {
-	border-inline-start-width: 0;
+	border-left-width: 0;
 }
 .BtnGroup-item:focus,
 .BtnGroup-item:active,

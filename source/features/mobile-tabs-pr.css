@@ -11,8 +11,8 @@
 		white-space: nowrap;
 
 		/* Fit the text, but keep the icon + number on one line */
-		inline-size: min-content;
-		min-inline-size: 80px;
+		width: min-content;
+		min-width: 80px;
 
 		svg {
 			display: block !important;
@@ -24,7 +24,7 @@
 			order: -1;
 			margin: 0 !important;
 			/* Optical alignment */
-			margin-inline-end: -0.5em !important;
+			margin-right: -0.5em !important;
 		}
 	}
 }
@@ -37,7 +37,7 @@
 			margin: 0;
 			background: none;
 			padding: 0;
-			min-inline-size: 0;
+			min-width: 0;
 		}
 	}
 }

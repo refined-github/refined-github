@@ -10,8 +10,8 @@
 	border-radius: 8px;
 	background: var(--fgColor-default, fuchsia);
 	padding: 6px 12px;
-	inline-size: fit-content;
-	block-size: fit-content;
+	width: fit-content;
+	height: fit-content;
 	pointer-events: none;
 	color: var(--bgColor-default, fuchsia);
 	font-size: 14px;

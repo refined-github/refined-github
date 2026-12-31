@@ -172,7 +172,6 @@ export default defineConfig([
 		rules: {
 			'css/no-important': 'off', // Intentionally used to override GitHub styles
 			'css/use-baseline': 'off', // We support the latest browsers only
-			'css/prefer-logical-properties': 'error',
 			'cssicorn/consistent-property-order': 'error',
 			'unicorn/single-line-block-comment-style': ['error', 'single-line'],
 			'unicorn/no-adjacent-block-comments': 'off', // Less readable for our CSS style
