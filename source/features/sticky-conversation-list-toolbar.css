@@ -4,7 +4,7 @@
 /* https://github.com/issues */
 #js-issues-toolbar.Box > .Box-header {
 	position: sticky;
-	top: 0;
+	inset-block-start: 0;
 	z-index: 25; /* Must be above .modal-backdrop (z-index 20) #1317 */
 }
 

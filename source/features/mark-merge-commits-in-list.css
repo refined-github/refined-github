@@ -9,6 +9,6 @@
 
 	&.TimelineItem--condensed .octicon-git-merge {
 		/* Align icon to the line; rem used to match the native units */
-		margin-left: 0.5rem;
+		margin-inline-start: 0.5rem;
 	}
 }

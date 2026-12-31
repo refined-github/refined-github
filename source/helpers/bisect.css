@@ -3,13 +3,13 @@
 /* Test: start the "Identify feature" wizard from the options */
 #rgh-bisect-dialog {
 	position: fixed;
-	bottom: 50%;
-	right: 50%;
 	translate: 50% 50%;
-	min-width: 380px; /* Avoids a width change on the last step which causes the YES button to be where NO was */
+	inset-block-end: 50%;
+	inset-inline-end: 50%;
+	min-inline-size: 380px; /* Avoids a width change on the last step which causes the YES button to be where NO was */
+	z-index: 2147483647;
 	box-shadow: var(
 		--shadow-floating-large,
 		var(--color-shadow-large, var(--color-toast-shadow))
 	);
-	z-index: 2147483647;
 }

@@ -2,14 +2,14 @@
 	position: relative;
 
 	svg {
-		pointer-events: none;
 		position: absolute;
-		bottom: 2px;
-		right: 2px;
+		paint-order: stroke;
 		fill: #333;
 		stroke: #fff;
 		stroke-width: 4px;
-		paint-order: stroke;
+		inset-block-end: 2px;
+		inset-inline-end: 2px;
 		overflow: visible !important;
+		pointer-events: none;
 	}
 }

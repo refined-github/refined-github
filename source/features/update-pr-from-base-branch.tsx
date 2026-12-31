@@ -155,7 +155,7 @@ async function manageButtonGroup(stateIcon: Element): Promise<void> {
 	throw new TypeError('Unexpected state icon', {cause: stateIcon});
 }
 
-async function init(signal: AbortSignal): Promise<false | void> {
+async function init(signal: AbortSignal): Promise<FeatureInitResult> {
 	delegate(feature.selector, 'click', handler, {signal});
 	observe(
 		'section[aria-label="Conflicts"] .flex-shrink-0 > :first-child',

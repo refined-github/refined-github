@@ -1,8 +1,8 @@
 /* Styles mostly copied from React component */
 :root .rgh-pr-box {
 	display: flex;
-	align-items: center;
 	flex-wrap: wrap;
+	align-items: center;
 	gap: 4px;
 }
 
@@ -12,21 +12,21 @@
 
 	> [class*='Box'] {
 		/* Drop forced height on pre-existing cell */
-		height: auto;
+		block-size: auto;
 	}
 }
 
 .rgh-pr-link {
-	color: var(--fgColor-muted, var(--color-fg-muted, fuchsia));
+	display: inline-flex;
 	align-items: center;
 	border: solid 1px
 		var(--borderColor-default, var(--color-border-default, fuchsia));
-	text-decoration: none !important;
 	border-radius: 999px;
-	display: inline-flex;
-	white-space: nowrap;
-	height: 20px;
 	padding: 0 7px;
+	block-size: 20px;
+	color: var(--fgColor-muted, var(--color-fg-muted, fuchsia));
+	text-decoration: none !important;
+	white-space: nowrap;
 	&:hover {
 		background-color: var(--bgColor-muted, var(--color-canvas-subtle, fuchsia));
 	}

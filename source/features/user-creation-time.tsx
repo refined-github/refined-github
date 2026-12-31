@@ -31,7 +31,7 @@ async function init(): Promise<void> {
 			<Clock />
 			<span>
 				{'Joined '}
-				<relative-time dateTime={date.toISOString()}>
+				<relative-time datetime={date.toISOString()}>
 					{date.toLocaleDateString()}
 				</relative-time>
 			</span>

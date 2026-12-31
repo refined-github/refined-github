@@ -1,9 +1,9 @@
 .rgh-quick-file-edit {
 	/* Widen column to avoid bumps in directory-less listings */
-	width: 16px;
+	display: inline-block;
+	inline-size: 16px;
 	font-size: 0;
 	line-height: 0;
-	display: inline-block;
 
 	/* Only shows one icon at a time, depending on hover status */
 	&:not(:hover) .octicon-pencil,

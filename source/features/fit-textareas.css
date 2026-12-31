@@ -1,9 +1,9 @@
 .rgh-fit-textareas {
-	min-height: 4.5lh;
-	max-height: none !important;
+	min-block-size: 4.5lh;
+	max-block-size: none !important;
 	field-sizing: content;
 }
 
 :root textarea.rgh-fit-textareas.form-control {
-	height: auto;
+	block-size: auto;
 }

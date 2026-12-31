@@ -19,11 +19,11 @@
 		.rgh-select-notifications .octicon-git-pull-request-draft,
 		/* Notification list */
 		.notification-list-item-link .octicon-git-pull-request-draft {
+			paint-order: stroke;
 			stroke: var(--fgColor-muted, var(--color-fg-muted, fuchsia));
 			stroke-width: 1.2px;
-			color: var(--rgh-background, fuchsia) !important;
-			paint-order: stroke;
 			overflow: visible !important;
+			color: var(--rgh-background, fuchsia) !important;
 		}
 	}
 }

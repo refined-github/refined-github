@@ -37,7 +37,7 @@
 	align-self: flex-start !important;
 
 	svg {
-		height: 20px;
+		block-size: 20px;
 	}
 }
 

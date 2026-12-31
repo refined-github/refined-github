@@ -9,14 +9,14 @@ li[data-testid='commit-row-item'] code,
 div[class*='commitMessageContainer'] code,
 /* Test: https://github.com/refined-github/refined-github/issues (pinned issues) */
 ul[aria-label='Drag and drop pinned issues list.'] a[class*='Link__'] code {
-	padding: 2px 4px;
+	border-radius: 6px;
 	background-color: var(
 		--bgColor-neutral-muted,
 		var(--color-neutral-muted, fuchsia)
 	);
+	padding: 2px 4px;
 	font-size: 0.9em;
 	line-height: 1;
-	border-radius: 6px;
 }
 
 /* Align icons in the release search field */
@@ -24,12 +24,12 @@ ul[aria-label='Drag and drop pinned issues list.'] a[class*='Link__'] code {
 /* Test: https://github.com/refined-github/refined-github/releases */
 :root {
 	[action$='/releases'] .subnav-search-icon {
-		margin-top: -1px;
+		margin-block-start: -1px;
 	}
 
 	/* Chrome only, on focus */
 	#release-filter::-webkit-calendar-picker-indicator {
-		margin-top: -4px;
+		margin-block-start: -4px;
 	}
 }
 
@@ -44,14 +44,14 @@ ul[aria-label='Drag and drop pinned issues list.'] a[class*='Link__'] code {
 		background-color: transparent;
 
 		&.user-has-reacted {
-			color: var(
-				--reactionButton-selected-fgColor-rest,
-				var(--color-accent-fg, fuchsia)
-			);
 			background-color: var(
 				--reactionButton-selected-bgColor-rest,
 				var(--color-accent-subtle, fuchsia)
 			) !important;
+			color: var(
+				--reactionButton-selected-fgColor-rest,
+				var(--color-accent-fg, fuchsia)
+			);
 		}
 	}
 }
@@ -68,14 +68,14 @@ ul[aria-label='Drag and drop pinned issues list.'] a[class*='Link__'] code {
 /* Info: https://github.com/refined-github/refined-github/issues/7187 */
 /* Test: https://github.com/refined-github/sandbox/compare/default-a...fregante-patch-2?expand=1 */
 div.markdown-body {
-	min-height: 2em !important;
+	min-block-size: 2em !important;
 }
 
 /* Fix issue picker overflowing the viewport in PRs when it contains long unbreakable issue titles */
 /* Info: https://github.com/refined-github/refined-github/pull/8454 */
 /* Test: type "#113" in https://github.com/refined-github/sandbox/pull/4 */
 .suggester-container li {
-	max-width: 500px;
+	max-inline-size: 500px;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
@@ -85,8 +85,8 @@ div.markdown-body {
 /* Info: https://github.com/refined-github/refined-github/issues/8803 */
 /* Test: https://github.com/refined-github/sandbox/tags */
 .dropdown-item.btn-link.color-fg-danger:hover {
-	color: var(--fgColor-onEmphasis, fuchsia) !important;
 	background-color: var(--bgColor-danger-emphasis, fuchsia);
+	color: var(--fgColor-onEmphasis, fuchsia) !important;
 }
 
 /* Vertically center PR summary row */
@@ -109,8 +109,8 @@ div[class*='ActivityHeaderGridLayout'],
 /* Test: https://github.com/refined-github/sandbox/issues/131 */
 div[class*='activityHeader'] {
 	display: flex;
-	flex-wrap: wrap;
 	row-gap: 2px;
+	flex-wrap: wrap;
 	justify-content: flex-start;
 
 	/* Issue body */
@@ -125,11 +125,11 @@ div[class*='activityHeader'] {
 		flex-basis: max-content;
 
 		/* "Enough space" must always allow to *not* wrap below the avatar */
-		max-width: calc(100% - 32px);
+		max-inline-size: calc(100% - 32px);
 
 		a[class*='AuthorName'] {
+			max-inline-size: 100%;
 			overflow-wrap: break-word;
-			max-width: 100%;
 		}
 	}
 
@@ -146,18 +146,18 @@ div[class*='activityHeader'] {
 	> [class*='actionsWrapper'],
 	> div[data-testid='comment-header-right-side-items'] {
 		flex-grow: 0;
-		flex-wrap: wrap;
 		flex-basis: max-content;
-		margin-left: auto;
+		flex-wrap: wrap;
+		margin-inline-start: auto;
 	}
 
 	/* Limit length of "Edited by" username to avoid overflow */
 	[class*='editorLogin'] {
-		max-width: 100px;
 		display: inline-block;
-		text-overflow: ellipsis;
-		overflow: hidden;
 		vertical-align: bottom;
+		max-inline-size: 100px;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 }
 
@@ -165,28 +165,28 @@ div[class*='activityHeader'] {
 /* Info: https://github.com/refined-github/refined-github/issues/9186 */
 /* Test: https://github.com/refined-github/sandbox/pull/47#pullrequestreview-4175514676 */
 review-thread-collapsible > .js-toggle-outdated-comments {
-	flex-wrap: wrap !important;
 	row-gap: 8px;
+	flex-wrap: wrap !important;
 	/* Keep original height after making chevron's position absolute */
 	padding: 8px !important;
-	min-height: 38px;
+	min-block-size: 38px;
 	/* Keep chevron inside */
 	position: relative;
 
 	.review-thread-chevron {
 		position: absolute;
-		top: 5px;
+		inset-block-start: 5px;
 	}
 
 	/* File name + badge */
 	> .flex-auto {
 		flex-wrap: wrap !important;
 		/* button width (28px) + margin (8px) */
-		margin-left: 36px;
+		margin-inline-start: 36px;
 
 		> .Link--primary {
-			overflow-wrap: anywhere;
 			word-break: normal !important;
+			overflow-wrap: anywhere;
 		}
 	}
 
@@ -211,8 +211,8 @@ review-thread-collapsible > .js-toggle-outdated-comments {
 }
 @container (width < 500px) {
 	.flex-items-center:has(> .bg-discussions-row-emoji-box) {
-		flex-direction: column-reverse;
 		row-gap: 12px;
+		flex-direction: column-reverse;
 
 		> * {
 			margin: 0 !important;
@@ -225,10 +225,10 @@ review-thread-collapsible > .js-toggle-outdated-comments {
 /* Test: https://github.com/refined-github/refined-github/issues/9319 */
 .markdown-body {
 	p ~ a > img {
-		margin-bottom: var(--base-size-16);
+		margin-block-end: var(--base-size-16);
 	}
 	p ~ animated-image > a > img {
-		margin-bottom: var(--base-size-8);
+		margin-block-end: var(--base-size-8);
 	}
 	p > a > img[style*='display: block'] {
 		margin-block: var(--base-size-16);
@@ -268,5 +268,5 @@ review-thread-collapsible > .js-toggle-outdated-comments {
 /* Test: https://github.com/refined-github/refined-github */
 [data-testid='responsive-social-buttons'] {
 	flex-wrap: wrap;
-	max-width: 100%;
+	max-inline-size: 100%;
 }

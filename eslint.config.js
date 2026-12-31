@@ -75,7 +75,6 @@ export default defineConfig([
 			'unicorn/no-manually-wrapped-comments': 'error',
 			'unicorn/no-two-element-array-literal-loop': 'error',
 			'unicorn/no-unnecessary-default-arguments': 'error',
-			'unicorn/no-unnecessary-global-this': 'error',
 			'unicorn/prefer-uint8array-base64': 'error',
 			'unicorn/template-indent': 'error',
 

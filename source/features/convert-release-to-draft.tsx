@@ -57,7 +57,7 @@ function attachButton(editButton: HTMLAnchorElement): void {
 	);
 }
 
-async function init(signal: AbortSignal): Promise<void | false> {
+async function init(signal: AbortSignal): Promise<FeatureInitResult> {
 	observe(getReleaseEditLinkSelector(), attachButton, {signal});
 	delegate('.rgh-convert-draft', 'click', onConvertClick, {signal});
 }

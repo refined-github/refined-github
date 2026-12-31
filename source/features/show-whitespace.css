@@ -1,8 +1,8 @@
 [data-rgh-whitespace] {
-	line-height: 1em;
-	background-clip: border-box;
-	background-repeat: repeat-x;
 	background-position: left center;
+	background-repeat: repeat-x;
+	background-clip: border-box;
+	line-height: 1em;
 }
 
 [data-rgh-whitespace='tab'] {

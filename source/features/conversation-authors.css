@@ -5,8 +5,8 @@
 	padding: 2px 5px;
 
 	.rgh-small-user-avatars {
-		margin-right: 4px !important;
-		margin-left: -3px;
+		margin-inline-start: -3px;
+		margin-inline-end: 4px !important;
 	}
 }
 

@@ -18,15 +18,15 @@ html:not([rgh-OFF-notifications-ui]) {
 		/* Place top 3 dropdown buttons in a row */
 		.js-notifications-container > h1.sr-only + .d-md-none {
 			display: flex !important;
-			gap: var(--gap);
 			flex-wrap: wrap;
+			gap: var(--gap);
 		}
 
 		/* Move "Manage notifications" to the right */
 		/* Use .my-2 for extra specificity */
 		.manage-notifications-responsive.my-2 {
-			margin: 0 !important;
 			order: 10;
+			margin: 0 !important;
 		}
 	}
 
@@ -40,12 +40,12 @@ html:not([rgh-OFF-notifications-ui]) {
 			flex-wrap: nowrap !important;
 
 			> .Button--fullWidth {
-				width: auto !important;
 				flex-grow: 1;
+				inline-size: auto !important;
 			}
 
 			> .notification-configure-filters {
-				width: auto !important;
+				inline-size: auto !important;
 			}
 		}
 
@@ -56,9 +56,9 @@ html:not([rgh-OFF-notifications-ui]) {
 
 		/* Place Unread, Sort, Group on one line */
 		.js-check-all-container > .flex-lg-row {
+			column-gap: var(--gap);
 			flex-direction: row !important;
 			flex-wrap: wrap;
-			column-gap: var(--gap);
 		}
 
 		.notification-sort-by {
@@ -66,7 +66,7 @@ html:not([rgh-OFF-notifications-ui]) {
 			order: 3;
 
 			/* Align sort/group to the right */
-			margin-left: auto;
+			margin-inline-start: auto;
 		}
 		.notification-group-by {
 			order: 6;
@@ -79,8 +79,8 @@ html:not([rgh-OFF-notifications-ui]) {
 
 		/* Move search box inline when it's missing "All|Unread" (any ?query= URL) */
 		.notifications-query-builder-wrapper:first-child {
-			width: auto !important;
 			flex-grow: 1;
+			inline-size: auto !important;
 		}
 	}
 

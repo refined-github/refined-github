@@ -6,7 +6,7 @@
 
 		/* Align the top of the repo root sidebar with the main page content */
 		+ p {
-			margin-top: 0 !important;
+			margin-block-start: 0 !important;
 		}
 	}
 

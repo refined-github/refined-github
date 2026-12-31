@@ -94,7 +94,7 @@ async function isBugsListing(): Promise<boolean> {
 		|| query.includes(getFullSearchQuery(bugsLabel));
 }
 
-async function addBugsTabOnce(): Promise<void | false> {
+async function addBugsTabOnce(): Promise<FeatureInitResult> {
 	// Query API as early as possible, even if it's not necessary on archived repos
 	const bugsPromise = bugs.get();
 

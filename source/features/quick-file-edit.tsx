@@ -42,7 +42,7 @@ function linkifySidebarIcon(fileIcon: Element): void {
 	addIcon(fileIcon, url);
 }
 
-async function init(signal: AbortSignal): Promise<void | false> {
+async function init(signal: AbortSignal): Promise<FeatureInitResult> {
 	observe(directoryListingFileIcon, linkifyIcon, {signal});
 	observe(sidebarFileIcon, linkifySidebarIcon, {signal});
 }

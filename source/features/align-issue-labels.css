@@ -8,22 +8,22 @@ html:not([rgh-OFF-align-issue-labels]) {
 
 				> [class*='heading'] {
 					grid-area: primary;
-					padding-top: 8px;
+					padding-block-start: 8px;
 				}
 				> span[class*='trailingBadgesSpacer'] {
 					display: none;
 				}
 				> span[class*='trailingBadgesContainer'] {
 					grid-area: -1 / main-content;
-					padding-bottom: 10px;
+					padding-block-end: 10px;
 					&:empty {
 						/* Grid gap adds additional 4px */
-						padding-bottom: 6px;
+						padding-block-end: 6px;
 					}
 					&:is(li[class*='listItem'][class*=' listItem'] *) {
 						/* Height of the main content row provides more than enough spacing */
 						/* 4px added by grid gap are extra */
-						margin-top: -4px;
+						margin-block-start: -4px;
 					}
 				}
 			}
@@ -31,11 +31,11 @@ html:not([rgh-OFF-align-issue-labels]) {
 			div[class*='metadataContainer']:is(
 				li[class*='listItem'][class*=' listItem'] *
 			) {
-				padding-top: 8px;
+				padding-block-start: 8px;
 			}
 
 			> div[class*='container'] > div[class*='inner'] {
-				padding-bottom: 0;
+				padding-block-end: 0;
 			}
 		}
 	}
@@ -55,7 +55,7 @@ html:not([rgh-OFF-align-issue-labels]) {
 
 		/* Build status */
 		.commit-build-statuses {
-			margin-left: 4px;
+			margin-inline-start: 4px;
 		}
 
 		/* Issue details line */
@@ -65,11 +65,11 @@ html:not([rgh-OFF-align-issue-labels]) {
 
 		/* Title */
 		.h4 {
-			max-width: 100%; /* #1518 */
+			max-inline-size: 100%; /* #1518 */
 		}
 
 		.IssueLabel {
-			margin-top: 4px;
+			margin-block-start: 4px;
 			font-size: 11px !important;
 		}
 	}

@@ -5,7 +5,7 @@ html:not([rgh-OFF-clean-pinned-issues]) {
 
 			/* GitHub only uses vertical sorting when the list's wrapper is narrow. The list is vertical, so force it */
 			> div:has(> ul[aria-label='Drag and drop pinned issues list.']) {
-				max-width: 767px;
+				max-inline-size: 767px;
 			}
 		}
 
@@ -13,7 +13,7 @@ html:not([rgh-OFF-clean-pinned-issues]) {
 		ul[aria-label='Drag and drop pinned issues list.'] {
 			display: table !important;
 			/* Restore the original width, since the wrapper is narrowed below. Also avoids overflow https://github.com/refined-github/refined-github/issues/9683 */
-			width: 100cqw;
+			inline-size: 100cqi;
 			/* eslint-disable-next-line cssicorn/no-deprecated-features -- Not equivalent */
 			word-break: break-word;
 
@@ -36,9 +36,9 @@ html:not([rgh-OFF-clean-pinned-issues]) {
 
 			/* Drag handle / issue container */
 			div[class*='PinnedIssueContainer'] {
-				padding: 4px 8px !important;
 				display: table-cell;
 				vertical-align: top;
+				padding: 4px 8px !important;
 			}
 
 			/* Issue content */
@@ -51,14 +51,14 @@ html:not([rgh-OFF-clean-pinned-issues]) {
 			/* Status icon */
 			span[class*='Octicon'] {
 				vertical-align: text-bottom;
-				margin-left: -1.5em;
+				margin-inline-start: -1.5em;
 				/* Pull icon a bit lower to align with the title */
 				line-height: 1.3;
 			}
 
 			/* Prevent title wrapping below the status icon */
 			a[class*='Link__'] {
-				padding-left: 1.5em;
+				padding-inline-start: 1.5em;
 			}
 
 			/* Move options button to the end if GitHub renders one here */
@@ -69,15 +69,15 @@ html:not([rgh-OFF-clean-pinned-issues]) {
 					order: 1;
 
 					/* Optically align the button to the title so it's not too near the border */
-					margin-top: 6px;
+					margin-block-start: 6px;
 				}
 			}
 
 			/* Metadata */
 			div[class*='metadataContainer'] {
-				text-align: end;
-				margin-left: 8px;
+				margin-inline-start: 8px;
 				line-height: 1.2;
+				text-align: end;
 
 				/* Since it grows, the content should still be aligned right */
 				justify-content: flex-end;
@@ -86,7 +86,7 @@ html:not([rgh-OFF-clean-pinned-issues]) {
 				align-items: flex-start;
 
 				/* Optically align the metadata to the title so it's not too near the border */
-				padding-top: 11px;
+				padding-block-start: 11px;
 
 				/* Hide "opened" */
 				[data-hovercard-type='user'] + span {

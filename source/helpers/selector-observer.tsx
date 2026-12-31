@@ -175,8 +175,8 @@ export async function waitForElement<
 >(
 	selectors: Selector | readonly Selector[],
 	{signal, stopOnDomReady}: Options = {},
-): Promise<ExpectedElement | void> {
-	return new Promise<ExpectedElement | void>(resolve => {
+): Promise<ExpectedElement | undefined> {
+	return new Promise<ExpectedElement | undefined>(resolve => {
 		observe<Selector, ExpectedElement>(selectors, element => {
 			resolve(element);
 		}, {
@@ -187,7 +187,7 @@ export async function waitForElement<
 		});
 
 		signal?.addEventListener('abort', () => {
-			resolve();
+			resolve(undefined);
 		});
 	});
 }

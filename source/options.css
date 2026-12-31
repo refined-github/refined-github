@@ -4,7 +4,7 @@
 	--content-width: 750px; /* Sync with media query below */
 	--viewport-margin: 30px;
 
-	max-width: none;
+	max-inline-size: none;
 }
 
 body {
@@ -12,18 +12,18 @@ body {
 }
 
 form {
-	max-width: var(--content-width);
 	margin: auto;
 	padding-block: 1em;
+	max-inline-size: var(--content-width);
 }
 
 html::after {
 	/* Add some extra scroll to the page to reduce section toggle jumps/scroll */
-	content: '';
 	display: block;
-	height: 50vh;
-	background: url('icon.png') center no-repeat;
 	filter: opacity(0.1) saturate(0) brightness(1.2);
+	background: url('icon.png') center no-repeat;
+	block-size: 50vb;
+	content: '';
 }
 
 @media (prefers-color-scheme: dark) {
@@ -34,17 +34,17 @@ html::after {
 
 p,
 ul {
-	margin-top: 0;
+	margin-block-start: 0;
 }
 
 /* :not() due to https://github.com/refined-github/refined-github/issues/8062 */
 p:last-child:where(:not(.info p, background-status p)),
 ul:last-child {
-	margin-bottom: 0;
+	margin-block-end: 0;
 }
 
 ul {
-	padding-left: 0;
+	padding-inline-start: 0;
 	list-style: none;
 }
 
@@ -53,7 +53,7 @@ storage-usage {
 }
 
 details {
-	margin-bottom: 1em;
+	margin-block-end: 1em;
 
 	--border-radius: 6px;
 
@@ -77,20 +77,20 @@ details {
 summary {
 	--summary-padding: 10px;
 
-	position: sticky;
 	display: flex;
+	position: sticky;
 	align-items: center;
 	gap: 0.5em;
-	top: 0;
 	z-index: 1;
+	inset-block-start: 0;
 	background: light-dark(#f6f8fa, #141415);
-	list-style: none;
 	padding: var(--summary-padding);
 	font-weight: bold;
+	list-style: none;
 
 	[open] & {
-		border-top-left-radius: var(--border-radius);
-		border-top-right-radius: var(--border-radius);
+		border-start-start-radius: var(--border-radius);
+		border-start-end-radius: var(--border-radius);
 	}
 }
 
@@ -114,16 +114,16 @@ svg {
 }
 
 .error-banner {
-	padding: 1em;
 	border: 1px solid var(--rgh-red);
 	background: color-mix(in srgb, var(--rgh-red) 10%, transparent);
+	padding: 1em;
 }
 
 #js-failed {
 	animation: show 0s 1s both;
 	box-sizing: border-box;
-	max-width: var(--content-width);
 	margin: var(--viewport-margin) auto;
+	max-inline-size: var(--content-width);
 	div {
 		white-space: pre-line;
 	}

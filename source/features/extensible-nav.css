@@ -5,13 +5,13 @@ nav.rgh-extensible-nav.d-none {
 
 .rgh-extensible-nav-removed {
 	position: absolute;
-	top: -200px;
-	left: -2000px;
 	opacity: 0.0001;
-	width: 1px;
+	inset-block-start: -200px;
+	inset-inline-start: -2000px;
+	inline-size: 1px;
 	pointer-events: none;
 	> ul {
 		/* If we let the native nav "overflow" into the dropdown, we lose the `aria-current` attribute */
-		width: 2000px;
+		inline-size: 2000px;
 	}
 }

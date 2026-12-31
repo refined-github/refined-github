@@ -19,10 +19,10 @@ html:not([rgh-OFF-clean-conversation-sidebar]) {
 
 /* Adjust spacing of empty sections */
 .discussion-sidebar-item.rgh-clean-sidebar {
-	margin-bottom: -5px;
+	margin-block-end: -5px;
 }
 
 /* Align sidebar to the top */
 .rgh-clean-sidebar .discussion-sidebar-item:first-child {
-	padding-top: 0 !important;
+	padding-block-start: 0 !important;
 }

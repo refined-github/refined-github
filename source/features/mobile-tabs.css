@@ -14,16 +14,16 @@
 
 			a {
 				display: grid;
-				min-width: 50px;
 				grid:
 					'icon counter'
 					'title title';
 				gap: 0 5px;
-				padding: 6px 10px;
 				background: var(
 					--control-transparent-bgColor-hover,
 					var(--color-action-list-item-default-hover-bg, fuchsia)
 				);
+				padding: 6px 10px;
+				min-inline-size: 50px;
 
 				&:hover {
 					background: var(
@@ -33,7 +33,7 @@
 				}
 
 				&[aria-current]::after {
-					bottom: -9px !important;
+					inset-block-end: -9px !important;
 				}
 
 				&:not(:has(.rgh-extensible-nav-counter)) {
@@ -49,35 +49,35 @@
 				[data-content] {
 					display: block !important; /* Override `[hidden]` if present */
 					grid-area: title;
-					line-height: 1;
-					margin-top: 5px;
-					font-size: 0.6px;
+					margin-block-start: 5px;
 					color: transparent !important;
+					font-size: 0.6px;
+					line-height: 1;
 
 					&::before {
-						content: attr(data-content);
 						visibility: inherit;
-						height: auto;
-						font-size: 10px;
+						block-size: auto;
+						content: attr(data-content);
 						color: var(--fgColor-default, var(--color-fg-default, fuchsia));
 						font-weight: inherit;
+						font-size: 10px;
 					}
 				}
 
 				svg {
-					margin: 0 !important;
 					grid-area: icon;
 					justify-self: end;
+					margin: 0 !important;
 				}
 
 				.rgh-extensible-nav-counter {
 					grid-area: counter;
-					background: none;
-					padding: 0;
+					justify-self: start;
 					margin: 0;
 					border: none;
-					min-width: min-content;
-					justify-self: start;
+					background: none;
+					padding: 0;
+					min-inline-size: min-content;
 				}
 			}
 		}

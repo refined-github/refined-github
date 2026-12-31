@@ -25,7 +25,7 @@ div[class^='prc-PageLayout-Pane']:has(
 
 .rgh-sticky-sidebar {
 	position: sticky;
-	top: var(--rgh-sticky-sidebar-offset, 0) !important;
+	inset-block-start: var(--rgh-sticky-sidebar-offset, 0) !important;
 
 	/* Higher than sticky readme header https://github.com/refined-github/refined-github/issues/8462 */
 	&:has(.details-overlay[open]) {

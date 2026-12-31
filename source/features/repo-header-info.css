@@ -5,7 +5,7 @@ html:not([rgh-OFF-repo-header-info]) {
 		li:last-child {
 		/* Matches the `isSmallDevice` JS check */
 		@media (width >= 500px) {
-			padding-right: 6em;
+			padding-inline-end: 6em;
 		}
 	}
 
@@ -13,8 +13,8 @@ html:not([rgh-OFF-repo-header-info]) {
 	.rgh-repo-header-info-updated li:not(.rgh-header-info) + li {
 		span[class*='Breadcrumbs-ItemSeparator'],
 		&::after {
-			content: none;
 			display: none;
+			content: none;
 		}
 	}
 
@@ -25,14 +25,14 @@ html:not([rgh-OFF-repo-header-info]) {
 
 		> .commit-build-statuses {
 			display: flex;
-			height: 100%;
+			block-size: 100%;
 
 			/* Make the whole button clickable, including the padding */
 			> summary {
 				display: flex;
 				flex: 1;
-				align-items: center;
 				justify-content: center;
+				align-items: center;
 				padding: var(--base-size-4) 5px;
 			}
 		}

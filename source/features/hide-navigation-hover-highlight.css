@@ -7,7 +7,7 @@
 
 	/* Notifications list */
 	.notifications-list-item:hover {
-		background: none !important;
 		box-shadow: none !important;
+		background: none !important;
 	}
 }
