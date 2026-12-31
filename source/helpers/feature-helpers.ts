@@ -34,18 +34,3 @@ export const log = {
 		log.http = logHttp ? httpLog : noop;
 	},
 };
-
-let isInitialLoadValue = true;
-
-export function isInitialLoad(): boolean {
-	return isInitialLoadValue;
-}
-
-export function markAjaxedLoad(): void {
-	isInitialLoadValue = false;
-}
-
-export function listenToAjaxedLoad(): void {
-	document.addEventListener('soft-nav:start', markAjaxedLoad, {once: true});
-	document.addEventListener('pjax:start', markAjaxedLoad, {once: true});
-}

@@ -14,7 +14,7 @@ import {expectToken} from './github-helpers/github-token.js';
 import asyncForEach from './helpers/async-for-each.js';
 import bisectFeatures from './helpers/bisect.js';
 import {catchErrors, disableErrorLogging, logError} from './helpers/errors.js';
-import {getFeatureId, listenToAjaxedLoad, log, shortcutMap} from './helpers/feature-helpers.js';
+import {getFeatureId, log, shortcutMap} from './helpers/feature-helpers.js';
 import {isFeaturePrivate, type RunConditions, shouldFeatureRun} from './helpers/feature-utils.js';
 import {
 	applyStyleHotfixes,
@@ -76,8 +76,6 @@ const globalReady = new Promise<RghOptions>(async resolve => {
 	if (!isWebPage()) {
 		throw new Error('This script should only be run on web pages');
 	}
-
-	listenToAjaxedLoad();
 
 	const [options, willLoadContentScripts, localHotfixes, bisectedFeatures] = await Promise.all([
 		optionsStorage.getAll(),
@@ -202,7 +200,14 @@ async function add(url: string, ...loaders: FeatureLoader[]): Promise<void> {
 
 		let isFirstLoop = true;
 		let previousController: AbortController | undefined;
+		let previousUrl: string | undefined;
 		do {
+			// `turbo:render` and `soft-nav:react-done` both fire for the same page load, and the latter also fires on first load
+			// https://github.com/refined-github/refined-github/issues/9935
+			if (previousController?.signal.aborted === false && previousUrl === location.href) {
+				continue;
+			}
+
 			// React navigations don't fire the Turbo events that call `unloadAll`, so stop the previous run here or its listeners and `observe` styles pile up
 			// https://github.com/refined-github/refined-github/issues/10311
 			previousController?.abort();
@@ -228,6 +233,7 @@ async function add(url: string, ...loaders: FeatureLoader[]): Promise<void> {
 
 			const featureController = new AbortController();
 			previousController = featureController;
+			previousUrl = location.href;
 			currentFeatureControllers.append(id, featureController);
 
 			// Do not await, or else an error on a page will break the feature completely until a reload
