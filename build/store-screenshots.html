@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+	<meta charset="utf-8">
+	<title>Store screenshots</title>
+	<link rel="stylesheet" href="../source/features/show-whitespace.css">
+	<link rel="stylesheet" href="../source/features/reactions-avatars.css">
+	<style>
+		* {
+			box-sizing: border-box;
+			margin: 0;
+		}
+
+		body {
+			display: grid;
+			grid-template-columns: 1fr 720px;
+			gap: 56px;
+			align-items: center;
+			width: 1280px;
+			height: 800px;
+			padding: 56px;
+			overflow: hidden;
+			background: #0d1117;
+			color: #fff;
+			font-family: -apple-system, BlinkMacSystemFont, Inter, sans-serif;
+			--scale: 2;
+			--title: 60px;
+
+			&.iphone {
+				grid-template: auto 1fr / 1fr;
+				gap: 24px;
+				width: 402px;
+				height: 874px;
+				padding: 48px 21px;
+				--scale: 1.125;
+				--title: 46px;
+
+				main {
+					width: 320px;
+				}
+			}
+
+			&.ipad {
+				grid-template: auto 1fr / 1fr;
+				gap: 48px;
+				width: 1032px;
+				height: 1376px;
+				padding: 80px 66px;
+				--scale: 2.5;
+				--title: 80px;
+			}
+		}
+
+		header {
+			font-size: var(--title);
+		}
+
+		h1 {
+			font-size: 1em;
+			line-height: 1.05;
+			letter-spacing: -0.03em;
+			text-wrap: balance;
+		}
+
+		.brand {
+			display: flex;
+			align-items: center;
+			gap: 0.4em;
+			margin-bottom: 1em;
+			color: #9198a1;
+			font-size: 0.4em;
+			font-weight: 600;
+
+			img {
+				width: 1.8em;
+				height: 1.8em;
+			}
+		}
+
+		main {
+			display: grid;
+			gap: 16px;
+			width: 360px;
+			zoom: var(--scale);
+		}
+
+		section {
+			overflow: hidden;
+			border-radius: 8px;
+			background: #fff;
+			color: #1f2328;
+			font-size: 13px;
+			line-height: 20px;
+
+			&::before {
+				display: block;
+				padding: 4px 12px;
+				font-weight: 600;
+			}
+
+			&.before::before {
+				content: '− GitHub';
+				background: #ffebe9;
+				color: #a40e26;
+			}
+
+			&.after::before {
+				content: '+ Refined GitHub';
+				background: #dafbe1;
+				color: #116329;
+			}
+		}
+
+		.content {
+			display: grid;
+			gap: 8px;
+			padding: 12px;
+		}
+
+		pre {
+			font: 13px/20px ui-monospace, SFMono-Regular, Menlo, monospace;
+			tab-size: var(--tab-size, 8);
+		}
+
+		.file {
+			margin: -12px -12px 0;
+			padding: 4px 12px;
+			border-bottom: 1px solid #d1d9e0;
+			background: #f6f8fa;
+			color: #59636e;
+		}
+
+		.box {
+			padding: 4px 10px;
+			border: 1px solid #d1d9e0;
+			border-radius: 6px;
+		}
+
+		.row {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.muted,
+		.comment {
+			color: #59636e;
+		}
+
+		a {
+			color: #0969da;
+			text-decoration: underline;
+		}
+
+		button {
+			height: 26px;
+			padding: 0 8px;
+			border: 1px solid #d1d9e0;
+			border-radius: 13px;
+			background: #fff;
+			font: inherit;
+		}
+
+		/* Slightly stronger than on GitHub, to survive store thumbnails */
+		[data-rgh-whitespace] {
+			filter: brightness(0.6);
+		}
+
+		.avatar {
+			display: inline-block;
+			width: 16px;
+			border-radius: 50%;
+			box-shadow: 0 0 0 1px #fff;
+			color: #fff;
+			font: 600 9px/16px sans-serif;
+			text-align: center;
+		}
+
+		.merged {
+			padding: 2px 8px;
+			border-radius: 12px;
+			background: #8250df;
+			color: #fff;
+		}
+
+		.release {
+			padding: 8px 10px;
+			border-color: #4ac26b;
+			background: #dafbe1;
+		}
+
+		.filter {
+			justify-self: end;
+			color: #cf222e;
+		}
+	</style>
+	<body>
+		<header>
+			<p class="brand"><img src="../media/icon.png" alt="">Refined GitHub</p>
+			<h1></h1>
+		</header>
+		<main>
+			<section class="before"><div class="content"></div></section>
+			<section class="after"><div class="content"></div></section>
+		</main>
+		<script>
+			const icons = {
+				eyeClosed:
+					'M.143 2.31a.75.75 0 0 1 1.047-.167l14.5 10.5a.75.75 0 1 1-.88 1.214l-2.248-1.628C11.346 13.19 9.792 14 8 14c-1.981 0-3.67-.992-4.933-2.078C1.797 10.832.88 9.577.43 8.9a1.619 1.619 0 0 1 0-1.797c.353-.533.995-1.42 1.868-2.305L.31 3.357A.75.75 0 0 1 .143 2.31Zm1.536 5.622A.12.12 0 0 0 1.657 8c0 .021.006.045.022.068.412.621 1.242 1.75 2.366 2.717C5.175 11.758 6.527 12.5 8 12.5c1.195 0 2.31-.488 3.29-1.191L9.063 9.695A2 2 0 0 1 6.058 7.52L3.529 5.688a14.207 14.207 0 0 0-1.85 2.244ZM8 3.5c-.516 0-1.017.09-1.499.251a.75.75 0 1 1-.473-1.423A6.207 6.207 0 0 1 8 2c1.981 0 3.67.992 4.933 2.078 1.27 1.091 2.187 2.345 2.637 3.023a1.62 1.62 0 0 1 0 1.798c-.11.166-.248.365-.41.587a.75.75 0 1 1-1.21-.887c.148-.201.272-.382.371-.53a.119.119 0 0 0 0-.137c-.412-.621-1.242-1.75-2.366-2.717C10.825 4.242 9.473 3.5 8 3.5Z',
+				tag:
+					'M1 7.775V2.75C1 1.784 1.784 1 2.75 1h5.025c.464 0 .91.184 1.238.513l6.25 6.25a1.75 1.75 0 0 1 0 2.474l-5.026 5.026a1.75 1.75 0 0 1-2.474 0l-6.25-6.25A1.752 1.752 0 0 1 1 7.775Zm1.5 0c0 .066.026.13.073.177l6.25 6.25a.25.25 0 0 0 .354 0l5.025-5.025a.25.25 0 0 0 0-.354l-6.25-6.25a.25.25 0 0 0-.177-.073H2.75a.25.25 0 0 0-.25.25ZM6 5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z',
+				triangle:
+					'm4.427 7.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.396 7H4.604a.25.25 0 0 0-.177.427Z',
+			};
+			const icon = name =>
+				`<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="${
+					icons[name]
+				}"/></svg>`;
+			const file = name => `<div class="file">${name}</div>`;
+
+			// Same rule as the feature: tabs, indentation, trailing spaces and runs of spaces
+			const whitespace = code =>
+				code.replaceAll(
+					/^[ \t]+|[ \t]+$| {2,}|\t+/gm,
+					run =>
+						run.replaceAll(
+							/ +|\t+/g,
+							group =>
+								`<span data-rgh-whitespace="${
+									group[0] === ' ' ? 'space' : 'tab'
+								}">${group}</span>`,
+						),
+				);
+			const options =
+				'const options = {\n\ttabSize: 4,\n    darkMode: true,   \n};';
+
+			const comment = (user, text) =>
+				`<div class="box"><b>${user}</b> ${text}</div>`;
+			const event = text => `<div class="row muted">● ${text}</div>`;
+			const first = comment('alex', 'Can you add a test?');
+			const last = comment('kim', 'Done, please take a look');
+
+			const people = [
+				['K', '#bf3989'],
+				['S', '#0969da'],
+				['J', '#1a7f37'],
+				['M', '#bc4c00'],
+			];
+			const reactions = avatars => `
+			<div><b>alex</b> <span class="muted">commented</span></div>
+			<div>This fixes it for me. Ship it!</div>
+			<div class="row">${
+				[['👍', 4], ['🎉', 2], ['🚀', 1]].map(([emoji, count]) => `
+				<button class="row" role="switch">${emoji} ${count}${
+					avatars
+						? people.slice(0, count).map(([initial, color]) =>
+							`<span class="avatar rgh-reactions-avatar" style="background:${color}">${initial}</span>`
+						).join('')
+						: ''
+				}</button>
+			`).join('')
+			}</div>`;
+
+			const code =
+				link => `${
+					file('helpers.ts')
+				}<pre><span class="comment">// Workaround for ${link('#4991')}
+// ${link('https://crbug.com/1018437')}</span>
+const api = '${link('https://api.github.com')}';</pre>`;
+
+			const merged =
+				'<div class="row"><span class="merged">Merged</span> sam merged 1 commit into main</div>';
+
+			const scenes = {
+				whitespace: [
+					'See every tab and space',
+					`${file('options.ts')}<pre>${options}</pre>`,
+					`${file('options.ts')}<pre data-tab-size="4">${whitespace(options)}</pre>`,
+				],
+				reactions: ['See who reacted', reactions(false), reactions(true)],
+				'activity-filter': [
+					'Read only the comments',
+					first + event('sam added the bug label') + event('sam assigned kim')
+					+ last,
+					`<button class="row filter">${icon('eyeClosed')} events ${
+						icon('triangle')
+					}</button>${first}${last}`,
+				],
+				'linkify-code': [
+					'Follow links inside code',
+					code(text => text),
+					code(text => `<a>${text}</a>`),
+				],
+				'closing-remarks': [
+					'Know which release shipped it',
+					merged,
+					`${merged}<div class="box row release">${
+						icon('tag')
+					}<span>This pull request first <a>appeared</a> in <b>26.12.1</b></span></div>`,
+				],
+			};
+
+			const query = new URLSearchParams(location.search);
+			const target = query.get('target') ?? 'chrome-firefox';
+			const [title, before, after] = scenes[query.get('scene') ?? 'whitespace'];
+			document.body.className = target;
+			document.documentElement.style.zoom = {mac: 2, iphone: 3, ipad: 2}[target]
+				?? 1;
+			document.querySelector('h1').textContent = title;
+			document.querySelector('.before .content').innerHTML = before;
+			document.querySelector('.after .content').innerHTML = after;
+		</script>
+	</body>
+</html>
