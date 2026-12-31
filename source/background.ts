@@ -1,3 +1,5 @@
+// eslint-disable-next-line import-x/order -- Must be first, to catch the errors thrown while loading the other imports
+import saveError from './background-error.js';
 // eslint-disable-next-line import-x/no-unassigned-import -- Side effects
 import 'webext-dynamic-content-scripts';
 // eslint-disable-next-line import-x/no-unassigned-import -- Side effects
@@ -123,3 +125,7 @@ chrome.runtime.onInstalled.addListener(async () => {
 	// Call after the reset above just in case we nuked Safari's base permissions
 	await showWelcomePage();
 });
+
+// Keep last: the background page loaded successfully
+globalThis.removeEventListener('error', saveError);
+void chrome.storage.session.remove('backgroundError');
