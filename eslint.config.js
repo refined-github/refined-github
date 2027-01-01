@@ -75,8 +75,6 @@ export default defineConfig([
 			'unicorn/no-manually-wrapped-comments': 'error',
 			'unicorn/no-two-element-array-literal-loop': 'error',
 			'unicorn/no-unnecessary-default-arguments': 'error',
-			'unicorn/prefer-uint8array-base64': 'error',
-			'unicorn/template-indent': 'error',
 
 			// Customized
 			'@eslint-community/eslint-comments/require-description': ['error', {ignore: ['eslint-enable']}],
