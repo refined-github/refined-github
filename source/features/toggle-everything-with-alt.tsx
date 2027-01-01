@@ -2,15 +2,35 @@
 
 import delegate from 'delegate-it';
 import * as pageDetect from 'github-url-detection';
-import {closestElement} from 'select-dom';
+import {closestElement, elementExists} from 'select-dom';
 
 import features from '../feature-manager.js';
 import clickAll from '../helpers/click-all.js';
-import {is} from '../helpers/css-selectors.js';
+import {has, is} from '../helpers/css-selectors.js';
 
 function minimizedCommentsSelector(clickedItem: HTMLElement): string {
 	const open = (clickedItem.parentElement as HTMLDetailsElement).open ? '[open]' : ':not([open])';
 	return `.minimized-comment > details${open} > summary`;
+}
+
+// Issue comments
+const reactMinimizedToggle = '.react-issue-comment button[data-telemetry-action^="comments.comment."]';
+
+function reactMinimizedSelector(clickedItem: HTMLElement): string {
+	const icon = elementExists('.octicon-unfold', clickedItem) ? 'unfold' : 'fold';
+	return `${reactMinimizedToggle}:has(.octicon-${icon})`;
+}
+
+const reactSummarySelector = is(
+	'[data-testid="issue-body-viewer"]',
+	'.react-issue-comment',
+) + ' .markdown-body details > summary';
+
+function reactMarkdownSelector(clickedItem: HTMLElement): string {
+	const {testid} =
+		closestElement(['[data-testid="issue-body-viewer"]', '[data-testid^="comment-viewer-outer-box-"]'], clickedItem)
+			.dataset;
+	return `[data-testid="${testid!}"] .markdown-body details > summary`;
 }
 
 const diffsSelector = '.js-file .js-diff-load';
@@ -43,6 +63,15 @@ function markdownCommentSelector(clickedItem: HTMLElement): string {
 function init(signal: AbortSignal): void {
 	// Collapsed comments in PR conversations and files
 	delegate('.minimized-comment details summary', 'click', clickAll(minimizedCommentsSelector), {signal});
+
+	// Collapsed comments in issues. `capture` to read the icon before React replaces it
+	delegate(reactMinimizedToggle + has('.octicon-unfold', '.octicon-fold'), 'click', clickAll(reactMinimizedSelector), {
+		signal,
+		capture: true,
+	});
+
+	// <details> elements in issue Markdown content
+	delegate(reactSummarySelector, 'click', clickAll(reactMarkdownSelector), {signal});
 
 	// "Load diff" buttons in PR files
 	delegate(diffsSelector, 'click', clickAll(diffsSelector), {signal});
