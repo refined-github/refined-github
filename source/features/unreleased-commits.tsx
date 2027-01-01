@@ -2,6 +2,7 @@ import React from 'dom-chef';
 import * as pageDetect from 'github-url-detection';
 import PlusIcon from 'octicons-plain-react/Plus';
 import {$optional, elementExists} from 'select-dom';
+import {type UnknownRecord} from 'type-fest';
 import {CachedFunction} from 'webext-storage-cache';
 
 import features from '../feature-manager.js';
@@ -17,7 +18,6 @@ import abbreviateString from '../helpers/abbreviate-string.js';
 import {wrapAll} from '../helpers/dom-utils.js';
 import pluralize from '../helpers/pluralize.js';
 import observe from '../helpers/selector-observer.js';
-import type {AnyObject} from '../types.js';
 import GetPublishRepoState from './unreleased-commits.gql';
 
 type RepoPublishState = {
@@ -57,7 +57,7 @@ const repoPublishState = new CachedFunction('tag-ahead-by', {
 		// https://github.com/refined-github/refined-github/issues/6094
 		const latestTag = getLatestVersionTag([...tags.keys()]);
 		const latestTagOid = tags.get(latestTag)!;
-		const aheadBy = repository.defaultBranchRef.target.history.nodes.findIndex((node: AnyObject) =>
+		const aheadBy = repository.defaultBranchRef.target.history.nodes.findIndex((node: UnknownRecord) =>
 			node.oid === latestTagOid
 		);
 
