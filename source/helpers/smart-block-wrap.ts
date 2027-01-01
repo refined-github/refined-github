@@ -1,5 +1,4 @@
-// Wraps string in at least two newlines on each side,
-// as long as the field doesn't already have them.
+// Wraps string in at least two newlines on each side, as long as the field doesn't already have them.
 // Code adapted from GitHub.
 export default function smartBlockWrap(
 	content: string,

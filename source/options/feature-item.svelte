@@ -69,7 +69,7 @@
 			screenshot
 		</a>
 	{/if}
-	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -- HTML generated from Markdown, therefore safe -->
 	<div class="description">{@html description}</div>
 	{#if screenshot}
 		<img

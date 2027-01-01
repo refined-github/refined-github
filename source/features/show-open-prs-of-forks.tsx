@@ -35,7 +35,7 @@ const countPrs = new CachedFunction('prs-on-forked-repo', {
 	cacheKey: ([forkedRepo]): string => `${forkedRepo}:${getRepo()!.nameWithOwner}`,
 });
 
-// eslint-disable-next-line @typescript-eslint/no-restricted-types
+// eslint-disable-next-line @typescript-eslint/no-restricted-types -- The empty tuple means no PRs
 async function getPrs(): Promise<[prCount: number, url: string] | []> {
 	// Wait for the tab bar to be loaded
 	// Maybe replace with https://github.com/refined-github/github-url-detection/issues/85

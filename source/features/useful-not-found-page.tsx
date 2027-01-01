@@ -40,10 +40,10 @@ function addWidget(container: HTMLElement): void {
 	$(`.Blankslate-Action:has(> a:only-child${selectors})`).hidden = true;
 }
 
-async function addDirectCommitLinkOnce(): Promise<void | false> {
+async function addDirectCommitLinkOnce(): Promise<void> {
 	const commitUrl = location.origin + '/' + getCleanPathname().replace(/pull\/\d+\/(?:commits|changes)/, 'commit');
 	if (!(await isUrlReachable(commitUrl))) {
-		return false;
+		return;
 	}
 
 	const commitHash = new GitHubFileUrl(commitUrl).branch.slice(0, 8);
