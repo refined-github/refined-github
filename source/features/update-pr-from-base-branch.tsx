@@ -5,6 +5,7 @@ import delegate, {type DelegateEvent} from 'delegate-it';
 import React from 'dom-chef';
 import * as pageDetect from 'github-url-detection';
 import {$, $$, $optional, closestElement, elementExists} from 'select-dom';
+import {type UnknownRecord} from 'type-fest';
 
 import {withTooltipRef} from '../components/tooltip.js';
 import features from '../feature-manager.js';
@@ -16,7 +17,7 @@ import {deletedHeadRepository} from '../github-helpers/selectors.js';
 import showToast from '../github-helpers/toast.js';
 import {getIdentifiers} from '../helpers/feature-helpers.js';
 import observe from '../helpers/selector-observer.js';
-import type {AnyObject, FeatureInitResult} from '../types.js';
+import type {FeatureInitResult} from '../types.js';
 import updatePullRequestBranch from './update-pr-from-base-branch.gql';
 
 /* eslint-disable @typescript-eslint/naming-convention -- Uppercase to match GraphQL enum values */
@@ -42,7 +43,7 @@ type MergeBranchesOptions = {
 	updateMethod: UpdateMethod;
 };
 
-async function mergeBranches(options: MergeBranchesOptions): Promise<AnyObject> {
+async function mergeBranches(options: MergeBranchesOptions): Promise<UnknownRecord> {
 	return api.v4uncached(updatePullRequestBranch, {
 		variables: {
 			input: {...options},
