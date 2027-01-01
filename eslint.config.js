@@ -145,6 +145,7 @@ export default defineConfig([
 			},
 		},
 		rules: {
+			'no-undef': 'off', // TypeScript checks this and knows about global types
 			'no-restricted-imports': ['error', {
 				paths: [{name: 'clsx', message: 'Use Svelte’s `class={[…]}` instead'}],
 			}],

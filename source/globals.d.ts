@@ -50,18 +50,18 @@ interface HTMLElementTagNameMap {
 
 declare namespace JSX {
 	interface IntrinsicElements {
-		'anchored-position': IntrinsicElements['div'] & {anchor?: string; popover?: string};
-		'batch-deferred-content': IntrinsicElements['div'];
-		'details-menu': IntrinsicElements['div'] & {src?: string; preload?: boolean};
-		'feature-item': IntrinsicElements['div'] & {id: string; 'data-text': string};
-		'has-rgh-inner': IntrinsicElements['div'];
-		'has-rgh': IntrinsicElements['div'];
-		'include-fragment': IntrinsicElements['div'] & {src?: string};
-		'relative-time': IntrinsicElements['div'] & {datetime: string};
-		'segmented-control': IntrinsicElements['div'];
-		'time-ago': IntrinsicElements['div'] & {datetime: string; format?: string};
-		'tool-tip': IntrinsicElements['div'] & {for?: string};
-		label: IntrinsicElements['div'] & {for?: string};
+		'anchored-position': BaseElement & {anchor?: string; popover?: string};
+		'batch-deferred-content': BaseElement;
+		'details-menu': BaseElement & {src?: string; preload?: boolean};
+		'feature-item': BaseElement & {id: string; 'data-text': string};
+		'has-rgh-inner': BaseElement;
+		'has-rgh': BaseElement;
+		'include-fragment': BaseElement & {src?: string};
+		'relative-time': BaseElement & {datetime: string};
+		'segmented-control': BaseElement;
+		'time-ago': BaseElement & {datetime: string; format?: string};
+		'tool-tip': BaseElement & {for?: string};
+		label: BaseElement & {for?: string};
 	}
 
 	type BaseElement = IntrinsicElements['div'];

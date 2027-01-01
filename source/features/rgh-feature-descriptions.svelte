@@ -52,7 +52,6 @@
 			$urlStore.pathname,
 		)
 			?.groups?.id ?? undefined;
-		// eslint-disable-next-line no-undef -- Global type
 	}) as FeatureId | undefined;
 
 	const id = $derived.by(() => {
