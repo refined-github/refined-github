@@ -79,7 +79,6 @@ export default defineConfig([
 
 			// Customized
 			'@eslint-community/eslint-comments/require-description': ['error', {ignore: ['eslint-enable']}],
-			'@stylistic/max-len': ['error', {code: 1000}],
 			'unicorn/switch-case-braces': ['error', 'avoid'],
 			'unicorn/prefer-query-selector': ['error', {allowWithVariables: true}],
 			'unicorn/prefer-short-arrow-method': ['error', 'consistent-as-needed'],

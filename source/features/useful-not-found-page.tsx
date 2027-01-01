@@ -12,7 +12,6 @@ import {getCleanPathname, getRepo, isUrlReachable} from '../github-helpers/index
 import {is} from '../helpers/css-selectors.js';
 import onetime from '../helpers/onetime.js';
 import observe from '../helpers/selector-observer.js';
-import type {FeatureInitResult} from '../types.js';
 import NotFoundInfo from './useful-not-found-page.svelte';
 
 function getStrikeThrough(text: string): HTMLElement {
@@ -41,10 +40,10 @@ function addWidget(container: HTMLElement): void {
 	$(`.Blankslate-Action:has(> a:only-child${selectors})`).hidden = true;
 }
 
-async function addDirectCommitLinkOnce(): Promise<FeatureInitResult> {
+async function addDirectCommitLinkOnce(): Promise<void> {
 	const commitUrl = location.origin + '/' + getCleanPathname().replace(/pull\/\d+\/(?:commits|changes)/, 'commit');
 	if (!(await isUrlReachable(commitUrl))) {
-		return false;
+		return ;
 	}
 
 	const commitHash = new GitHubFileUrl(commitUrl).branch.slice(0, 8);
