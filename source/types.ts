@@ -1,5 +1,4 @@
 export type AnyObject = Record<string, any>;
-export type FeatureInitResult = void | false;
 export type FeatureId = string & {feature: true};
 export type FeatureMeta = {
 	id: FeatureId;

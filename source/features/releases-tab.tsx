@@ -10,7 +10,6 @@ import api from '../github-helpers/api.js';
 import {registerHotkey} from '../github-helpers/hotkey.js';
 import {buildRepoUrl, cacheByRepo, getRepo} from '../github-helpers/index.js';
 import onetime from '../helpers/onetime.js';
-import type {FeatureInitResult} from '../types.js';
 import GetReleasesCount from './releases-tab.gql';
 
 async function fetchCounts(nameWithOwner: string): Promise<[0] | [number, 'Tags' | 'Releases']> {
@@ -48,7 +47,7 @@ export async function doesRepoHaveAnyTags(): Promise<boolean> {
 	return count > 0;
 }
 
-async function addReleasesTabOnce(): Promise<FeatureInitResult> {
+async function addReleasesTabOnce(): Promise<void | false> {
 	const [count, type] = await getReleasesCount();
 	if (!type) {
 		return false;

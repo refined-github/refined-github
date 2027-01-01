@@ -10,7 +10,6 @@ import getDefaultBranch from '../github-helpers/get-default-branch.js';
 import GitHubFileUrl from '../github-helpers/github-file-url.js';
 import {buildRepoUrl, cacheByRepo} from '../github-helpers/index.js';
 import observe from '../helpers/selector-observer.js';
-import type {FeatureInitResult} from '../types.js';
 import GetPrsByFile from './list-prs-for-file.gql';
 
 function getPrUrl(prNumber: number): string {
@@ -101,7 +100,7 @@ const prsByFileCache = new CachedFunction('files-with-prs', {
 	cacheKey: cacheByRepo,
 });
 
-async function add(anchor: HTMLElement): Promise<FeatureInitResult> {
+async function add(anchor: HTMLElement): Promise<void | false> {
 	const path = new GitHubFileUrl(location.href).filePath;
 	const prsByFile = await prsByFileCache.get();
 	let prs = prsByFile[path];

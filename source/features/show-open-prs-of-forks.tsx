@@ -9,7 +9,7 @@ import api from '../github-helpers/api.js';
 import {getForkedRepo, getLoggedInUser, getRepo} from '../github-helpers/index.js';
 import pluralize from '../helpers/pluralize.js';
 import observe from '../helpers/selector-observer.js';
-import type {AnyObject, FeatureInitResult} from '../types.js';
+import type {AnyObject} from '../types.js';
 import GetPRs from './show-open-prs-of-forks.gql';
 
 const countPrs = new CachedFunction('prs-on-forked-repo', {
@@ -55,7 +55,7 @@ async function getPrs(): Promise<[prCount: number, url: string] | []> {
 	return [count, url.href];
 }
 
-async function initHeadHint(signal: AbortSignal): Promise<FeatureInitResult> {
+async function initHeadHint(signal: AbortSignal): Promise<void | false> {
 	const [count, url] = await getPrs();
 	if (!count) {
 		return false;
@@ -70,7 +70,7 @@ async function initHeadHint(signal: AbortSignal): Promise<FeatureInitResult> {
 	}, {signal});
 }
 
-async function initDeleteHint(): Promise<FeatureInitResult> {
+async function initDeleteHint(): Promise<void | false> {
 	const [count, url] = await getPrs();
 	if (!count) {
 		return false;

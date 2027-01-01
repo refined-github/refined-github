@@ -12,7 +12,6 @@ import isBugLabel from '../github-helpers/bugs-label.js';
 import {buildRepoUrl, cacheByRepo, getRepo} from '../github-helpers/index.js';
 import SearchQuery from '../github-helpers/search-query.js';
 import onetime from '../helpers/onetime.js';
-import type {FeatureInitResult} from '../types.js';
 import CountExactBugs from './bugs-tab-exact.gql';
 import CountBugs from './bugs-tab.gql';
 
@@ -95,7 +94,7 @@ async function isBugsListing(): Promise<boolean> {
 		|| query.includes(getFullSearchQuery(bugsLabel));
 }
 
-async function addBugsTabOnce(): Promise<FeatureInitResult> {
+async function addBugsTabOnce(): Promise<void | false> {
 	// Query API as early as possible, even if it's not necessary on archived repos
 	const bugsPromise = bugs.get();
 

@@ -15,7 +15,6 @@ import {buildRepoUrl, isPermalink} from '../github-helpers/index.js';
 import addNotice from '../github-helpers/notice-bar.js';
 import {commentMenuButton, commentSelector, prCommentMenu} from '../github-helpers/selectors.js';
 import observe from '../helpers/selector-observer.js';
-import type {FeatureInitResult} from '../types.js';
 import GetCommitAtDate from './comments-time-machine-links.gql';
 import {saveOriginalHref} from './last-update-sort.js';
 
@@ -26,7 +25,7 @@ async function updateUrltoDatedSha(url: GitHubFileUrl, date: string): Promise<vo
 	$('a.rgh-link-date').pathname = url.assign({branch: oid}).pathname;
 }
 
-async function showTimeMachineBar(): Promise<FeatureInitResult> {
+async function showTimeMachineBar(): Promise<void | false> {
 	const url = new URL(location.href); // This can't be replaced with `GitHubFileURL` because `getCurrentGitRef` throws on 404s
 	const date = url.searchParams.get('rgh-link-date')!;
 
