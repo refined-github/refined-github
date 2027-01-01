@@ -9,7 +9,7 @@ import {withTooltipRef} from '../components/tooltip.js';
 import features from '../feature-manager.js';
 import {has} from '../helpers/css-selectors.js';
 
-function init(): false | void {
+function init(): void | false {
 	const initialGroupedButtons = $optional(
 		'.BtnGroup' + has(
 			'[name="draft"]', // Compare pages

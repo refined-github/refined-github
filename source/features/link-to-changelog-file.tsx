@@ -37,7 +37,7 @@ const changelogName = new CachedFunction('changelog', {
 	},
 });
 
-async function init(): Promise<false | void> {
+async function init(): Promise<void | false> {
 	const changelog = await changelogName.get(getRepo()!.nameWithOwner);
 	if (!changelog) {
 		return false;

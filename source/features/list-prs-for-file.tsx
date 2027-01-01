@@ -100,7 +100,7 @@ const prsByFileCache = new CachedFunction('files-with-prs', {
 	cacheKey: cacheByRepo,
 });
 
-async function add(anchor: HTMLElement): Promise<void | false> {
+async function add(anchor: HTMLElement): Promise<false | void> {
 	const path = new GitHubFileUrl(location.href).filePath;
 	const prsByFile = await prsByFileCache.get();
 	let prs = prsByFile[path];

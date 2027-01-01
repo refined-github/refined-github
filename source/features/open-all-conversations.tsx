@@ -67,7 +67,7 @@ function add(anchor: HTMLElement): void {
 	);
 }
 
-async function init(signal: AbortSignal): Promise<false | void> {
+async function init(signal: AbortSignal): Promise<void | false> {
 	observe(
 		[
 			// TODO [2027-01-01]: Drop if PR lists have turned React

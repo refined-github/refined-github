@@ -47,7 +47,7 @@ export async function doesRepoHaveAnyTags(): Promise<boolean> {
 	return count > 0;
 }
 
-async function addReleasesTabOnce(): Promise<void | false> {
+async function addReleasesTabOnce(): Promise<false | void> {
 	const [count, type] = await getReleasesCount();
 	if (!type) {
 		return false;
