@@ -36,9 +36,9 @@ html:not([rgh-OFF-clean-pinned-issues]) {
 
 			/* Drag handle / issue container */
 			div[class*='PinnedIssueContainer'] {
-				padding: 4px 8px !important;
 				display: table-cell;
 				vertical-align: top;
+				padding: 4px 8px !important;
 			}
 
 			/* Issue content */
@@ -75,9 +75,9 @@ html:not([rgh-OFF-clean-pinned-issues]) {
 
 			/* Metadata */
 			div[class*='metadataContainer'] {
-				text-align: end;
 				margin-left: 8px;
 				line-height: 1.2;
+				text-align: end;
 
 				/* Since it grows, the content should still be aligned right */
 				justify-content: flex-end;

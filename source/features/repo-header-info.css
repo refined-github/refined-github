@@ -13,8 +13,8 @@ html:not([rgh-OFF-repo-header-info]) {
 	.rgh-repo-header-info-updated li:not(.rgh-header-info) + li {
 		span[class*='Breadcrumbs-ItemSeparator'],
 		&::after {
-			content: none;
 			display: none;
+			content: none;
 		}
 	}
 
@@ -31,8 +31,8 @@ html:not([rgh-OFF-repo-header-info]) {
 			> summary {
 				display: flex;
 				flex: 1;
-				align-items: center;
 				justify-content: center;
+				align-items: center;
 				padding: var(--base-size-4) 5px;
 			}
 		}

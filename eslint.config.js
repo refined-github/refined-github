@@ -159,6 +159,7 @@ export default defineConfig([
 		rules: {
 			'css/no-important': 'off', // Intentionally used to override GitHub styles
 			'css/use-baseline': 'off', // We support the latest browsers only
+			'cssicorn/consistent-property-order': 'error',
 			'unicorn/single-line-block-comment-style': ['error', 'single-line'],
 			'unicorn/no-adjacent-block-comments': 'off', // Less readable for our CSS style
 			'unicorn/name-replacements': ['error', {...nameReplacements, checkVariables: false}], // Class names come from GitHub, only check filenames

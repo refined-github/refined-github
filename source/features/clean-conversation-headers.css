@@ -20,8 +20,8 @@
 .rgh-clean-conversation-headers {
 	/* On merged PRs: merged [by ]user */
 	&:not(.rgh-hide-author)::before {
-		content: 'by ';
 		order: -3;
+		content: 'by ';
 	}
 
 	/* On merged PRs: merged [by user] */
@@ -70,8 +70,8 @@
 			border-radius: var(--borderRadius-full, 0);
 
 			/* Turn them into circles */
-			font-size: 0;
 			height: 40px;
+			font-size: 0;
 			svg {
 				margin: 0 !important;
 			}

@@ -1,11 +1,11 @@
 .rgh-pinned-issue-icon {
 	position: relative;
 	&::before {
-		content: '';
 		position: absolute;
-		inset: -30%;
-		background: currentcolor;
 		opacity: 0.2;
+		inset: -30%;
 		border-radius: 50%;
+		background: currentcolor;
+		content: '';
 	}
 }

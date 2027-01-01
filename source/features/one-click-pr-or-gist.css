@@ -1,7 +1,7 @@
 /* For the 1st button "Create public Gist" */
 #gists + div button[value='1'] {
-	margin-left: auto !important;
 	margin-right: 0;
+	margin-left: auto !important;
 }
 
 /* Reverse the DOM order to enable the "auto-disable on load" logic */

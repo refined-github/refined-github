@@ -1,14 +1,14 @@
 :root {
 	--rgh-table-input-size: 40px;
 	&:root:root:root .rgh-table-input {
-		font-size: var(--rgh-table-input-size);
-		padding: 3px;
-		z-index: 99;
 		display: grid !important;
 		grid-template: repeat(5, 1em) / repeat(5, 1em);
+		z-index: 99;
+		margin: auto;
+		padding: 3px;
 		width: fit-content;
 		height: fit-content;
-		margin: auto;
+		font-size: var(--rgh-table-input-size);
 	}
 }
 
@@ -20,15 +20,15 @@
 }
 
 :root .rgh-tic {
-	padding: 1px;
 	display: grid;
+	padding: 1px;
 }
 
 .rgh-tic::before {
-	content: '';
 	align-self: stretch;
 	border: 2px solid var(--rgh-border-color, fuchsia);
 	border-radius: 2px;
+	content: '';
 }
 
 @media screen and (width >= 768px) {

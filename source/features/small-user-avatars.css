@@ -1,21 +1,21 @@
 .rgh-mention-avatar::before {
-	content: '';
 	display: inline-block;
-	width: 1em !important;
-	height: 1em;
-	min-width: 16px;
-	min-height: 16px;
+	vertical-align: middle;
 	margin-right: 0.2em;
 	border-radius: 50%;
 	background-image: var(--avatar-url);
-	background-size: cover;
 	background-position: center;
-	vertical-align: middle;
+	background-size: cover;
+	width: 1em !important;
+	min-width: 16px;
+	height: 1em;
+	min-height: 16px;
+	content: '';
 }
 
 .user-mention {
-	margin-left: 0 !important;
 	margin-right: 0 !important;
+	margin-left: 0 !important;
 }
 
 [data-testid='list-row-repo-name-and-number'] relative-time {

@@ -1,13 +1,13 @@
 /* Style copied from GitHub's <code> */
 .rgh-parse-backticks {
+	margin: 0;
+	border-radius: 6px;
 	background-color: var(
 		--bgColor-neutral-muted,
 		var(--color-neutral-muted, fuchsia)
 	);
-	border-radius: 6px;
-	font-size: 85%;
-	margin: 0;
 	padding: 0.2em 0.4em;
+	font-size: 85%;
 
 	&:is(span[class^='LinkedPullRequests'] > *) {
 		font-size: 95%;

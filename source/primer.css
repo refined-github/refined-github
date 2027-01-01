@@ -8,122 +8,122 @@ To verify a rule: compare it with the original, then check the feature on a page
 
 /* alerts.css (`.flash` was removed in `@primer/css` 22; copied from 21.5.1) */
 :where(.flash:not(.Banner)) {
+	position: relative;
+	border-width: var(--borderWidth-thin);
+	border-style: solid;
+	border-color: var(--borderColor-accent-muted, fuchsia);
+	border-radius: var(--borderRadius-medium);
 	background-image: linear-gradient(
 		var(--bgColor-accent-muted, fuchsia),
 		var(--bgColor-accent-muted, fuchsia)
 	);
-	border-color: var(--borderColor-accent-muted, fuchsia);
-	border-radius: var(--borderRadius-medium);
-	border-style: solid;
-	border-width: var(--borderWidth-thin);
-	color: var(--fgColor-default, fuchsia);
 	padding: var(--base-size-20) var(--control-medium-paddingInline-spacious);
-	position: relative;
+	color: var(--fgColor-default, fuchsia);
 }
 :where(.flash:not(.Banner) .octicon) {
-	color: var(--fgColor-accent, fuchsia);
 	margin-right: var(--base-size-12);
+	color: var(--fgColor-accent, fuchsia);
 }
 :where(.flash-close:not(.Banner-close)) {
-	appearance: none;
-	background: none;
-	border: 0;
-	cursor: pointer;
 	float: right;
+	appearance: none;
+	cursor: pointer;
 	margin-top: calc(var(--base-size-4) * -1);
+	border: 0;
+	background: none;
 	text-align: center;
 }
 :where(.flash-close:not(.Banner-close) .octicon) {
 	margin-right: 0;
 }
 :where(.flash-warn:not(.Banner)) {
+	border-color: var(--borderColor-attention-muted, fuchsia);
 	background-image: linear-gradient(
 		var(--bgColor-attention-muted, fuchsia),
 		var(--bgColor-attention-muted, fuchsia)
 	);
-	border-color: var(--borderColor-attention-muted, fuchsia);
 	color: var(--fgColor-default, fuchsia);
 }
 :where(.flash-warn:not(.Banner) .octicon) {
 	color: var(--fgColor-attention, fuchsia);
 }
 :where(.flash-error:not(.Banner)) {
+	border-color: var(--borderColor-danger-muted, fuchsia);
 	background-image: linear-gradient(
 		var(--bgColor-danger-muted, fuchsia),
 		var(--bgColor-danger-muted, fuchsia)
 	);
-	border-color: var(--borderColor-danger-muted, fuchsia);
 	color: var(--fgColor-default, fuchsia);
 }
 :where(.flash-error:not(.Banner) .octicon) {
 	color: var(--fgColor-danger, fuchsia);
 }
 :where(.flash-success:not(.Banner)) {
+	border-color: var(--borderColor-success-muted, fuchsia);
 	background-image: linear-gradient(
 		var(--bgColor-success-muted, fuchsia),
 		var(--bgColor-success-muted, fuchsia)
 	);
-	border-color: var(--borderColor-success-muted, fuchsia);
 	color: var(--fgColor-default, fuchsia);
 }
 :where(.flash-success:not(.Banner) .octicon) {
 	color: var(--fgColor-success, fuchsia);
 }
 :where(.flash-full:not(.Banner)) {
-	border-radius: 0;
-	border-width: var(--borderWidth-thin) 0;
 	margin-top: calc(var(--borderWidth-thin) * -1);
+	border-width: var(--borderWidth-thin) 0;
+	border-radius: 0;
 }
 
 /* avatars.css */
 :where(.avatar) {
-	background-color: var(--avatar-bgColor, fuchsia);
-	border-radius: var(--borderRadius-medium);
-	box-shadow: 0 0 0 1px var(--avatar-borderColor, fuchsia);
 	display: inline-block;
 	flex-shrink: 0;
-	line-height: 1;
-	overflow: hidden;
 	vertical-align: middle;
+	box-shadow: 0 0 0 1px var(--avatar-borderColor, fuchsia);
+	border-radius: var(--borderRadius-medium);
+	background-color: var(--avatar-bgColor, fuchsia);
+	overflow: hidden;
+	line-height: 1;
 }
 
 /* box.css */
 :where(.Box) {
-	background-color: var(--bgColor-default, fuchsia);
+	border-width: var(--borderWidth-thin);
+	border-style: solid;
 	border-color: var(--borderColor-default, fuchsia);
 	border-radius: var(--borderRadius-medium);
-	border-style: solid;
-	border-width: var(--borderWidth-thin);
+	background-color: var(--bgColor-default, fuchsia);
 }
 :where(.Box-row) {
-	border-top: var(--borderWidth-thin) solid var(--borderColor-muted, fuchsia);
-	list-style-type: none;
 	margin-top: calc(var(--borderWidth-thin) * -1);
+	border-top: var(--borderWidth-thin) solid var(--borderColor-muted, fuchsia);
 	padding: var(--stack-padding-normal);
+	list-style-type: none;
 }
 :where(.Box-row:first-of-type) {
-	border-top-left-radius: var(--borderRadius-medium);
 	border-top-right-radius: var(--borderRadius-medium);
+	border-top-left-radius: var(--borderRadius-medium);
 }
 :where(.Box-row:last-of-type) {
-	border-bottom-left-radius: var(--borderRadius-medium);
 	border-bottom-right-radius: var(--borderRadius-medium);
+	border-bottom-left-radius: var(--borderRadius-medium);
 }
 
 /* buttons.css */
 :where(.btn-link) {
 	display: inline-block;
+	cursor: pointer;
 	padding: 0;
-	font-size: inherit;
 	color: var(--fgColor-accent, var(--color-accent-fg, fuchsia));
+	font-size: inherit;
 	text-decoration: none;
 	white-space: nowrap;
-	cursor: pointer;
 	-webkit-user-select: none;
-	user-select: none;
-	background-color: rgba(0, 0, 0, 0);
-	border: 0;
 	appearance: none;
+	border: 0;
+	background-color: rgba(0, 0, 0, 0);
+	user-select: none;
 }
 :where(.btn-link:hover) {
 	text-decoration: underline;
@@ -132,13 +132,13 @@ To verify a rule: compare it with the original, then check the feature on a page
 :where(.btn-link:disabled:hover),
 :where(.btn-link[aria-disabled='true']),
 :where(.btn-link[aria-disabled='true']:hover) {
-	color: var(--fgColor-disabled, var(--color-primer-fg-disabled, fuchsia));
 	cursor: default;
+	color: var(--fgColor-disabled, var(--color-primer-fg-disabled, fuchsia));
 }
 :where(.btn-link:not(.dropdown-item):focus),
 :where(.btn-link:not(.dropdown-item):focus-visible) {
-	border-radius: 6px;
 	outline-offset: 0;
+	border-radius: 6px;
 }
 
 /* buttons.css (kept as-is: overrides `.btn`) */
@@ -244,8 +244,8 @@ To verify a rule: compare it with the original, then check the feature on a page
 	text-decoration: none;
 }
 :where(.Link--onHover:hover) {
-	color: var(--fgColor-accent, fuchsia) !important;
 	cursor: pointer;
+	color: var(--fgColor-accent, fuchsia) !important;
 	-webkit-text-decoration: underline;
 	text-decoration: underline;
 }

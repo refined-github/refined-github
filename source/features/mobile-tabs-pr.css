@@ -3,20 +3,20 @@
 	[aria-label='Pull request navigation'] a[class*='TabNavLink'] {
 		display: inline-flex;
 		flex-wrap: wrap;
-		white-space: nowrap;
 		place-content: center;
 		align-items: center;
+		gap: 0 5px;
 		padding: 0.7em 1em;
 		font-size: 13px;
-		gap: 0 5px;
+		white-space: nowrap;
 
 		/* Fit the text, but keep the icon + number on one line */
 		width: min-content;
 		min-width: 80px;
 
 		svg {
-			order: -2;
 			display: block !important;
+			order: -2;
 			margin: 0 !important;
 		}
 
@@ -34,9 +34,9 @@
 		font-size: 10px;
 
 		[data-variant='secondary'] {
+			margin: 0;
 			background: none;
 			padding: 0;
-			margin: 0;
 			min-width: 0;
 		}
 	}

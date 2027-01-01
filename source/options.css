@@ -12,18 +12,18 @@ body {
 }
 
 form {
-	max-width: var(--content-width);
 	margin: auto;
 	padding-block: 1em;
+	max-width: var(--content-width);
 }
 
 html::after {
 	/* Add some extra scroll to the page to reduce section toggle jumps/scroll */
-	content: '';
 	display: block;
-	height: 50vh;
-	background: url('icon.png') center no-repeat;
 	filter: opacity(0.1) saturate(0) brightness(1.2);
+	background: url('icon.png') center no-repeat;
+	height: 50vh;
+	content: '';
 }
 
 @media (prefers-color-scheme: dark) {
@@ -77,20 +77,20 @@ details {
 summary {
 	--summary-padding: 10px;
 
-	position: sticky;
 	display: flex;
+	position: sticky;
+	top: 0;
 	align-items: center;
 	gap: 0.5em;
-	top: 0;
 	z-index: 1;
 	background: light-dark(#f6f8fa, #141415);
-	list-style: none;
 	padding: var(--summary-padding);
 	font-weight: bold;
+	list-style: none;
 
 	[open] & {
-		border-top-left-radius: var(--border-radius);
 		border-top-right-radius: var(--border-radius);
+		border-top-left-radius: var(--border-radius);
 	}
 }
 
@@ -114,16 +114,16 @@ svg {
 }
 
 .error-banner {
-	padding: 1em;
 	border: 1px solid var(--rgh-red);
 	background: color-mix(in srgb, var(--rgh-red) 10%, transparent);
+	padding: 1em;
 }
 
 #js-failed {
 	animation: show 0s 1s both;
 	box-sizing: border-box;
-	max-width: var(--content-width);
 	margin: var(--viewport-margin) auto;
+	max-width: var(--content-width);
 	div {
 		white-space: pre-line;
 	}

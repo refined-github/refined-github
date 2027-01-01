@@ -1,19 +1,19 @@
 .rgh-overlay {
-	position: fixed;
-	inset: 0;
-	margin: auto;
-	width: fit-content;
-	height: fit-content;
 	display: flex;
+	position: fixed;
 	align-items: center;
 	gap: 6px;
-	padding: 6px 12px;
-	background: var(--fgColor-default, fuchsia);
-	border-radius: 8px;
+	margin: auto;
+	inset: 0;
+	box-shadow: 0 2px 8px rgb(0 0 0 / 50%);
 	border: 1px solid rgb(255 255 255 / 12%);
+	border-radius: 8px;
+	background: var(--fgColor-default, fuchsia);
+	padding: 6px 12px;
+	width: fit-content;
+	height: fit-content;
+	pointer-events: none;
 	color: var(--bgColor-default, fuchsia);
 	font-size: 14px;
 	font-family: system-ui, sans-serif;
-	box-shadow: 0 2px 8px rgb(0 0 0 / 50%);
-	pointer-events: none;
 }

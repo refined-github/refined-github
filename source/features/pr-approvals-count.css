@@ -18,12 +18,12 @@
 /* Show approvals count in the legacy PR list */
 .js-issue-row .color-fg-muted.text-small {
 	a[aria-label*='approval'] {
-		font-size: 0;
 		color: transparent !important;
+		font-size: 0;
 		&::before {
 			all: unset;
-			content: attr(aria-label);
 			display: inline-block !important;
+			content: attr(aria-label);
 			color: var(--rgh-green);
 			font-size: 12px;
 		}

@@ -40,7 +40,7 @@ input[name='pull_request[title]'] {
 
 /* Test URL: https://github.com/refined-github/sandbox/pull/16 */
 span[class*='TextInputWrapper']:has(> .rgh-title-over-limit) {
-	border-color: var(--rgh-limit-color);
 	outline-color: var(--rgh-limit-color);
+	border-color: var(--rgh-limit-color);
 	background-color: color-mix(in srgb, var(--rgh-limit-color) 3%, transparent);
 }
