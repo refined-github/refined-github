@@ -48,7 +48,7 @@ async function add(branchSelectorButton: HTMLElement): Promise<FeatureInitResult
 	);
 }
 
-async function init(signal: AbortSignal): Promise<FeatureInitResult> {
+async function init(signal: AbortSignal): Promise<false | void> {
 	observe(branchSelector, add, {signal});
 }
 

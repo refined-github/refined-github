@@ -11,7 +11,6 @@ import {deletedHeadRepository} from '../github-helpers/selectors.js';
 import {isTextNodeContaining} from '../helpers/dom-utils.js';
 import pluralize from '../helpers/pluralize.js';
 import observe from '../helpers/selector-observer.js';
-import type {FeatureInitResult} from '../types.js';
 
 function getBaseCommitNotice(prInfo: PullRequestInfo): JSX.Element {
 	const {base} = getBranches();
@@ -42,7 +41,7 @@ async function addInfo(statusMeta: Element): Promise<void> {
 	}
 }
 
-async function init(signal: AbortSignal): Promise<FeatureInitResult> {
+async function init(signal: AbortSignal): Promise<false | void> {
 	observe(
 		'section[aria-label="Conflicts"] h3 + .fgColor-muted',
 		addInfo,

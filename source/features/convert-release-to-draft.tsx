@@ -8,7 +8,6 @@ import api from '../github-helpers/api.js';
 import {getRepo} from '../github-helpers/index.js';
 import showToast from '../github-helpers/toast.js';
 import observe from '../helpers/selector-observer.js';
-import type {FeatureInitResult} from '../types.js';
 
 const getReleaseEditLinkSelector = () => `a[href^="/${getRepo()!.nameWithOwner}/releases/edit"]` as const;
 
@@ -58,7 +57,7 @@ function attachButton(editButton: HTMLAnchorElement): void {
 	);
 }
 
-async function init(signal: AbortSignal): Promise<FeatureInitResult> {
+async function init(signal: AbortSignal): Promise<false | void> {
 	observe(getReleaseEditLinkSelector(), attachButton, {signal});
 	delegate('.rgh-convert-draft', 'click', onConvertClick, {signal});
 }

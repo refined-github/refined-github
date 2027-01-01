@@ -5,7 +5,6 @@ import features from '../feature-manager.js';
 import isConversationLocked from '../github-helpers/is-conversation-locked.js';
 import observe from '../helpers/selector-observer.js';
 import singleton from '../helpers/singleton.js';
-import type {FeatureInitResult} from '../types.js';
 import LockedIndicator from './locked-issue.svelte';
 
 function addLock(stateLabel: HTMLElement): () => void {
@@ -17,7 +16,7 @@ function addLock(stateLabel: HTMLElement): () => void {
 	};
 }
 
-async function init(signal: AbortSignal): Promise<FeatureInitResult> {
+async function init(signal: AbortSignal): Promise<false | void> {
 	// Observe separately due to singleton nature. PRs have two headers and therefore two widgets
 	// Issues, PR normal header
 	observe(

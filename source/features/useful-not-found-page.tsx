@@ -43,7 +43,7 @@ function addWidget(container: HTMLElement): void {
 async function addDirectCommitLinkOnce(): Promise<void> {
 	const commitUrl = location.origin + '/' + getCleanPathname().replace(/pull\/\d+\/(?:commits|changes)/, 'commit');
 	if (!(await isUrlReachable(commitUrl))) {
-		return ;
+		return;
 	}
 
 	const commitHash = new GitHubFileUrl(commitUrl).branch.slice(0, 8);

@@ -11,7 +11,6 @@ import {isArchivedRepoAsync, isPermalink} from '../github-helpers/index.js';
 import {directoryListingFileIcon} from '../github-helpers/selectors.js';
 import {wrap} from '../helpers/dom-utils.js';
 import observe from '../helpers/selector-observer.js';
-import type {FeatureInitResult} from '../types.js';
 
 // Only directories are expandable; the child combinator excludes the pencil that this feature adds
 const sidebarFileIcon = '[role="treeitem"]:not([aria-expanded]) .PRIVATE_TreeView-item-visual > svg';
@@ -43,7 +42,7 @@ function linkifySidebarIcon(fileIcon: Element): void {
 	addIcon(fileIcon, url);
 }
 
-async function init(signal: AbortSignal): Promise<FeatureInitResult> {
+async function init(signal: AbortSignal): Promise<false | void> {
 	observe(directoryListingFileIcon, linkifyIcon, {signal});
 	observe(sidebarFileIcon, linkifySidebarIcon, {signal});
 }

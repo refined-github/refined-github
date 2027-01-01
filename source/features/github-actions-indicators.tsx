@@ -14,7 +14,6 @@ import {cacheByRepo} from '../github-helpers/index.js';
 import attachElement from '../helpers/attach-element.js';
 import removeHashFromUrlBar from '../helpers/history.js';
 import observe from '../helpers/selector-observer.js';
-import type {FeatureInitResult} from '../types.js';
 import GetWorkflows from './github-actions-indicators.gql';
 
 type Workflow = {
@@ -158,7 +157,7 @@ async function addIndicators(workflowLink: HTMLAnchorElement): Promise<void> {
 	});
 }
 
-async function init(signal: AbortSignal): Promise<FeatureInitResult> {
+async function init(signal: AbortSignal): Promise<false | void> {
 	observe(
 		'[data-component="Sidebar.Item"] > a[href*="/actions/workflows/"]',
 		addIndicators,

@@ -17,7 +17,6 @@ import {deletedHeadRepository} from '../github-helpers/selectors.js';
 import showToast from '../github-helpers/toast.js';
 import {getIdentifiers} from '../helpers/feature-helpers.js';
 import observe from '../helpers/selector-observer.js';
-import type {FeatureInitResult} from '../types.js';
 import updatePullRequestBranch from './update-pr-from-base-branch.gql';
 
 /* eslint-disable @typescript-eslint/naming-convention -- Uppercase to match GraphQL enum values */
@@ -157,7 +156,7 @@ async function manageButtonGroup(stateIcon: Element): Promise<void> {
 	throw new TypeError('Unexpected state icon', {cause: stateIcon});
 }
 
-async function init(signal: AbortSignal): Promise<FeatureInitResult> {
+async function init(signal: AbortSignal): Promise<false | void> {
 	delegate(feature.selector, 'click', handler, {signal});
 	observe(
 		'section[aria-label="Conflicts"] .flex-shrink-0 > :first-child',

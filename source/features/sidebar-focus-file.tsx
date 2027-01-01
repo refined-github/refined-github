@@ -5,9 +5,8 @@ import GitHubFileUrl from '../github-helpers/github-file-url.js';
 import {scrollIntoViewIfNeeded} from '../github-helpers/index.js';
 import delay from '../helpers/delay.js';
 import onetime from '../helpers/onetime.js';
-import type {FeatureInitResult} from '../types.js';
 
-async function init(): Promise<FeatureInitResult> {
+async function init(): Promise<false | void> {
 	const {filePath} = new GitHubFileUrl(location.href);
 
 	// eslint-disable-next-line unicorn/prefer-query-selector -- `querySelector` requires escaping

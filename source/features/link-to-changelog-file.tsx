@@ -7,7 +7,6 @@ import {withTooltipRef} from '../components/tooltip.js';
 import features from '../feature-manager.js';
 import api from '../github-helpers/api.js';
 import {buildRepoUrl, getRepo} from '../github-helpers/index.js';
-import type {FeatureInitResult} from '../types.js';
 import GetFilesOnRoot from './link-to-changelog-file.gql';
 
 const changelogFiles =
@@ -38,7 +37,7 @@ const changelogName = new CachedFunction('changelog', {
 	},
 });
 
-async function init(): Promise<FeatureInitResult> {
+async function init(): Promise<false | void> {
 	const changelog = await changelogName.get(getRepo()!.nameWithOwner);
 	if (!changelog) {
 		return false;
