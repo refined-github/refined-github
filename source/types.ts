@@ -1,5 +1,4 @@
 export type AnyObject = Record<string, any>;
-// eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- `init` functions may return nothing
 export type FeatureInitResult = void | false;
 export type FeatureId = string & {feature: true};
 export type FeatureMeta = {

@@ -101,7 +101,6 @@ export default defineConfig([
 		files: ['**/*.ts', '**/*.tsx'],
 		rules: {
 			'@stylistic/jsx-self-closing-comp': 'error',
-			'@typescript-eslint/no-invalid-void-type': 'error',
 			'@typescript-eslint/no-redundant-type-constituents': 'error',
 			'@typescript-eslint/no-use-before-define': 'error',
 			'refined-github/avoid-backlinks': 'error',

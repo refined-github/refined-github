@@ -6,7 +6,6 @@ import {$optional, closestElement} from 'select-dom';
 
 import features from '../feature-manager.js';
 import attachElement from '../helpers/attach-element.js';
-import type {FeatureInitResult} from '../types.js';
 
 const getWarning = (): React.JSX.Element => (
 	<div className="flash flex-auto flash-error my-3 tmp-my-3 rgh-warning-for-disallow-edits">
@@ -15,7 +14,7 @@ const getWarning = (): React.JSX.Element => (
 	</div>
 );
 
-function init(): FeatureInitResult {
+function init(): false | void {
 	const checkbox = $optional('input[name="collab_privs"]');
 	if (!checkbox) {
 		return false;
