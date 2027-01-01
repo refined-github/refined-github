@@ -1,7 +1,6 @@
 /*
 These will throw `RefinedGitHubApiError` if something goes wrong or if it's a 404.
-Probably don't catch them so they will appear in the console
-next to the name of the feature that caused them.
+Probably don't catch them so they will appear in the console next to the name of the feature that caused them.
 
 Usage:
 
@@ -15,8 +14,7 @@ a Promise that resolves into an object.
 
 If the response body is empty, you'll receive an object like {status: 200}
 
-The second argument is an options object,
-it lets you define accept error HTTP codes as a valid response, like:
+The second argument is an options object, it lets you define accept error HTTP codes as a valid response, like:
 
 {
 	ignoreHttpStatus: true
@@ -45,6 +43,7 @@ type RestResponse = AnyObject & {
 const escapeKey = (...keys: Array<string | number>): string => '_' + String(keys).replaceAll(/[^\da-z]/gi, '_');
 
 export class RefinedGitHubApiError extends Error {
+	override name = 'RefinedGitHubApiError';
 	response: AnyObject = {};
 	richMessage?: JSX.Element;
 	constructor(...messages: string[]) {
@@ -149,7 +148,7 @@ async function getError(apiResponse: JsonObject): Promise<RefinedGitHubApiError>
 			: 'Maybe adding a token in the options will fix this issue.',
 		// https://github.com/refined-github/refined-github/pull/9525
 		Array.isArray(apiResponse.errors)
-			// eslint-disable-next-line @typescript-eslint/no-base-to-string
+			// eslint-disable-next-line @typescript-eslint/no-base-to-string -- Best-effort error message
 			? apiResponse.errors.join('.\n')
 			: JSON.stringify(apiResponse, undefined, '\t'), // Beautify
 	);
@@ -218,7 +217,7 @@ const v3paginated = async function*(
 	options?: GhRestApiOptions,
 ): AsyncGenerator<AsyncReturnType<typeof v3>> {
 	while (true) {
-		// eslint-disable-next-line no-await-in-loop
+		// eslint-disable-next-line no-await-in-loop -- Each page depends on the previous one
 		const response = await v3(query, options);
 		yield response;
 

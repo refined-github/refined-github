@@ -16,6 +16,7 @@ import {buildRepoUrl, getForkedRepo, getRepo} from '../github-helpers/index.js';
 import addNotice from '../github-helpers/notice-bar.js';
 import showToast from '../github-helpers/toast.js';
 import observe from '../helpers/selector-observer.js';
+import type {FeatureInitResult} from '../types.js';
 
 const tooltip = {label: 'Instant deletion via', shortcut: altKey + ' click'} as const;
 const buttonHashSelector = '#dialog-show-repo-delete-menu-dialog';
@@ -111,12 +112,12 @@ function autoOpenModal(signal: AbortSignal): void {
 	observe('.js-repo-delete-proceed-confirmation', autoFill, {signal});
 }
 
-async function initRepoRoot(signal: AbortSignal): Promise<void | false> {
+async function initRepoRoot(signal: AbortSignal): Promise<FeatureInitResult> {
 	observe('[data-testid="repo-header-actions"]', addButton, {signal});
 	delegate('.rgh-quick-repo-deletion', 'click', handleAltClick, {signal});
 }
 
-async function initRepoSettings(signal: AbortSignal): Promise<void | false> {
+async function initRepoSettings(signal: AbortSignal): Promise<FeatureInitResult> {
 	delegate(buttonHashSelector, 'click', handleAltClick, {signal});
 	observe(buttonHashSelector, addShortcutTooltip, {signal});
 }

@@ -9,7 +9,7 @@ type Nullable<T> = T | null;
  @param before Selector of the element that `child` should be inserted before
  @param child Element to append
  @example
-
+ ```
  <parent>
 	<yes/>
 	<oui/>
@@ -24,6 +24,7 @@ type Nullable<T> = T | null;
   <sì/>
   <nope/>
  </parent>
+ ```
 */
 export const appendBefore = (parent: string | Element, before: string, child: Node): void => {
 	if (typeof parent === 'string') {

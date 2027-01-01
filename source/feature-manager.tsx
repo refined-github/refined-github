@@ -26,9 +26,8 @@ import ArrayMap from './helpers/map-of-arrays.js';
 import waitFor from './helpers/wait-for.js';
 import optionsStorage, {isFeatureDisabled, type RghOptions} from './options-storage.js';
 import {contentScriptToggle} from './options/reload-without.js';
-import type {FeatureId} from './types.js';
+import type {FeatureId, FeatureInitResult} from './types.js';
 
-type FeatureInitResult = void | false;
 type FeatureInit = (signal: AbortSignal) => Promisable<FeatureInitResult>;
 
 type FeatureLoader = RunConditions & {

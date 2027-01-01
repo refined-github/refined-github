@@ -8,6 +8,7 @@ import features from '../feature-manager.js';
 import api from '../github-helpers/api.js';
 import abbreviateString from '../helpers/abbreviate-string.js';
 import observe from '../helpers/selector-observer.js';
+import type {FeatureInitResult} from '../types.js';
 
 type BaseBranch = {
 	ref: string | undefined;
@@ -138,7 +139,7 @@ async function add(prLinks: HTMLAnchorElement[]): Promise<void> {
 	}
 }
 
-async function init(signal: AbortSignal): Promise<false | void> {
+async function init(signal: AbortSignal): Promise<FeatureInitResult> {
 	observe(
 		[
 			'.js-issue-row a[data-hovercard-type="pull_request"]', // Repo and global PR lists

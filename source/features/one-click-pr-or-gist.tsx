@@ -8,8 +8,9 @@ import {$, $$, $optional, elementExists} from 'select-dom';
 import {withTooltipRef} from '../components/tooltip.js';
 import features from '../feature-manager.js';
 import {has} from '../helpers/css-selectors.js';
+import type {FeatureInitResult} from '../types.js';
 
-function init(): void | false {
+function init(): FeatureInitResult {
 	const initialGroupedButtons = $optional(
 		'.BtnGroup' + has(
 			'[name="draft"]', // Compare pages

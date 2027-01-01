@@ -7,6 +7,7 @@ import {isPermalink, isRepoCommitListRoot} from '../github-helpers/index.js';
 import isDefaultBranch from '../github-helpers/is-default-branch.js';
 import {branchSelector} from '../github-helpers/selectors.js';
 import observe from '../helpers/selector-observer.js';
+import type {FeatureInitResult} from '../types.js';
 import {buttonGroup} from './default-branch-button.js';
 import {pullRequestsAssociatedWithBranch, stateIcon} from './show-associated-branch-prs-on-fork.js';
 
@@ -20,7 +21,7 @@ const stateColorMap = {
 	/* eslint-enable @typescript-eslint/naming-convention */
 };
 
-async function add(branchSelectorButton: HTMLElement): Promise<void | false> {
+async function add(branchSelectorButton: HTMLElement): Promise<FeatureInitResult> {
 	const prsByBranch = await pullRequestsAssociatedWithBranch.get();
 	const currentBranch = getCurrentGitRef()!;
 	const prInfo = prsByBranch[currentBranch];
@@ -47,7 +48,7 @@ async function add(branchSelectorButton: HTMLElement): Promise<void | false> {
 	);
 }
 
-async function init(signal: AbortSignal): Promise<false | void> {
+async function init(signal: AbortSignal): Promise<FeatureInitResult> {
 	observe(branchSelector, add, {signal});
 }
 

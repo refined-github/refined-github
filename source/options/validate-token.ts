@@ -3,6 +3,8 @@ import {getTokenInfo, tokenUser} from '../github-helpers/github-token.js';
 export type TokenValidation = {user: string; message: string; scopes?: string[]};
 
 export class TokenExpiredError extends Error {
+	override name = 'TokenExpiredError';
+
 	constructor() {
 		super('Token expired');
 	}

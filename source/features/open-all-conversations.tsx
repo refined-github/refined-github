@@ -8,6 +8,7 @@ import features from '../feature-manager.js';
 import {not} from '../helpers/css-selectors.js';
 import openTabs from '../helpers/open-tabs.js';
 import observe from '../helpers/selector-observer.js';
+import type {FeatureInitResult} from '../types.js';
 
 function onButtonClick(): void {
 	const links = $$([
@@ -67,7 +68,7 @@ function add(anchor: HTMLElement): void {
 	);
 }
 
-async function init(signal: AbortSignal): Promise<void | false> {
+async function init(signal: AbortSignal): Promise<FeatureInitResult> {
 	observe(
 		[
 			// TODO [2027-01-01]: Drop if PR lists have turned React

@@ -3,8 +3,9 @@ import * as pageDetect from 'github-url-detection';
 import {$, $optional} from 'select-dom';
 
 import features from '../feature-manager.js';
+import type {FeatureInitResult} from '../types.js';
 
-function init(): false | void {
+function init(): FeatureInitResult {
 	const originalPreviousNext = $optional('.commit .float-right.ButtonGroup') // Legacy
 		?? $optional('[class^="prc-ButtonGroup-ButtonGroup"]:has(a[aria-label$="previous commit" i])');
 	if (!originalPreviousNext) {

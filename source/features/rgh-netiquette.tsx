@@ -5,6 +5,7 @@ import features from '../feature-manager.js';
 import {isRefinedGitHubRepo} from '../github-helpers/index.js';
 import {getCloseDate, wasLongAgo} from '../github-helpers/netiquette.js';
 import observe from '../helpers/selector-observer.js';
+import type {FeatureInitResult} from '../types.js';
 import RghNetiquetteBanner from './rgh-netiquette.svelte';
 
 async function addConversationBanner(newCommentBox: HTMLElement): Promise<void> {
@@ -29,7 +30,7 @@ async function addConversationBanner(newCommentBox: HTMLElement): Promise<void> 
 	newCommentBox.hidden = true;
 }
 
-function init(signal: AbortSignal): void | false {
+function init(signal: AbortSignal): FeatureInitResult {
 	observe(
 		[
 			'#issuecomment-new:has(file-attachment)',

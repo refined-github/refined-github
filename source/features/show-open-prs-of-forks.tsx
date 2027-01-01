@@ -9,7 +9,7 @@ import api from '../github-helpers/api.js';
 import {getForkedRepo, getLoggedInUser, getRepo} from '../github-helpers/index.js';
 import pluralize from '../helpers/pluralize.js';
 import observe from '../helpers/selector-observer.js';
-import type {AnyObject} from '../types.js';
+import type {AnyObject, FeatureInitResult} from '../types.js';
 import GetPRs from './show-open-prs-of-forks.gql';
 
 const countPrs = new CachedFunction('prs-on-forked-repo', {
@@ -35,7 +35,7 @@ const countPrs = new CachedFunction('prs-on-forked-repo', {
 	cacheKey: ([forkedRepo]): string => `${forkedRepo}:${getRepo()!.nameWithOwner}`,
 });
 
-// eslint-disable-next-line @typescript-eslint/no-restricted-types
+// eslint-disable-next-line @typescript-eslint/no-restricted-types -- The empty tuple means no PRs
 async function getPrs(): Promise<[prCount: number, url: string] | []> {
 	// Wait for the tab bar to be loaded
 	// Maybe replace with https://github.com/refined-github/github-url-detection/issues/85
@@ -55,7 +55,7 @@ async function getPrs(): Promise<[prCount: number, url: string] | []> {
 	return [count, url.href];
 }
 
-async function initHeadHint(signal: AbortSignal): Promise<void | false> {
+async function initHeadHint(signal: AbortSignal): Promise<FeatureInitResult> {
 	const [count, url] = await getPrs();
 	if (!count) {
 		return false;
@@ -70,7 +70,7 @@ async function initHeadHint(signal: AbortSignal): Promise<void | false> {
 	}, {signal});
 }
 
-async function initDeleteHint(): Promise<void | false> {
+async function initDeleteHint(): Promise<FeatureInitResult> {
 	const [count, url] = await getPrs();
 	if (!count) {
 		return false;

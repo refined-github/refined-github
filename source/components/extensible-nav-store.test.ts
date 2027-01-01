@@ -4,14 +4,14 @@ import {beforeEach, expect, it, vi} from 'vitest';
 
 import type {Tab} from './extensible-nav-store.js';
 
-// eslint-disable-next-line @typescript-eslint/consistent-type-assertions
+// eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- Fake icon
 const icon = {} as typeof CodeIcon;
 
 function makeTab(id: string, extra: Partial<Tab> = {}): Tab {
 	return {id, href: '/' + id, label: id, icon, ...extra};
 }
 
-// eslint-disable-next-line @typescript-eslint/explicit-function-return-type
+// eslint-disable-next-line @typescript-eslint/explicit-function-return-type -- Inferred from the dynamic imports
 async function loadModule() {
 	vi.resetModules();
 	return import('./extensible-nav-store.js');

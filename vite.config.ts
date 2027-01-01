@@ -8,7 +8,7 @@ export default defineConfig({
 		environment: 'happy-dom',
 		pool: 'vmThreads', // https://vitest.dev/guide/improving-performance#test-environments
 		environmentOptions: {
-			// eslint-disable-next-line @typescript-eslint/naming-convention
+			// eslint-disable-next-line @typescript-eslint/naming-convention -- Vitest option name
 			happyDOM: {
 				url: 'https://github.com',
 			},
