@@ -389,7 +389,7 @@ https://github.com/refined-github/refined-github/wiki/Contributing#metadata-guid
 - [](# "sticky-file-header") Makes the file header sticky when scrolling through code diffs.
 - [](# "sticky-csv-header") Makes the first column of CSV/TSV file previews sticky while scrolling horizontally.
 - [](# "reactions-popup") Improves the usability of the comment reactions popup by making it smaller.
-- [](# "readable-title-change-events") Stacks the old and new titles in title change timeline events for better readability.
+- [](# "readable-title-change-events") [Stacks the old and new titles in title change timeline events for better readability.](https://github.com/user-attachments/assets/a44d3b19-aa9f-4087-a041-ba30dbb4e80a)
 - [](# "cmd-enter") [Fixes <kbd>cmd</kbd> <kbd>enter</kbd> to submit comments on closed PRs, which is broken.](https://github.com/user-attachments/assets/e972239b-6a28-42a4-9bac-fd71aa5a465f)
 - [](# "new-tab-links") Lets you open pseudo-links in a new tab with <kbd>ctrl</kbd> <kbd>click</kbd> or middle click.
 

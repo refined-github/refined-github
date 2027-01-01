@@ -46,7 +46,6 @@ const noScreenshotExceptions = new Set([
 	'mark-private-repos',
 	'mobile-tabs-pr',
 	'night-not-found',
-	'readable-title-change-events',
 	'sticky-csv-header',
 	'sticky-file-header',
 ]);
