@@ -6,11 +6,11 @@
 	import openOptions from '../helpers/open-options.js';
 	import {createRghIssueLink} from '../helpers/rgh-links.js';
 	import optionsStorage, {isFeatureDisabled} from '../options-storage.js';
+	import type {FeatureId} from '../types.js';
 	import BannerAction from './banner-action.svelte';
 	import Banner from './banner.svelte';
 	import Dom from './dom-chef.svelte';
 
-	// eslint-disable-next-line no-undef -- Global type
 	const {id}: {id: FeatureId} = $props();
 
 	type DisabledState =
@@ -19,7 +19,6 @@
 		| {kind: 'user-disabled'}
 		| {kind: 'enabled'};
 
-	// eslint-disable-next-line no-undef -- Global type
 	async function getDisabledState(featureId: FeatureId): Promise<DisabledState> {
 		const hotfixes = await brokenFeatures.get() ?? [];
 		const hotfixed = hotfixes.find(([feature]) => feature === featureId);

@@ -5,6 +5,7 @@ import delegate, {type DelegateEvent} from 'delegate-it';
 import React from 'dom-chef';
 import * as pageDetect from 'github-url-detection';
 import {$, $$, $optional, closestElement, elementExists} from 'select-dom';
+import {type UnknownRecord} from 'type-fest';
 
 import {withTooltipRef} from '../components/tooltip.js';
 import features from '../feature-manager.js';
@@ -41,7 +42,7 @@ type MergeBranchesOptions = {
 	updateMethod: UpdateMethod;
 };
 
-async function mergeBranches(options: MergeBranchesOptions): Promise<AnyObject> {
+async function mergeBranches(options: MergeBranchesOptions): Promise<UnknownRecord> {
 	return api.v4uncached(updatePullRequestBranch, {
 		variables: {
 			input: {...options},

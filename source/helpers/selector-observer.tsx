@@ -5,6 +5,7 @@ import domLoaded from 'dom-loaded';
 import type {ParseSelector} from 'typed-query-selector/parser.js';
 
 import optionsStorage from '../options-storage.js';
+import type {SignalAsOptions} from '../types.js';
 import getCallerId from './caller-id.js';
 import delay from './delay.js';
 import {parseFeatureNameFromStack} from './errors.js';

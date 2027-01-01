@@ -2,6 +2,7 @@
 import featuresMetasRaw from '../build/__snapshots__/features-meta.json' with {type: 'json'};
 import importedFeaturesRaw from '../build/__snapshots__/imported-features.json' with {type: 'json'};
 import renamedFeatures from './feature-renames.json' with {type: 'json'};
+import type {FeatureId, FeatureMeta} from './types.js';
 
 export const importedFeatures = importedFeaturesRaw as FeatureId[];
 export const featuresMeta = featuresMetasRaw as FeatureMeta[];

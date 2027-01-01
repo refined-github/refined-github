@@ -5,6 +5,7 @@ import {regexJoinWithSeparator} from 'regex-join';
 import {assert, describe, test} from 'vitest';
 
 import {isFeaturePrivate} from '../source/helpers/feature-utils.js';
+import type {FeatureId} from '../source/types.js';
 import {getFeaturesMeta, getImportedFeatures} from './readme-parser.js';
 
 // Re-run tests when these files change https://github.com/vitest-dev/vitest/discussions/5864

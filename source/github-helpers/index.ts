@@ -8,6 +8,7 @@ import {assert} from 'ts-extras';
 import type {RequireAtLeastOne} from 'type-fest';
 
 import {is} from '../helpers/css-selectors.js';
+import type {UnslashedString} from '../types.js';
 import getCommentAuthor from './get-comment-author.js';
 import {branchSelector} from './selectors.js';
 

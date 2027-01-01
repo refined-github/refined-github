@@ -3,6 +3,7 @@ import React from 'dom-chef';
 import * as pageDetect from 'github-url-detection';
 import CheckIcon from 'octicons-plain-react/Check';
 import {$} from 'select-dom';
+import {type UnknownRecord} from 'type-fest';
 import {CachedFunction} from 'webext-storage-cache';
 
 import features from '../feature-manager.js';
@@ -65,7 +66,7 @@ const hasChecks = new CachedFunction('has-checks', {
 	async updater(): Promise<boolean> {
 		const {repository} = await api.v4(HasChecks);
 
-		return repository.head.history.nodes.some((commit: AnyObject) => commit.statusCheckRollup);
+		return repository.head.history.nodes.some((commit: UnknownRecord) => commit.statusCheckRollup);
 	},
 	maxAge: {days: 3},
 	cacheKey: cacheByRepo,

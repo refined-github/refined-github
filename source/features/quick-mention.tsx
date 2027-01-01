@@ -12,6 +12,7 @@ import {commentMenuButton, legacyCommentField, prCommentMenu} from '../github-he
 import {appendBefore} from '../helpers/dom-utils.js';
 import onElementRemoval from '../helpers/on-element-removal.js';
 import observe, {waitForElement} from '../helpers/selector-observer.js';
+import type {SignalAsOptions} from '../types.js';
 
 const fieldSelector = [
 	legacyCommentField,

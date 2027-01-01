@@ -1,5 +1,7 @@
 import compareVersions from 'tiny-version-compare';
 
+import type {FeatureId} from '../types.js';
+
 export type BrokenFeatureEntry = [featureId: FeatureId, relatedIssue: string, unaffectedVersion: string];
 
 export function parseBrokenFeaturesCsv(content: string, currentVersion: string): BrokenFeatureEntry[] {

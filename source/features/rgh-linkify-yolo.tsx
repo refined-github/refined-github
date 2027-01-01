@@ -6,6 +6,7 @@ import {isRefinedGitHubYoloRepo} from '../github-helpers/index.js';
 import {is} from '../helpers/css-selectors.js';
 import {createRghIssueLink, getFeatureUrl} from '../helpers/rgh-links.js';
 import observe from '../helpers/selector-observer.js';
+import type {FeatureId} from '../types.js';
 
 function linkifyIssue(issueCell: HTMLElement): void {
 	// Linkify with hovercards

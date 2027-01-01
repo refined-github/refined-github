@@ -15,6 +15,7 @@
 	} from '../feature-data.js';
 	import {buildRepoUrl} from '../github-helpers/index.js';
 	import {isFeaturePrivate} from '../helpers/feature-utils.js';
+	import type {FeatureId} from '../types.js';
 
 	const isReportingBug = pageDetect.isNewIssue();
 	// Nothing precedes the links on the bug report form
@@ -52,7 +53,6 @@
 			$urlStore.pathname,
 		)
 			?.groups?.id ?? undefined;
-		// eslint-disable-next-line no-undef -- Global type
 	}) as FeatureId | undefined;
 
 	const id = $derived.by(() => {

@@ -2,6 +2,8 @@ import {isEnterprise} from 'github-url-detection';
 import memoize from 'memoize';
 import {isSafari} from 'webext-detect';
 
+import type {FeatureId} from '../types.js';
+
 const warnOnce = memoize(console.warn, {cacheKey: JSON.stringify});
 
 let isLoggingEnabled = true;
