@@ -70,6 +70,7 @@ export default defineConfig([
 			'unicorn/prefer-ternary': 'off', // Not always better
 			'unicorn/single-line-block-comment-style': ['error', 'single-line'],
 
+			'unicorn/no-async-promise-finally': 'error',
 			'unicorn/custom-error-definition': 'error',
 			'unicorn/no-barrel-files': 'error',
 			'unicorn/no-manually-wrapped-comments': 'error',
