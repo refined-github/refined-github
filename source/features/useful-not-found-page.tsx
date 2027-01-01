@@ -40,7 +40,7 @@ function addWidget(container: HTMLElement): void {
 	$(`.Blankslate-Action:has(> a:only-child${selectors})`).hidden = true;
 }
 
-async function addDirectCommitLinkOnce(): Promise<FeatureInitResult> {
+async function addDirectCommitLinkOnce(): Promise<void | false> {
 	const commitUrl = location.origin + '/' + getCleanPathname().replace(/pull\/\d+\/(?:commits|changes)/, 'commit');
 	if (!(await isUrlReachable(commitUrl))) {
 		return false;

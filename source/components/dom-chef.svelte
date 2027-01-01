@@ -3,7 +3,7 @@
 	import {untrack} from 'svelte';
 	import type {Attachment} from 'svelte/attachments';
 
-	// eslint-disable-next-line svelte/no-unused-svelte-ignore -- The rule doesn’t see the compiler warning ignored below
+	// eslint-disable-next-line svelte/no-unused-svelte-ignore
 	// svelte-ignore custom_element_props_identifier -- No custom element here
 	const {as, ...props}: {
 		as: (..._props: any[]) => HTMLElement;

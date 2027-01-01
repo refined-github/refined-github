@@ -16,7 +16,7 @@ function addLock(stateLabel: HTMLElement): () => void {
 	};
 }
 
-async function init(signal: AbortSignal): Promise<FeatureInitResult> {
+async function init(signal: AbortSignal): Promise<void | false> {
 	// Observe separately due to singleton nature. PRs have two headers and therefore two widgets
 	// Issues, PR normal header
 	observe(

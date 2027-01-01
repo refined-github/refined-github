@@ -20,7 +20,7 @@ const stateColorMap = {
 	/* eslint-enable @typescript-eslint/naming-convention */
 };
 
-async function add(branchSelectorButton: HTMLElement): Promise<FeatureInitResult> {
+async function add(branchSelectorButton: HTMLElement): Promise<void | false> {
 	const prsByBranch = await pullRequestsAssociatedWithBranch.get();
 	const currentBranch = getCurrentGitRef()!;
 	const prInfo = prsByBranch[currentBranch];
@@ -47,7 +47,7 @@ async function add(branchSelectorButton: HTMLElement): Promise<FeatureInitResult
 	);
 }
 
-async function init(signal: AbortSignal): Promise<FeatureInitResult> {
+async function init(signal: AbortSignal): Promise<false | void> {
 	observe(branchSelector, add, {signal});
 }
 

@@ -13,7 +13,7 @@ async function expandHidden(paginationButton: HTMLButtonElement | undefined): Pr
 	const isExpandingMainThread = wrapper.id === 'js-progressive-timeline-item-container';
 
 	while (paginationButton) {
-		// eslint-disable-next-line no-await-in-loop -- Pages load one at a time
+		// eslint-disable-next-line no-await-in-loop
 		await oneEvent(paginationButton.form!, 'page:loaded');
 		if (isExpandingMainThread) {
 			// Pagination forms in the main thread load their content in a nested wrapper

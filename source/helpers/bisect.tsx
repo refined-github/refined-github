@@ -98,7 +98,7 @@ async function onChoiceButtonClick({currentTarget: button}: React.MouseEvent<HTM
 	globalThis.removeEventListener('visibilitychange', hideMessage);
 }
 
-export default async function bisectFeatures(): Promise<Record<string, boolean> | undefined> {
+export default async function bisectFeatures(): Promise<Record<string, boolean> | void> {
 	// `bisect` stores the list of features to be split in half
 	const bisectedFeatures = await state.get();
 	if (!bisectedFeatures) {

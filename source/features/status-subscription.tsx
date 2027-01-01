@@ -125,7 +125,7 @@ async function renderWidget(nativeButton: HTMLButtonElement): Promise<void> {
 	const {id, viewerThreadSubscriptionFormAction, viewerCustomSubscriptionEvents} = issue.repository.issue;
 
 	const initialStatus: SubscriptionStatus =
-		// eslint-disable-next-line unicorn/no-negated-condition -- Keeps the fallback first
+		// eslint-disable-next-line unicorn/no-negated-condition
 		viewerThreadSubscriptionFormAction !== 'UNSUBSCRIBE'
 			? 'none'
 			: viewerCustomSubscriptionEvents.length > 0

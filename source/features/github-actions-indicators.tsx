@@ -157,7 +157,7 @@ async function addIndicators(workflowLink: HTMLAnchorElement): Promise<void> {
 	});
 }
 
-async function init(signal: AbortSignal): Promise<FeatureInitResult> {
+async function init(signal: AbortSignal): Promise<false | void> {
 	observe(
 		'[data-component="Sidebar.Item"] > a[href*="/actions/workflows/"]',
 		addIndicators,

@@ -111,12 +111,12 @@ function autoOpenModal(signal: AbortSignal): void {
 	observe('.js-repo-delete-proceed-confirmation', autoFill, {signal});
 }
 
-async function initRepoRoot(signal: AbortSignal): Promise<FeatureInitResult> {
+async function initRepoRoot(signal: AbortSignal): Promise<void | false> {
 	observe('[data-testid="repo-header-actions"]', addButton, {signal});
 	delegate('.rgh-quick-repo-deletion', 'click', handleAltClick, {signal});
 }
 
-async function initRepoSettings(signal: AbortSignal): Promise<FeatureInitResult> {
+async function initRepoSettings(signal: AbortSignal): Promise<void | false> {
 	delegate(buttonHashSelector, 'click', handleAltClick, {signal});
 	observe(buttonHashSelector, addShortcutTooltip, {signal});
 }

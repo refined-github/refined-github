@@ -11,8 +11,6 @@ declare module '*.svg' {
 }
 
 type AnyObject = Record<string, any>;
-// eslint-disable-next-line @typescript-eslint/no-invalid-void-type -- `init` functions may return nothing
-type FeatureInitResult = void | false;
 type FeatureId = string & {feature: true};
 interface FeatureMeta {
 	id: FeatureId;
@@ -50,18 +48,18 @@ interface HTMLElementTagNameMap {
 
 declare namespace JSX {
 	interface IntrinsicElements {
-		'anchored-position': BaseElement & {anchor?: string; popover?: string};
-		'batch-deferred-content': BaseElement;
-		'details-menu': BaseElement & {src?: string; preload?: boolean};
-		'feature-item': BaseElement & {id: string; 'data-text': string};
-		'has-rgh-inner': BaseElement;
-		'has-rgh': BaseElement;
-		'include-fragment': BaseElement & {src?: string};
-		'relative-time': BaseElement & {datetime: string};
-		'segmented-control': BaseElement;
-		'time-ago': BaseElement & {datetime: string; format?: string};
-		'tool-tip': BaseElement & {for?: string};
-		label: BaseElement & {for?: string};
+		'anchored-position': IntrinsicElements.div;
+		'batch-deferred-content': IntrinsicElements.div;
+		'details-menu': IntrinsicElements.div & {src?: string; preload?: boolean};
+		'feature-item': IntrinsicElements.HTMLElement & {id: string; 'data-text': string};
+		'has-rgh-inner': IntrinsicElements.div;
+		'has-rgh': IntrinsicElements.div;
+		'include-fragment': IntrinsicElements.div & {src?: string};
+		'relative-time': IntrinsicElements.div & {datetime: string};
+		'segmented-control': IntrinsicElements.HTMLElement;
+		'time-ago': IntrinsicElements.div & {datetime: string; format?: string};
+		'tool-tip': IntrinsicElements.HTMLElement & {for?: string};
+		label: IntrinsicElements.label & {for?: string};
 	}
 
 	type BaseElement = IntrinsicElements['div'];

@@ -41,7 +41,7 @@ async function addInfo(statusMeta: Element): Promise<void> {
 	}
 }
 
-async function init(signal: AbortSignal): Promise<FeatureInitResult> {
+async function init(signal: AbortSignal): Promise<false | void> {
 	observe(
 		'section[aria-label="Conflicts"] h3 + .fgColor-muted',
 		addInfo,

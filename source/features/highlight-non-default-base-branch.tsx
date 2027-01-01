@@ -138,7 +138,7 @@ async function add(prLinks: HTMLAnchorElement[]): Promise<void> {
 	}
 }
 
-async function init(signal: AbortSignal): Promise<FeatureInitResult> {
+async function init(signal: AbortSignal): Promise<false | void> {
 	observe(
 		[
 			'.js-issue-row a[data-hovercard-type="pull_request"]', // Repo and global PR lists

@@ -42,13 +42,15 @@ export function shortenLink(link: HTMLAnchorElement): void {
 	// Customize same-thread links. Already handled by GitHub, but badly
 	// https://github.com/refined-github/refined-github/issues/6057
 	switch (link.textContent) {
-		case `#${getConversationNumber()} (comment)`:
+		case `#${getConversationNumber()} (comment)`: {
 			link.textContent = '(earlier comment)';
 			break;
+		}
 
-		case `#${getConversationNumber()} (review)`:
+		case `#${getConversationNumber()} (review)`: {
 			link.textContent = '(earlier review)';
 			break;
+		}
 
 		default:
 	}

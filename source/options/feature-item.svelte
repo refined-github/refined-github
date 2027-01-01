@@ -5,6 +5,7 @@
 	import {createRghIssueLink, getFeatureUrl} from '../helpers/rgh-links.js';
 
 	const {id, description, screenshot, hotfixIssue}: {
+		// eslint-disable-next-line no-undef
 		id: FeatureId;
 		description: string;
 		// eslint-disable-next-line unicorn/no-null -- We use `null` in the JSON file
@@ -68,7 +69,7 @@
 			screenshot
 		</a>
 	{/if}
-	<!-- eslint-disable-next-line svelte/no-at-html-tags -- Descriptions are written by us -->
+	<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 	<div class="description">{@html description}</div>
 	{#if screenshot}
 		<img

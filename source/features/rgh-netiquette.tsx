@@ -29,7 +29,7 @@ async function addConversationBanner(newCommentBox: HTMLElement): Promise<void> 
 	newCommentBox.hidden = true;
 }
 
-function init(signal: AbortSignal): FeatureInitResult {
+function init(signal: AbortSignal): void | false {
 	observe(
 		[
 			'#issuecomment-new:has(file-attachment)',

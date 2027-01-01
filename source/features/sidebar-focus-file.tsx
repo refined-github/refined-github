@@ -6,7 +6,7 @@ import {scrollIntoViewIfNeeded} from '../github-helpers/index.js';
 import delay from '../helpers/delay.js';
 import onetime from '../helpers/onetime.js';
 
-async function init(): Promise<FeatureInitResult> {
+async function init(): Promise<void | false> {
 	const {filePath} = new GitHubFileUrl(location.href);
 
 	// eslint-disable-next-line unicorn/prefer-query-selector -- `querySelector` requires escaping

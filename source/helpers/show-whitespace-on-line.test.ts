@@ -12,13 +12,15 @@ function highlight(html: string): string {
 function serializeDom(element: Element): string {
 	for (const replacement of $$optional('[data-rgh-whitespace]', element)) {
 		switch (replacement.getAttribute('data-rgh-whitespace')) {
-			case 'space':
+			case 'space': {
 				replacement.replaceWith(replacement.innerHTML.replaceAll(' ', '•'));
 				break;
+			}
 
-			case 'tab':
+			case 'tab': {
 				replacement.replaceWith(replacement.innerHTML.replaceAll('\t', '⟶'));
 				break;
+			}
 
 			// eslint-disable-next-line unicorn/no-null -- `getAttribute` returns `null`
 			case null:

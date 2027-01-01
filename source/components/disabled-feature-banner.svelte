@@ -10,6 +10,7 @@
 	import Banner from './banner.svelte';
 	import Dom from './dom-chef.svelte';
 
+	// eslint-disable-next-line no-undef -- Global type
 	const {id}: {id: FeatureId} = $props();
 
 	type DisabledState =
@@ -18,6 +19,7 @@
 		| {kind: 'user-disabled'}
 		| {kind: 'enabled'};
 
+	// eslint-disable-next-line no-undef -- Global type
 	async function getDisabledState(featureId: FeatureId): Promise<DisabledState> {
 		const hotfixes = await brokenFeatures.get() ?? [];
 		const hotfixed = hotfixes.find(([feature]) => feature === featureId);

@@ -14,7 +14,8 @@
 }
 
 .user-mention {
-	margin-inline: 0 !important;
+	margin-right: 0 !important;
+	margin-left: 0 !important;
 }
 
 [data-testid='list-row-repo-name-and-number'] relative-time {

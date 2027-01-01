@@ -14,7 +14,7 @@ const getWarning = (): React.JSX.Element => (
 	</div>
 );
 
-function init(): FeatureInitResult {
+function init(): void | false {
 	const checkbox = $optional('input[name="collab_privs"]');
 	if (!checkbox) {
 		return false;

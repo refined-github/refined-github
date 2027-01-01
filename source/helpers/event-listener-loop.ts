@@ -7,12 +7,12 @@ async function* createEventIterator<T extends Event>(
 	} = {},
 ): AsyncGenerator<T> {
 	const queue: T[] = [];
-	let deferred: PromiseWithResolvers<void> = Promise.withResolvers();
+	let deferred = Promise.withResolvers<void>();
 
 	const handler = (event: Event): void => {
 		queue.push(event as T);
 		deferred.resolve();
-		deferred = Promise.withResolvers();
+		deferred = Promise.withResolvers<void>();
 	};
 
 	try {
@@ -20,7 +20,7 @@ async function* createEventIterator<T extends Event>(
 
 		while (!signal?.aborted) {
 			if (queue.length === 0) {
-				// eslint-disable-next-line no-await-in-loop -- Waiting for the next event
+				// eslint-disable-next-line no-await-in-loop
 				await deferred.promise;
 			}
 

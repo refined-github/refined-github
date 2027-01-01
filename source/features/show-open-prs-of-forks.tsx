@@ -34,7 +34,7 @@ const countPrs = new CachedFunction('prs-on-forked-repo', {
 	cacheKey: ([forkedRepo]): string => `${forkedRepo}:${getRepo()!.nameWithOwner}`,
 });
 
-// eslint-disable-next-line @typescript-eslint/no-restricted-types -- The empty tuple means no PRs
+// eslint-disable-next-line @typescript-eslint/no-restricted-types
 async function getPrs(): Promise<[prCount: number, url: string] | []> {
 	// Wait for the tab bar to be loaded
 	// Maybe replace with https://github.com/refined-github/github-url-detection/issues/85
@@ -54,7 +54,7 @@ async function getPrs(): Promise<[prCount: number, url: string] | []> {
 	return [count, url.href];
 }
 
-async function initHeadHint(signal: AbortSignal): Promise<FeatureInitResult> {
+async function initHeadHint(signal: AbortSignal): Promise<void | false> {
 	const [count, url] = await getPrs();
 	if (!count) {
 		return false;
@@ -69,7 +69,7 @@ async function initHeadHint(signal: AbortSignal): Promise<FeatureInitResult> {
 	}, {signal});
 }
 
-async function initDeleteHint(): Promise<FeatureInitResult> {
+async function initDeleteHint(): Promise<void | false> {
 	const [count, url] = await getPrs();
 	if (!count) {
 		return false;

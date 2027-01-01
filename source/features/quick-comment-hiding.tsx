@@ -61,7 +61,8 @@ function generateSubmenu(hideButton: Element): void {
 	detailsElement.append(newForm);
 }
 
-// Shows menu on top of mainDropdownContent when "Hide" is clicked; Hide it when dropdown closes.
+// Shows menu on top of mainDropdownContent when "Hide" is clicked;
+// Hide it when dropdown closes.
 // Uses `v-hidden` to avoid conflicts with `close-out-of-view-modals`
 function toggleSubmenu(hideButton: Element, show: boolean): void {
 	const dropdown = closestElement('details', hideButton);

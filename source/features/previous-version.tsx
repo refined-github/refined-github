@@ -23,7 +23,7 @@ async function getPreviousCommitForFile(pathname: string): Promise<string | unde
 	return resource.history.nodes[1]?.oid;
 }
 
-async function getPreviousFileUrl(): Promise<string | undefined> {
+async function getPreviousFileUrl(): Promise<string | void> {
 	const previousCommit = await getPreviousCommitForFile(location.href);
 	if (!previousCommit) {
 		return;

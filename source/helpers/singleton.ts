@@ -7,7 +7,7 @@ Like React's `useEffect`, the previous cleanup function is called before
 `init` is invoked again.
 */
 export default function singleton<T extends (...arguments_: any[]) => any>(init: T): T {
-	let unmount: unknown;
+	let unmount: void | (() => void);
 
 	return ((...arguments_: Parameters<T>) => {
 		if (typeof unmount === 'function') {

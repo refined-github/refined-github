@@ -25,7 +25,7 @@ async function updateUrltoDatedSha(url: GitHubFileUrl, date: string): Promise<vo
 	$('a.rgh-link-date').pathname = url.assign({branch: oid}).pathname;
 }
 
-async function showTimeMachineBar(): Promise<FeatureInitResult> {
+async function showTimeMachineBar(): Promise<void | false> {
 	const url = new URL(location.href); // This can't be replaced with `GitHubFileURL` because `getCurrentGitRef` throws on 404s
 	const date = url.searchParams.get('rgh-link-date')!;
 
