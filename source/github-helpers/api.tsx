@@ -31,6 +31,7 @@ import type {AsyncReturnType, JsonObject} from 'type-fest';
 
 import {log} from '../helpers/feature-helpers.js';
 import onetime from '../helpers/onetime.js';
+import type {AnyObject} from '../types.js';
 import {getToken, isSameUser, tokenUser} from './github-token.js';
 import {getLoggedInUser, getRepo} from './index.js';
 import {api3, api4} from './urls.js';

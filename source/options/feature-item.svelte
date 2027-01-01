@@ -3,9 +3,9 @@
 
 	import DomChef from '../components/dom-chef.svelte';
 	import {createRghIssueLink, getFeatureUrl} from '../helpers/rgh-links.js';
+	import type {FeatureId} from '../types.js';
 
 	const {id, description, screenshot, hotfixIssue}: {
-		// eslint-disable-next-line no-undef
 		id: FeatureId;
 		description: string;
 		// eslint-disable-next-line unicorn/no-null -- We use `null` in the JSON file

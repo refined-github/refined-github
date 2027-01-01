@@ -7,6 +7,7 @@ import {CachedValue} from 'webext-storage-cache';
 
 import {importedFeatures} from '../feature-data.js';
 import {perDomainOptions} from '../options-storage.js';
+import type {FeatureId} from '../types.js';
 import pluralize from './pluralize.js';
 import {getFeatureUrl} from './rgh-links.js';
 

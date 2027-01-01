@@ -1,3 +1,5 @@
+import type {FeatureId} from '../types.js';
+
 export const shortcutMap = new Map<string, string>();
 
 export const getFeatureId = (url: string): FeatureId => url.split('/').pop()!.split('.', 1)[0] as FeatureId;

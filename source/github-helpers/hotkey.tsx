@@ -1,5 +1,6 @@
 import React from 'dom-chef';
 
+import type {SignalAsOptions} from '../types.js';
 import {isMac} from './index.js';
 
 export function registerHotkey(

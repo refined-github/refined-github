@@ -17,6 +17,7 @@ import abbreviateString from '../helpers/abbreviate-string.js';
 import {wrapAll} from '../helpers/dom-utils.js';
 import pluralize from '../helpers/pluralize.js';
 import observe from '../helpers/selector-observer.js';
+import type {AnyObject} from '../types.js';
 import GetPublishRepoState from './unreleased-commits.gql';
 
 type RepoPublishState = {

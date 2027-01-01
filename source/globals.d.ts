@@ -10,19 +10,6 @@ declare module '*.svg' {
 	export = string;
 }
 
-type AnyObject = Record<string, any>;
-type FeatureId = string & {feature: true};
-interface FeatureMeta {
-	id: FeatureId;
-	description: string;
-	screenshot: string | null; // eslint-disable-line unicorn/no-null -- We use `null` in the JSON file
-	css?: true;
-	cssOnly?: true;
-}
-
-type Not<Yes, No> = Yes extends No ? never : Yes;
-type UnslashedString<S extends string> = Not<S, `/${string}` | `${string}/`>;
-
 // These types are unnecessarily loose
 // https://dom.spec.whatwg.org/#dom-node-textcontent
 interface ChildNode {
@@ -85,8 +72,4 @@ interface HTMLFormControlsCollection {
 interface Node extends EventTarget {
 	// eslint-disable-next-line @typescript-eslint/method-signature-style -- Declaration merging requires a method signature
 	cloneNode(deep?: boolean): this;
-}
-
-interface SignalAsOptions {
-	signal?: AbortSignal;
 }

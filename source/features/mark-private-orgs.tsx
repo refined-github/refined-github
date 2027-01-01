@@ -9,6 +9,7 @@ import features from '../feature-manager.js';
 import api from '../github-helpers/api.js';
 import {getLoggedInUser} from '../github-helpers/index.js';
 import observe from '../helpers/selector-observer.js';
+import type {AnyObject} from '../types.js';
 
 const publicOrganizationsNames = new CachedFunction('public-organizations', {
 	async updater(username: string): Promise<string[]> {

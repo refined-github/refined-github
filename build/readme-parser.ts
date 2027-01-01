@@ -2,6 +2,8 @@ import {existsSync, readFileSync} from 'node:fs';
 import {regexJoinWithSeparator} from 'regex-join';
 import parseMarkdown from 'snarkdown';
 
+import type {FeatureId, FeatureMeta} from '../source/types.js';
+
 // Group names must be unique because they will be merged
 const simpleFeatureRegex = /^- \[\]\(# "(?<simpleId>[^"]+)"\)(?: 🔥)? (?<simpleDescription>.+)$/gm;
 const highlightedFeatureRegex =

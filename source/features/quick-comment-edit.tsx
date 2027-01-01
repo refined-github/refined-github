@@ -12,6 +12,7 @@ import withMenuOpen from '../github-helpers/with-menu-open.js';
 import {is} from '../helpers/css-selectors.js';
 import onElementRemoval from '../helpers/on-element-removal.js';
 import observe from '../helpers/selector-observer.js';
+import type {SignalAsOptions} from '../types.js';
 
 // The signal is only used to memoize calls on the current page. A new page load will use a new signal.
 const isConversationIneditable = memoize(

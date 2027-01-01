@@ -10,6 +10,7 @@ import api from '../github-helpers/api.js';
 import {cacheByRepo, visitPage} from '../github-helpers/index.js';
 import SearchQuery from '../github-helpers/search-query.js';
 import observe from '../helpers/selector-observer.js';
+import type {AnyObject} from '../types.js';
 import HasChecks from './pr-filters.gql';
 
 const nonBreakingSpace = '\u{A0}';

@@ -1,6 +1,8 @@
 import {onAbort} from 'abort-utils';
 import {writable} from 'svelte/store';
 
+import type {SignalAsOptions} from '../types.js';
+
 export const states = {
 	showAll: 'Show all activities',
 	hideEvents: 'Hide events',
