@@ -18,7 +18,7 @@ async function deleteBranch(branchName: string): Promise<void> {
 		responseFormat: 'text',
 	});
 
-	const redirectUrl = buildRepoUrl('activity?activity_type=branch_deletion');
+	const redirectUrl = buildRepoUrl('activity?activity_type=branch_deletion&time_period=day');
 	visitPage(redirectUrl);
 }
 
